@@ -2,13 +2,15 @@
 
 ## The switch
 
+SW1 is the slide switch on the right-hand edge, next to J1. ON and OFF are marked beside it.
+
 | Use | Switch | Drain |
 | --- | --- | --- |
 | Normal use | ON | 0.50 mA (temperature monitor running) |
 | Unused for more than a few days | OFF | 0.3 mA |
 | Unused for more than a month | OFF, cells removed | – |
 
-Switching ON restores the output at once, whether or not the pack is plugged into the PinGoblin UPS HAT+.
+Switching ON restores the output at once, whether or not the pack is plugged into the PinGoblin UPS HAT+. The pack also recovers by itself after a temperature cut-off: There is no need to unplug it or switch it OFF and ON.
 
 ## Automatic cut-offs
 
@@ -21,7 +23,7 @@ The pack switches itself off in these cases. None of them harms the pack.
 | Over-current | 9–17 A | Output off | Automatic, once the load is removed or charging starts |
 | Short circuit | 1 V across the protection MOSFETs | Output off within 0.4 ms | Remove the short: The pack recovers by itself |
 | Charge over-current | 10 A into the pack | Charging stops | Automatic, once the charger is removed |
-| Too hot | 60 °C at a sensor | Whole pack off | Automatic, below 56 °C |
+| Too hot | 60 °C at RT1 | Whole pack off | Automatic, below 56 °C |
 | Cell missing or at 0 V | – | Output stays off | Fit a good cell |
 
 On the PinGoblin UPS HAT+, the software shuts the Raspberry Pi down at 5 % charge or 6.2 V under load, well before the pack's own 5.6 V cut-off.
