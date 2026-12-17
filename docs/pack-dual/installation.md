@@ -6,11 +6,11 @@
 
 *The holders face opposite ways: In BT2 (top) the + end is on the right; in BT1 (bottom) it is on the left. The − end of each holder has the spring.*
 
-## 1. Fit the heat pad and the cells
+## 1. Fit the cells
 
 1. Switch the pack OFF and disconnect the lead.
 2. Check every cell (see [Cell requirements](cells.md)): Between 3.0 V and 4.2 V. The two cells must be within 0.1 V of each other. The pack balances small differences, but slowly.
-3. Stand the heat pad strip on its edge in the slot between the two holders, over the temperature sensor RT1. The cells hold it in place against the sensor.
+3. Check that the heat pad is in place in the slot between the two holders, over the temperature sensor RT1.
 4. Fit cell 1 in BT1: Put the − end against the spring, push it in, and press the + end down into the holder, matching the + mark.
 5. Fit cell 2 in BT2 the same way. BT2 faces the other way.
 6. Switch the pack ON. Measure the output on the underside test points, TP5 (P+) to TP4 (P−): 6.0–8.4 V. If it reads 0 V, see [Troubleshooting](troubleshooting.md).
@@ -20,7 +20,7 @@
 ## 2. Connect it to the PinGoblin UPS HAT+
 
 1. Switch the pack OFF.
-2. Plug one end of the lead into J1 on the pack and the other end into J3 on the PinGoblin UPS HAT+. Both ends are the same, so either end fits either socket. The XT30 is keyed: Each plug fits only one way round. Push each plug fully home.
+2. Plug one end of an XT30 male-to-male lead into J1 on the pack and the other end into J3 on the PinGoblin UPS HAT+. Both ends are the same, so either end fits either socket. Use a lead with right-angle plugs if height is limited or the boards are stacked. The XT30 is keyed: Each plug fits only one way round. Push each plug fully home.
 3. Switch the pack ON.
 4. When you install the PinGoblin UPS HAT+ software, choose this pack:
 
@@ -36,7 +36,7 @@ To unplug the lead, pull on the plug, not the wire.
 
 ## Other equipment
 
-The pack powers any equipment that works from 5.6–8.4 V, draws 5 A or less continuously, and needs no battery temperature or data wire. Use the included lead, or any lead with an XT30 male plug at the pack end, wired red to +.
+The pack powers any equipment that works from 5.6–8.4 V, draws 5 A or less continuously, and needs no battery temperature or data wire. Connect it with a lead that has an XT30 male plug at the pack end, 18 AWG or heavier, wired red to +.
 
 To charge it without the PinGoblin UPS HAT+, use a 2S lithium-ion CC/CV charger set to 8.2–8.4 V and 2 A or less, with the pack switched ON. Do not use a LiFePO4, lead-acid or NiMH charger. A balance plug is not needed: The pack balances itself.
 

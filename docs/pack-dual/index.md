@@ -19,20 +19,26 @@ This manual covers board version 1.2, marked "Ver 1.2 (2026)" on the underside.
 | Balancing | A cell that reaches 4.20 V while charging is bled down, so the cells stay matched |
 | Temperature cut-off | 1 temperature sensor (RT1). The pack switches off at 60 °C and back on below 56 °C |
 | On/off switch | OFF disconnects the output. ON restores it, even while the pack is plugged into the PinGoblin UPS HAT+ |
-| Output | XT30 female socket on the board (J1), 5 A continuous. A detachable 150 mm lead is included |
+| Output | XT30 female socket on the board (J1), 5 A continuous |
 | Cell fitting | Cells clip into holders: No soldering |
 
 ## What's in the box
 
 | Item | Included |
 | --- | --- |
-| PinGoblin UPS Pack DUAL board, with cell holders fitted | ✓ |
-| XT30 lead, 150 mm, 18 AWG, male to male | ✓ |
-| Heat pad strip, for the temperature sensor | ✓ |
-| 18650 cells (see [Cell requirements](cells.md)) | ✗ |
+| PinGoblin UPS Pack DUAL board | ✓ |
+| 2 × 18650 cells | ✗ |
+| XT30 male-to-male lead | ✗ |
 | Charger, mounting screws | ✗ |
 
 Cells are not included: Lithium-ion cells cannot be shipped with the board.
+
+## You will also need
+
+| Item | Detail |
+| --- | --- |
+| 2 × 18650 cells | See [Cell requirements](cells.md) |
+| XT30 male-to-male lead | 18 AWG or heavier wire, wired red to + at both ends. Use a lead with right-angle XT30 plugs if height is limited or the boards are stacked |
 
 ## Contents
 

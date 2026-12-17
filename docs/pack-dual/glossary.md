@@ -11,7 +11,7 @@
 | Continuous rating | The current a cell can supply without a break, as opposed to its short peak rating |
 | Cut-off | The pack switching itself off to protect the cells |
 | Fuse (F1) | A 10 A fuse in the positive path at the cells, on the underside; it opens on a fault the protection cannot clear |
-| Heat pad | A soft, heat-conducting strip that stands between the holders and carries the cells' heat to RT1 |
+| Heat pad | The soft, heat-conducting strip between the holders that carries the cells' heat to RT1 |
 | LiFePO4 | Lithium iron phosphate: A 3.2 V cell chemistry that this pack does not support |
 | mAh, Ah | Capacity: The charge a cell or pack holds |
 | NMC, NCA | Lithium-ion cell chemistries, 3.6–3.7 V nominal, 4.2 V full, that this pack supports |
@@ -21,4 +21,4 @@
 | Protected cell | A cell with its own protection circuit in its wrap. This pack needs unprotected cells, because it provides the protection |
 | Short circuit | A direct connection between + and −; the pack switches off within 0.4 ms |
 | Wh | Energy: Capacity (Ah) × voltage (V) |
-| XT30 | The keyed 2-pin battery connector: The female socket J1 on the pack, and the male-to-male lead to the female socket J3 on the PinGoblin UPS HAT+ |
+| XT30 | The keyed 2-pin battery connector: The female socket J1 on the pack, and the female socket J3 on the PinGoblin UPS HAT+, joined by a male-to-male lead |
