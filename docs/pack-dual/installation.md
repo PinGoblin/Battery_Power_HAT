@@ -20,7 +20,7 @@
 ## 2. Connect it to the PinGoblin UPS HAT+
 
 1. Switch the pack OFF.
-2. Plug the male end of the lead into J1 on the pack, and the female end into J3 on the PinGoblin UPS HAT+. The XT30 is keyed: Each plug fits only one way round. Push each plug fully home.
+2. Plug one end of the lead into J1 on the pack and the other end into J3 on the PinGoblin UPS HAT+. Both ends are the same, so either end fits either socket. The XT30 is keyed: Each plug fits only one way round. Push each plug fully home.
 3. Switch the pack ON.
 4. When you install the PinGoblin UPS HAT+ software, choose this pack:
 

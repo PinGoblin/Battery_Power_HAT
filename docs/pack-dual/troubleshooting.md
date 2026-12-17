@@ -13,7 +13,7 @@ Use a multimeter on the test points on the underside of the board (see [Specific
 | Output drops to 0 V under load | Load above 9 A, or cells unable to supply the current | Reduce the load. Use cells rated 5 A or more continuous. |
 | Charging stops before full; the UPS HAT+ reports charging blocked | One cell reached 4.25 V first: The cells are out of balance | Charge to 8.4 V once to let the balancer work. If it repeats, replace the cells as a matched set. |
 | The UPS HAT+ reports the battery absent | The switch is OFF, a cut-off has tripped, the lead is not fully in at J1 or J3, or the fuse has blown | Push both plugs fully home, then work through the 0 V rows above. |
-| Output reads normally at TP5/TP4, but the UPS HAT+ sees no battery | Damaged lead | Check the lead for a broken wire or loose plug. Replace it with any 18 AWG XT30 male-to-female lead, wired red to +. |
+| Output reads normally at TP5/TP4, but the UPS HAT+ sees no battery | Damaged lead | Check the lead for a broken wire or loose plug. Replace it with any 18 AWG XT30 male-to-male lead, wired red to + at both ends. |
 | Runtime much shorter than expected | Worn, low-capacity or mismatched cells | Compare the cell voltages after a charge. Replace the cells as a matched set. |
 | The pack switches off in use and comes back later | Temperature cut-off | Improve the ventilation and keep the pack away from the Raspberry Pi and other heat sources. |
 | The pack loses charge over days while unused | The switch was left ON (12 mAh a day) | Switch OFF when unused. Remove the cells for storage over a month. |

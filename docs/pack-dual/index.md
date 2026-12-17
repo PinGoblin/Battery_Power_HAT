@@ -27,7 +27,7 @@ This manual covers board version 1.2, marked "Ver 1.2 (2026)" on the underside.
 | Item | Included |
 | --- | --- |
 | PinGoblin UPS Pack DUAL board, with cell holders fitted | ✓ |
-| XT30 lead, 150 mm, 18 AWG, male (pack end) to female (UPS HAT+ end) | ✓ |
+| XT30 lead, 150 mm, 18 AWG, male to male | ✓ |
 | Heat pad strip, for the temperature sensor | ✓ |
 | 18650 cells (see [Cell requirements](cells.md)) | ✗ |
 | Charger, mounting screws | ✗ |
