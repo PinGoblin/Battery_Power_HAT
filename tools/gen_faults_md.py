@@ -37,7 +37,7 @@ def render():
         "are reported. Confirm an inferred battery fault by measuring the cells before replacing anything. |",
         "| `pi` | Read from the Raspberry Pi 5 firmware. |",
         "",
-        "| Code | Severity | Source | Meaning | What to do |",
+        "| Code | Severity | Source | Meaning | Action |",
         "|---|---|---|---|---|",
     ]
     for code, (sev, src, msg, adv) in rows:
