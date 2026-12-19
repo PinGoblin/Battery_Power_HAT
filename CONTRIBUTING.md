@@ -4,7 +4,16 @@ These notes are for working on the library. The customer documentation is in `do
 
 ## Testing
 
-The library is tested without hardware. `tests/sim.py` simulates the BQ25798 charger and the STUSB4500 USB-C controller at register level, and the tests drive those simulators.
+The libraries are tested without hardware. `tests/sim.py` simulates the BQ25798 charger and the STUSB4500 USB-C controller at register level, `battery/tests/bt_sim.py` simulates the pack's INA226 monitor, and the tests drive those simulators.
+
+## Repository layout
+
+| Folder | Contents |
+|---|---|
+| `power_hat/`, `tests/`, `micropython/` | The PinGoblin 2S Battery Power HAT+ library (`power-hat`) |
+| `battery/` | The battery library (`pingoblin-battery`): its own `pyproject.toml`, `pingoblin_battery/`, `tests/`, `micropython/` and stub allowlist |
+
+`battery/` is self-contained: Its code and tests never import `power_hat`, so it can move to its own repository unchanged. The root `pyproject.toml` packages a copy of it with `power_hat` (from `battery/pingoblin_battery`), so one install from a tag gets matching versions of both. After a split, replace that with a normal dependency on `pingoblin-battery`, and point `micropython/package.json` at the new repository.
 
 ### Running the tests
 
@@ -29,6 +38,7 @@ No packages needed; runs on CPython 3.8 or later:
 
 ```sh
 python -m unittest discover -s tests
+python -m unittest discover -s battery/tests
 ```
 
 The property tests then run with a seeded random sampler instead of Hypothesis.
@@ -39,6 +49,7 @@ The end-to-end scenarios run unchanged under MicroPython:
 
 ```sh
 micropython tests/scenarios.py
+(cd battery && micropython tests/bt_scenarios.py)
 ```
 
 Warnings are errors under pytest (`filterwarnings = error` in `pyproject.toml`), so an unclosed file or a deprecated call fails the run.
@@ -83,7 +94,9 @@ Every example in `examples/` runs without hardware with `--mock`, using the regi
 
 ## Releases
 
-Set the new version in `pyproject.toml`, `power_hat/__init__.py` and `micropython/package.json`, check them with `python3 tools/check_packaging.py v2.0.0`, then push a tag such as `v2.0.0`. GitHub builds the `.mpy` files and publishes a release with `power_hat-mpy-2.0.0.zip` attached.
+Set the new version in `pyproject.toml`, `power_hat/__init__.py` and `micropython/package.json`, check them with `python3 tools/check_packaging.py v2.1.0`, then push a tag such as `v2.1.0`. GitHub builds the `.mpy` files and publishes a release with `power_hat-mpy-2.1.0.zip` (both packages) and `pingoblin_battery-mpy-<version>.zip` attached.
+
+The battery library has its own version, in `battery/pyproject.toml`, `battery/pingoblin_battery/__init__.py` and `battery/micropython/package.json`; `tools/check_packaging.py` checks that those three agree. Raise it whenever `battery/` changes.
 
 ## Fault codes page
 

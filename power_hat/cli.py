@@ -11,7 +11,7 @@ Installed as `power-hat`; also runs as `python3 -m power_hat.cli`.
 | `registers` | Dump the charger registers. |
 | `pd` | USB-C PD configuration and contract. |
 | `poweroff [low]` | systemd-shutdown hook: ship mode, reset or nothing. |
-| `install [--pack P] [--cell-mah N]` | Install and start the monitoring service and the shutdown hook (run with `sudo`). `P` is `dual` (2 cells) or `quad` (4 cells). |
+| `install [--pack P] [--cell-mah N] [--pack-monitor M]` | Install and start the monitoring service and the shutdown hook (run with `sudo`). `P` is `dual` (2 cells) or `quad` (4 cells). `M` is `off`, `auto` or an address such as `0x41`. |
 | `uninstall` | Stop and remove the service, the shutdown hook and the settings file (run with `sudo`). |
 | `service` | The monitoring loop that the `power-hat` service runs. |
 
@@ -22,6 +22,7 @@ Environment variables (the service reads them from `/etc/default/power-hat`):
 | `POWER_HAT_CELLS_PARALLEL` | `1` | 1 = DUAL pack (2 cells), 2 = QUAD pack (4 cells). |
 | `POWER_HAT_CELL_MAH` | `3000` | Rated capacity of one cell. |
 | `POWER_HAT_LOW_SOC` | `5` | The service shuts the Pi down at this state of charge (%). |
+| `POWER_HAT_PACK_MONITOR` | `off` | Read the pack's own I²C monitor (pack Ver 1.3 and later): `off`, `auto` or an address such as `0x41`. |
 | `POWER_HAT_STATE` | `/var/lib/power-hat/state.json` | Learned battery data. |
 """
 
@@ -48,6 +49,9 @@ POWER_HAT_CELL_MAH={mah}
 
 # Shut the Pi down at this state of charge (%)
 POWER_HAT_LOW_SOC={soc}
+
+# Read the pack's own I2C monitor (pack Ver 1.3 and later): off, auto or an address such as 0x41
+POWER_HAT_PACK_MONITOR={monitor}
 """
 
 _UNIT_TEXT = """[Unit]
@@ -94,7 +98,20 @@ def _hat(args):
         state = None
     return Power(cells_parallel=int(os.environ.get("POWER_HAT_CELLS_PARALLEL", "1")),
                   cell_capacity_mah=float(os.environ.get("POWER_HAT_CELL_MAH", "3000")),
-                  state_file=state)
+                  state_file=state, pack_monitor=_pack_monitor(os.environ.get("POWER_HAT_PACK_MONITOR")))
+
+
+def _pack_monitor(value):
+    """`off`/`auto`/address text to the Power(pack_monitor=...) value; ValueError if it is none of these."""
+    v = (value or "off").strip().lower()
+    if v in ("off", "no", "0", ""):
+        return None
+    if v in ("auto", "on", "yes"):
+        return True
+    a = int(v, 16 if v.startswith("0x") else 10)
+    if not 0x08 <= a <= 0x77:
+        raise ValueError(value)
+    return a
 
 
 def _option(argv, name, default):
@@ -146,8 +163,14 @@ def _install(argv, root="/", systemctl=None):
         print("--cell-mah must be a number, for example 3000, not %r" % mah)
         return 2
     soc = old.get("POWER_HAT_LOW_SOC", "5")
+    monitor = _option(argv, "--pack-monitor", old.get("POWER_HAT_PACK_MONITOR", "off"))
+    try:
+        _pack_monitor(monitor)
+    except ValueError:
+        print("--pack-monitor must be off, auto or an address such as 0x41, not %r" % monitor)
+        return 2
     python = sys.executable or "/usr/bin/python3"
-    files = ((settings, _SETTINGS_TEXT.format(parallel=parallel, mah=mah, soc=soc), 0o644),
+    files = ((settings, _SETTINGS_TEXT.format(parallel=parallel, mah=mah, soc=soc, monitor=monitor), 0o644),
              (os.path.join(root, UNIT), _UNIT_TEXT.format(settings=SETTINGS, python=python), 0o644),
              (os.path.join(root, HOOK), _HOOK_TEXT.format(settings=SETTINGS, python=python, flag=LOWBATT_FLAG), 0o755))
     for path, text, mode in files:
@@ -199,7 +222,7 @@ def _service_hat():
     return Power(cells_parallel=int(os.environ.get("POWER_HAT_CELLS_PARALLEL", "1")),
                cell_capacity_mah=float(os.environ.get("POWER_HAT_CELL_MAH", "3000")),
                low_battery_soc=float(os.environ.get("POWER_HAT_LOW_SOC", "5")),
-               state_file=state)
+               state_file=state, pack_monitor=_pack_monitor(os.environ.get("POWER_HAT_PACK_MONITOR")))
 
 
 def _service(hat, run_dir=RUN_DIR, flag=LOWBATT_FLAG, polls=None, period=2.0, poweroff=None):

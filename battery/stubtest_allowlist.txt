@@ -1,0 +1,2 @@
+# I2CBus is a typing Protocol: it exists only in the stubs.
+pingoblin_battery.bus.I2CBus

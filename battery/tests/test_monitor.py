@@ -1,10 +1,10 @@
-"""power_hat.battery: OCV table and the BatteryMonitor state-of-charge model."""
+"""pingoblin_battery.monitor: OCV table and the BatteryMonitor state-of-charge model."""
 
 import json
 import unittest
 
-import helpers  # noqa: F401
-from power_hat.battery import OCV_TABLE, BatteryMonitor, soc_from_ocv
+import bt_helpers  # noqa: F401
+from pingoblin_battery.monitor import OCV_TABLE, BatteryMonitor, soc_from_ocv
 
 
 class OcvTests(unittest.TestCase):

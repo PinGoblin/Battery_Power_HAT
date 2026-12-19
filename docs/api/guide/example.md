@@ -85,7 +85,7 @@ The readings are in `/var/log/power-hat/power.csv`. To go back to the standard s
 
 ## Description
 
-**1. Open the board.** `Power()` opens `/dev/i2c-1` and applies the board settings: The charge voltage and current for the pack, the measurement ADC, and the short SW1 wake-up. It raises `ValueError` for a wrong setting, `OSError` when I²C is not enabled, and [`PowerError`][power_hat.bus.PowerError] for a board problem. The message of each says what to do.
+**1. Open the board.** `Power()` opens `/dev/i2c-1` and applies the board settings: The charge voltage and current for the pack, the measurement ADC, and the short SW1 wake-up. It raises `ValueError` for a wrong setting, `OSError` when I²C is not enabled, and [`PowerError`][pingoblin_battery.bus.PowerError] for a board problem. The message of each says what to do.
 
 **2. React to faults.** The callbacks run inside `poll()`, once when a fault appears and once when it clears. A fault never repeats while it lasts, so a callback can send an email or a notification without flooding.
 

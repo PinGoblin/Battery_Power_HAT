@@ -1,4 +1,4 @@
-"""power_hat.bus: exceptions, I2CDevice register helpers, LinuxI2C and open_bus."""
+"""pingoblin_battery.bus: exceptions, I2CDevice register helpers, LinuxI2C and open_bus."""
 
 import errno
 import sys
@@ -6,31 +6,11 @@ import types
 import unittest
 from unittest import mock
 
-import helpers  # noqa: F401
-from power_hat import bus as bus_mod
-from power_hat.bus import (BusError, DeviceNotFound, I2CDevice, LinuxI2C, NotSupported, PowerError,
+import bt_helpers  # noqa: F401
+from bt_sim import MemoryBus
+from pingoblin_battery import bus as bus_mod
+from pingoblin_battery.bus import (BusError, DeviceNotFound, I2CDevice, LinuxI2C, NotSupported, PowerError,
                          open_bus)
-
-
-class MemoryBus:
-    """machine.I2C-style bus backed by a 256-byte register file per address."""
-
-    def __init__(self, addresses=(0x50,)):
-        self.mem = {a: bytearray(256) for a in addresses}
-        self.writes = []
-        self.fail_reads = False
-        self.fail_writes = False
-
-    def readfrom_mem(self, addr, reg, n):
-        if self.fail_reads or addr not in self.mem:
-            raise OSError(errno.EIO, "EIO")
-        return bytes(self.mem[addr][reg:reg + n])
-
-    def writeto_mem(self, addr, reg, buf):
-        if self.fail_writes or addr not in self.mem:
-            raise OSError(errno.EIO, "EIO")
-        self.writes.append((addr, reg, bytes(buf)))
-        self.mem[addr][reg:reg + len(buf)] = buf
 
 
 class ExceptionTests(unittest.TestCase):
@@ -41,10 +21,10 @@ class ExceptionTests(unittest.TestCase):
         self.assertTrue(issubclass(PowerError, Exception))
 
     def test_reexported_from_package(self):
-        import power_hat
+        import pingoblin_battery
         for name in ("PowerError", "DeviceNotFound", "BusError", "NotSupported", "LinuxI2C", "I2CDevice", "open_bus"):
             with self.subTest(name=name):
-                self.assertIs(getattr(power_hat, name), getattr(bus_mod, name))
+                self.assertIs(getattr(pingoblin_battery, name), getattr(bus_mod, name))
 
 
 class I2CDeviceTests(unittest.TestCase):

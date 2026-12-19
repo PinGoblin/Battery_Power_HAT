@@ -25,7 +25,7 @@ Use a USB PD adapter that offers 9 V or 15 V at 3 A. A 9 V adapter carries up to
 
 ## Boards without the ship FET
 
-[`power_off()`][power_hat.board.Power.power_off], [`ship_mode()`][power_hat.board.Power.ship_mode], [`shutdown_mode()`][power_hat.board.Power.shutdown_mode] and [`system_reset()`][power_hat.board.Power.system_reset] need the ship FET. On a board built without it, pass `ship_fet=False`; these calls then raise [`NotSupported`][power_hat.bus.NotSupported].
+[`power_off()`][power_hat.board.Power.power_off], [`ship_mode()`][power_hat.board.Power.ship_mode], [`shutdown_mode()`][power_hat.board.Power.shutdown_mode] and [`system_reset()`][power_hat.board.Power.system_reset] need the ship FET. On a board built without it, pass `ship_fet=False`; these calls then raise [`NotSupported`][pingoblin_battery.bus.NotSupported].
 
 ## Battery wiring protection
 

@@ -1,11 +1,11 @@
-"""power_hat._compat: the CPython/MicroPython portability layer."""
+"""pingoblin_battery._compat: the CPython/MicroPython portability layer."""
 
 import time
 import unittest
 from unittest import mock
 
-import helpers  # noqa: F401
-from power_hat import _compat
+import bt_helpers  # noqa: F401
+from pingoblin_battery import _compat
 
 
 class SignedAndClampTests(unittest.TestCase):
@@ -76,7 +76,7 @@ class MicroPythonBranchTests(unittest.TestCase):
                                           ticks_diff=mock.Mock(side_effect=lambda a, b: (a - b) & 0x3FFFFFFF),
                                           sleep_ms=mock.Mock(), time=mock.Mock(return_value=1763700000))
         fake_mp = types.SimpleNamespace(const=lambda x: x)
-        path = os.path.join(helpers.ROOT, "power_hat", "_compat.py")
+        path = os.path.join(bt_helpers.ROOT, "pingoblin_battery", "_compat.py")
         spec = importlib.util.spec_from_file_location("_compat_as_micropython", path)
         mod = importlib.util.module_from_spec(spec)
         # (sys.implementation cannot be swapped: the import system itself reads it.)

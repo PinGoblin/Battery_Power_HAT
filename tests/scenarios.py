@@ -10,7 +10,9 @@ The unittest suite runs the same scenarios through tests/test_scenarios.py.
 
 import sys
 sys.path.insert(0, ".")
+sys.path.insert(0, "battery")
 sys.path.insert(0, "tests")
+sys.path.insert(0, "battery/tests")
 
 import power_hat
 from power_hat import board as board_mod
@@ -393,6 +395,25 @@ def ts_divider_fixed_no_ntc():
     bus.bq.adc.update(ts=int(60.0 / 0.0976563)); bus.bq.r[0x1F] = 0
     s = run_for(hat, 3)
     assert "BOARD_TS_FAULT" not in s.fault_codes()
+
+
+@test
+def pack_monitor_finds_an_open_lead():
+    from bt_sim import FakeINA226
+    bus = FakeI2C()
+    bus.devices[0x41] = FakeINA226()
+    bus.bq.set_status(vbus=True, pg=True, chg=3)
+    bus.bq.adc.update(vbus=9000, ibus=1200, vbat=7800, ibat=1000, vsys=7900)
+    bus.stusb.set_attached()
+    bus.stusb.set_contract(2, 3.0)
+    hat = Power(bus, pi_monitor=False, pack_monitor=True)
+    bus.devices[0x41].set_pack(7.79, 1.0)
+    s = run_for(hat, 4)
+    assert s.pack_ok and abs(s.pack_voltage - 7.79) < 0.002, s.pack_voltage
+    bus.bq.set_status(vbus=True, pg=True, chg=0, vbat_present=False)
+    bus.bq.adc.update(vbat=0, ibat=0)
+    s = run_for(hat, 8)
+    assert "PACK_OUTPUT_OPEN" in s.fault_codes() and "BAT_ABSENT" not in s.fault_codes(), s.fault_codes()
 
 
 def main():
