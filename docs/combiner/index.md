@@ -2,6 +2,8 @@
 
 The PinGoblin UPS Pack Combiner joins up to 3 PinGoblin UPS Pack DUAL or QUAD battery packs in series, for up to 25.2 V, to power the PinGoblin DRV8874 dual DC motor board. If one pack switches itself off, or a slot is empty, the other packs keep the motors running at a lower voltage.
 
+![PinGoblin UPS Pack Combiner, angled view of the top side](images/pack-combiner-3d.png)
+
 | Feature | Detail |
 | --- | --- |
 | Packs | 1–3 PinGoblin UPS Pack DUAL, or 1–3 PinGoblin UPS Pack QUAD. Never mix the two |
