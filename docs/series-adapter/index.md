@@ -1,4 +1,4 @@
-# PinGoblin UPS 2S to 6S Series Adapter User Manual
+# PinGoblin 2S to 6S Battery Pack Series Adapter User Manual
 
 The PinGoblin 2S to 6S Battery Pack Series Adapter joins up to 3 PinGoblin UPS Pack DUAL or QUAD battery packs in series, for up to 25.2 V. If one pack switches itself off, or a slot is empty, the other packs keep the output supplied at a lower voltage.
 
