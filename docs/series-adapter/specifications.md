@@ -2,7 +2,7 @@
 
 | Parameter | Value |
 | --- | --- |
-| Packs | 1–3 PinGoblin UPS Pack DUAL, or 1–3 PinGoblin UPS Pack QUAD (not mixed) |
+| Packs | 1–3 PinGoblin Battery Pack DUAL, or 1–3 PinGoblin Battery Pack QUAD (not mixed) |
 | Output voltage, 3 packs | 16.8–25.2 V (22.2 V nominal) |
 | Output voltage, 2 packs | 11.2–16.8 V, less 0.45 V for the empty slot at 5 A |
 | Output voltage, 1 pack | 5.6–8.4 V, less 0.9 V for the 2 empty slots at 5 A |

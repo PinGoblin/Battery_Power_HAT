@@ -4,7 +4,7 @@
 
 **Documentation:** <https://pingoblin.github.io/UPS_HAT/>
 
-- **UPS HAT+ User Manual** (`docs/manual/`): Setting up and using the board and the UPS Pack.
+- **UPS HAT+ User Manual** (`docs/manual/`): Setting up and using the board and the battery pack.
 - **UPS HAT+ API** (`docs/api/`): Installation, concepts, power-off integration, fault codes and the full API reference.
 
 The files in `docs/` are the master copy of both. CI builds and publishes the site on every push to `main`.

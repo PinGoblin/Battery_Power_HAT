@@ -84,4 +84,4 @@ with LinuxI2C(1) as i2c:
 The BQ25798 driver has no way to turn on OTG, ACFET/RBFET or MPPT. OTG would drive voltage back into the USB-C port, which is sink-only.
 
 !!! danger "Settings written through the drivers"
-    The drivers accept any value in the chip's own range, for example a charge voltage up to 18.8 V. A charge voltage or charge current that does not suit the UPS Pack can over-charge or damage the cells. Use the [`UPS`][ups_hat.board.UPS] methods, which clamp every value to the board's limits, unless you need a register the `UPS` class does not cover.
+    The drivers accept any value in the chip's own range, for example a charge voltage up to 18.8 V. A charge voltage or charge current that does not suit the battery pack can over-charge or damage the cells. Use the [`UPS`][ups_hat.board.UPS] methods, which clamp every value to the board's limits, unless you need a register the `UPS` class does not cover.

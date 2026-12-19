@@ -6,7 +6,7 @@
 | Adapter required | USB-C PD, 9 V or 15 V at 3 A (see [Power sources](power-sources.md)) |
 | Input voltage | 5 V, 9 V or 15 V (USB-C PD), up to 3 A |
 | Input current limit | 3 A, 1.5 A or 0.5 A, set by the software to suit the adapter; 2.82 A hardware limit |
-| Battery | 2S lithium-ion pack with its own protection circuit and an XT30 female plug. Officially supported: PinGoblin UPS Pack DUAL and QUAD |
+| Battery | 2S lithium-ion pack with its own protection circuit and an XT30 female plug. Officially supported: PinGoblin Battery Pack DUAL and QUAD |
 | Battery connector | XT30 male, vertical (J3) |
 | Battery voltage range | 6.0–8.4 V (7.2 V nominal) |
 | Charge current | 1.5 A (`--pack dual`) or 2.0 A (`--pack quad`), set by the software; 1.0 A before the software first runs |

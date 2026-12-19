@@ -36,7 +36,7 @@ def say(msg):
 
 def main(argv=None):
     ap = argparse.ArgumentParser(description="PinGoblin UPS HAT+ power logger")
-    ap.add_argument("--pack", choices=["dual", "quad"], default="dual", help="UPS Pack type (default dual)")
+    ap.add_argument("--pack", choices=["dual", "quad"], default="dual", help="Battery pack type (default dual)")
     ap.add_argument("--cell-mah", type=float, default=3000, help="rated capacity of one cell (default 3000)")
     ap.add_argument("--interval", type=float, default=10, help="seconds between CSV rows (default 10)")
     ap.add_argument("--log", default="/var/log/ups-hat/power.csv", help="CSV file")

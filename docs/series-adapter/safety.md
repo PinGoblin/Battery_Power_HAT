@@ -6,8 +6,8 @@ The adapter joins up to 3 lithium-ion packs. Their combined energy is high: Trea
 
 - **Never connect OUT to the PinGoblin UPS HAT+: It accepts 8.4 V at most and is destroyed by the adapter's output.**
 - **Never connect a charger or power supply to the adapter: Charge each pack on its own.**
-- **Do not mix PinGoblin UPS Pack DUAL and QUAD packs in one adapter.**
-- **Do not connect anything other than PinGoblin UPS Pack DUAL or QUAD packs to the slots.**
+- **Do not mix PinGoblin Battery Pack DUAL and QUAD packs in one adapter.**
+- **Do not connect anything other than PinGoblin Battery Pack DUAL or QUAD packs to the slots.**
 - **Do not fit a fuse other than a 5 × 20 mm T6.3A, and never bridge the fuse.**
 - **Do not short OUT, the slots or the fuse holder contacts.**
 - **Below 0 °C, do not connect a load that returns energy, such as motors braking hard: The returned current charges the packs, and the packs do not block charging when cold.**

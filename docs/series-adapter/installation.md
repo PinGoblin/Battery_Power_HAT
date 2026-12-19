@@ -13,12 +13,12 @@
 
 ## 1. Prepare the packs
 
-1. Use packs of one type only: All PinGoblin UPS Pack DUAL, or all PinGoblin UPS Pack QUAD.
+1. Use packs of one type only: All PinGoblin Battery Pack DUAL, or all PinGoblin Battery Pack QUAD.
 2. Charge every pack fully on the PinGoblin UPS HAT+ or a 2S charger. Packs at different charge levels drop out one after another as they run down.
 3. Switch every pack OFF.
 
 !!! danger "Mixed packs"
-    **Do not use a PinGoblin UPS Pack DUAL and a PinGoblin UPS Pack QUAD together.** The DUAL runs flat first, and each of its cells carries the full output current.
+    **Do not use a PinGoblin Battery Pack DUAL and a PinGoblin Battery Pack QUAD together.** The DUAL runs flat first, and each of its cells carries the full output current.
 
 ## 2. Connect
 

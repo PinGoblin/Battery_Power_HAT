@@ -21,7 +21,7 @@ The `UPS` class clamps a value outside these limits to the nearest limit.
 
 ## USB-C adapter
 
-Use a USB PD adapter that offers 9 V or 15 V at 3 A. A 9 V adapter carries up to 22 W of Pi load; above that, and on any 5 V source, the UPS Pack makes up the difference.
+Use a USB PD adapter that offers 9 V or 15 V at 3 A. A 9 V adapter carries up to 22 W of Pi load; above that, and on any 5 V source, the battery pack makes up the difference.
 
 ## Boards without the ship FET
 

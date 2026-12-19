@@ -1,6 +1,6 @@
 # Power-off integration (Raspberry Pi OS)
 
-The `ups-hat` service shuts the Pi down cleanly at low battery. The shutdown hook then turns the PinGoblin UPS HAT+ off, so the UPS Pack is not drained while the Pi is halted. Both are part of the library.
+The `ups-hat` service shuts the Pi down cleanly at low battery. The shutdown hook then turns the PinGoblin UPS HAT+ off, so the battery pack is not drained while the Pi is halted. Both are part of the library.
 
 ## Install
 

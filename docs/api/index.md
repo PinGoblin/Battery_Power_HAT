@@ -9,7 +9,7 @@ The library talks to two chips on the PinGoblin UPS HAT+ I²C bus:
 | BQ25798 | Charger, power path, measurements, ship mode | 0x6B |
 | STUSB4500 | USB-C PD controller | 0x28 |
 
-The UPS Pack and the 5.1 V output stage have no I²C connection. The library works out their state from the charger's measurements and reports their faults with the source `inferred`.
+The battery pack and the 5.1 V output stage have no I²C connection. The library works out their state from the charger's measurements and reports their faults with the source `inferred`.
 
 !!! warning "USB-C adapter"
     Use a USB PD adapter that offers 9 V or 15 V at 3 A. A 5 V-only adapter is not supported: The library reports `PD_NO_CONTRACT` or `PD_LOW_CONTRACT`.

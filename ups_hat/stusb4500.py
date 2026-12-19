@@ -388,7 +388,7 @@ class STUSB4500:
 
         Danger:
             Resetting the controller drops the USB PD contract. On battery power the board
-            carries on; on adapter power the board briefly runs from the UPS Pack.
+            carries on; on adapter power the board briefly runs from the battery pack.
 
         Example:
             ```python
