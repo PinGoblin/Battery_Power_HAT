@@ -7,7 +7,7 @@
 
 **Fewer packs:** 2 packs need 3 leads. With 1 pack, plug the pack straight into the PinGoblin DRV8874 instead: The combiner adds nothing.
 
-![PinGoblin UPS Pack Combiner top view with labelled slot inputs, slot LEDs, fuse, power switch and output](images/pack-combiner-top.png)
+![PinGoblin UPS Pack Combiner top view with labelled slot inputs, slot LEDs, fuse holder, power switch and output](images/pack-combiner-top.png)
 
 *Each slot has 2 LEDs: The upper LED is red, the lower LED is green.*
 
