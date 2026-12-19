@@ -26,7 +26,7 @@ The PinGoblin UPS HAT+ keeps a Raspberry Pi running from a 2-cell lithium-ion ba
 
     ---
 
-    The PinGoblin UPS Pack Combiner: Up to 3 packs in series for the PinGoblin DRV8874.
+    The PinGoblin UPS Pack Combiner: Up to 3 packs in series, up to 25.2 V.
 
 -   **[UPS HAT+ API](api/index.md)**
 

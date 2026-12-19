@@ -3,7 +3,7 @@
 ## Storage
 
 1. Switch the combiner and every pack OFF.
-2. Disconnect the packs and the motor board.
+2. Disconnect the packs and the output.
 3. Store the packs as their manuals describe.
 
 ## Transport

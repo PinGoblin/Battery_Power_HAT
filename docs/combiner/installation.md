@@ -3,9 +3,9 @@
 **Minimum connections for 3 packs:** 4 XT30 male-to-female leads, 18 AWG or heavier.
 
 - 3 packs to SLOT 1, SLOT 2 and SLOT 3 **(Required)**
-- OUT to the PinGoblin DRV8874 J1 **(Required)**
+- OUT to the device you are powering **(Required)**
 
-**Fewer packs:** 2 packs need 3 leads. With 1 pack, plug the pack straight into the PinGoblin DRV8874 instead: The combiner adds nothing.
+**Fewer packs:** 2 packs need 3 leads. With 1 pack, plug the pack straight into the device instead: The combiner adds nothing.
 
 ![PinGoblin UPS Pack Combiner top view with labelled slot inputs, slot LEDs, fuse holder, power switch and output](images/pack-combiner-top.png)
 
@@ -24,12 +24,12 @@
 
 1. Switch the combiner OFF.
 2. Connect each pack to a slot with an XT30 male-to-female lead: Female end to the slot, male end to the pack. Any slot works; an unused slot can stay empty.
-3. Connect OUT to J1 on the PinGoblin DRV8874 with an XT30 male-to-female lead: Male end to OUT, female end to J1.
+3. Connect OUT to the device with an XT30 male-to-female lead: Male end to OUT, female end to the device. Check that the device accepts the full output voltage (up to 25.2 V with 3 packs).
 4. Switch every pack ON. Each slot with a pack shows green.
-5. Switch the combiner ON. The motor board receives power.
+5. Switch the combiner ON. The output is live.
 
 !!! danger "PinGoblin UPS HAT+"
-    **Never connect OUT to the PinGoblin UPS HAT+.** The combiner supplies up to 25.2 V; the PinGoblin UPS HAT+ accepts 8.4 V at most and is destroyed. Label the output lead: MOTOR BOARDS ONLY.
+    **Never connect OUT to the PinGoblin UPS HAT+.** The combiner supplies up to 25.2 V; the PinGoblin UPS HAT+ accepts 8.4 V at most and is destroyed. Label the output lead with its voltage.
 
 ## Charging
 

@@ -1,6 +1,6 @@
 # PinGoblin UPS Pack Combiner User Manual
 
-The PinGoblin UPS Pack Combiner joins up to 3 PinGoblin UPS Pack DUAL or QUAD battery packs in series, for up to 25.2 V, to power the PinGoblin DRV8874 dual DC motor board. If one pack switches itself off, or a slot is empty, the other packs keep the motors running at a lower voltage.
+The PinGoblin UPS Pack Combiner joins up to 3 PinGoblin UPS Pack DUAL or QUAD battery packs in series, for up to 25.2 V. If one pack switches itself off, or a slot is empty, the other packs keep the output supplied at a lower voltage.
 
 ![PinGoblin UPS Pack Combiner, angled view of the top side](images/pack-combiner-3d.png)
 
@@ -12,7 +12,7 @@ The PinGoblin UPS Pack Combiner joins up to 3 PinGoblin UPS Pack DUAL or QUAD ba
 | Pack drop-out | A pack that is OFF, cut off or missing is bypassed: The other packs keep supplying the output |
 | Slot lights | Green: Pack ON and supplying. Red: Slot empty, or pack OFF or cut off |
 | Output switch | ON/OFF switch for the output, with a soft start that protects the XT30 contacts |
-| Fuse | 5 × 20 mm glass fuse, T6.3A, in a clip holder: User-replaceable |
+| Fuse | 5 × 20 mm glass fuse, T6.3A, in a holder with a flip-open lid: User-replaceable |
 | Output protection | Surge clamp at 26 V |
 | Connectors | 3 × XT30 male (packs), 1 × XT30 female (output) |
 
