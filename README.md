@@ -72,21 +72,6 @@ PYTHONPATH=. python3 examples/pi_status.py --mock
 
 Testing, CI, releases and the generated fault codes page: See [CONTRIBUTING.md](CONTRIBUTING.md).
 
-## Version 2.0.0
-
-The product is now the PinGoblin 2S Battery Power HAT+ (it was the UPS HAT+), and the library is renamed to match. Nothing is carried over under the old names:
-
-| 1.x | 2.0.0 |
-|---|---|
-| Package `ups-hat`, `import ups_hat` | Package `power-hat`, `import power_hat` |
-| `UPS`, `UPSError` | `Power`, `PowerError` |
-| Command `ups-hat`, service `ups-hat.service`, shutdown hook `ups-hat-shutdown` | `power-hat`, `power-hat.service`, `power-hat-shutdown` |
-| `/etc/default/ups-hat`, `/var/lib/ups-hat`, `/var/log/ups-hat`, `/run/ups-hat` | the same paths with `power-hat` |
-| Environment variables `UPS_HAT_*` | `POWER_HAT_*` |
-| Repository `PinGoblin/UPS_HAT`, docs at `pingoblin.github.io/UPS_HAT/` | `PinGoblin/Battery_Power_HAT`, `pingoblin.github.io/Battery_Power_HAT/` |
-
-To move a 1.x install: `sudo ups-hat uninstall` (or stop and disable `ups-hat.service`), `sudo pip uninstall --break-system-packages ups-hat`, then install from the new repository (see Installation above) and run `sudo power-hat install`.
-
 ## Version 1.5.0
 
 `sudo ups-hat install` installs the monitoring service and the shutdown hook, with the settings in `/etc/default/ups-hat`. The `examples/systemd` files are gone: They were not installed by pip, so the old copy commands only worked from a clone of the repository.
