@@ -24,7 +24,7 @@ This manual covers board version 1.2, marked "Ver 1.2 (2026)" on the underside.
 | Item | Included |
 | --- | --- |
 | PinGoblin UPS Pack QUAD board, with cell holders and heat pad fitted | ✓ |
-| XT30 male-to-female lead (18 AWG or thicker), to connect the pack to the PinGoblin UPS HAT+ J3 | ✗ |
+| XT30 male-to-female lead (18 AWG or thicker; right-angle plugs if height is limited or the boards are stacked), to connect the pack to the PinGoblin UPS HAT+ J3 | ✗ |
 | 18650 cells (see [Cell requirements](cells.md)) | ✗ |
 | Charger, mounting screws | ✗ |
 

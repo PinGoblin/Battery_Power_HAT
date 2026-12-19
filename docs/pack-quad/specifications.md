@@ -8,7 +8,7 @@
 | Recommended charge | CC/CV, 8.2–8.4 V, 4 A or less. PinGoblin UPS HAT+: 8.2 V at 2.0 A |
 | Continuous discharge current | 5 A |
 | Output | XT30 female connector on the board |
-| Lead to the PinGoblin UPS HAT+ | XT30 male-to-female lead (18 AWG or thicker; thicker means a lower AWG number, such as 16 AWG), not included |
+| Lead to the PinGoblin UPS HAT+ | XT30 male-to-female lead (18 AWG or thicker; thicker means a lower AWG number, such as 16 AWG), not included. Right-angle plugs where height is limited |
 | Cell over-charge / over-discharge cut-off | 4.25 V / 2.80 V per cell |
 | Over-current cut-off | 9–17 A discharge; 10 A charge; short circuit off within 0.4 ms |
 | Fuse | 10 A, fast-acting, at the cells; soldered, not user-serviceable |

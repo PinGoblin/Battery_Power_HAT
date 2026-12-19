@@ -22,7 +22,7 @@
 
 ## 2. Connect it to the PinGoblin UPS HAT+
 
-1. Plug the male end of an XT30 male-to-female lead (18 AWG or thicker) into J1 on the pack, and the female end into J3 on the PinGoblin UPS HAT+. A lead thinner than 18 AWG gets hot and drops voltage at 5 A.
+1. Plug the male end of an XT30 male-to-female lead (18 AWG or thicker) into J1 on the pack, and the female end into J3 on the PinGoblin UPS HAT+. A lead thinner than 18 AWG gets hot and drops voltage at 5 A. Use a lead with right-angle plugs if height is limited or the boards are stacked. The XT30 is keyed: Each plug fits only one way round. Push each plug fully home.
 2. When you install the PinGoblin UPS HAT+ software, choose this pack:
 
     ```bash
