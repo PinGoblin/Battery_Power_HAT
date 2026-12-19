@@ -22,6 +22,12 @@ The PinGoblin UPS HAT+ keeps a Raspberry Pi running from a 2-cell lithium-ion ba
 
     The PinGoblin UPS Pack QUAD: 4 × 18650 cells.
 
+-   **[Pack Combiner User Manual](combiner/index.md)**
+
+    ---
+
+    The PinGoblin UPS Pack Combiner: Up to 3 packs in series for the PinGoblin DRV8874.
+
 -   **[UPS HAT+ API](api/index.md)**
 
     ---

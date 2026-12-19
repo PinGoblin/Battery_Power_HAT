@@ -1,0 +1,36 @@
+# Installation
+
+**Minimum connections for 3 packs:** 4 XT30 male-to-female leads, 18 AWG or heavier.
+
+- 3 packs to SLOT 1, SLOT 2 and SLOT 3 **(Required)**
+- OUT to the PinGoblin DRV8874 J1 **(Required)**
+
+**Fewer packs:** 2 packs need 3 leads. With 1 pack, plug the pack straight into the PinGoblin DRV8874 instead: The combiner adds nothing.
+
+## 1. Prepare the packs
+
+1. Use packs of one type only: All PinGoblin UPS Pack DUAL, or all PinGoblin UPS Pack QUAD.
+2. Charge every pack fully on the PinGoblin UPS HAT+ or a 2S charger. Packs at different charge levels drop out one after another as they run down.
+3. Switch every pack OFF.
+
+!!! danger "Mixed packs"
+    **Do not use a PinGoblin UPS Pack DUAL and a PinGoblin UPS Pack QUAD together.** The DUAL runs flat first, and each of its cells carries the full output current.
+
+## 2. Connect
+
+1. Switch the combiner OFF.
+2. Connect each pack to a slot with an XT30 male-to-female lead: Female end to the slot, male end to the pack. Any slot works; an unused slot can stay empty.
+3. Connect OUT to J1 on the PinGoblin DRV8874 with an XT30 male-to-female lead: Male end to OUT, female end to J1.
+4. Switch every pack ON. Each slot with a pack shows green.
+5. Switch the combiner ON. The motor board receives power.
+
+!!! danger "PinGoblin UPS HAT+"
+    **Never connect OUT to the PinGoblin UPS HAT+.** The combiner supplies up to 25.2 V; the PinGoblin UPS HAT+ accepts 8.4 V at most and is destroyed. Label the output lead: MOTOR BOARDS ONLY.
+
+## Charging
+
+Charge each pack on its own, on the PinGoblin UPS HAT+ or a 2S charger. Never connect a charger or power supply to the combiner: There is no balancing between packs, and a pack that is OFF blocks the charge.
+
+## Other equipment
+
+The combiner powers any equipment that works over the full output range for the number of packs fitted (see [Specifications](specifications.md)), draws 5 A or less continuously, and has its own input below 30 V. With 3 full packs the output is 25.2 V: Equipment rated 24 V nominal is not always rated for this.
