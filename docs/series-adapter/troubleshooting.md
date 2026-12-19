@@ -2,7 +2,7 @@
 
 Switch the adapter OFF and disconnect the output before checking the fuse or the leads. To reach the fuse, flip open the fuse holder lid.
 
-| Symptom | Possible cause | Action |
+| Symptom | Likely cause | Fix |
 | --- | --- | --- |
 | No lights at all | Every pack is OFF, cut off or missing | Switch the packs ON. Recharge any pack that does not light. |
 | A slot is red with a pack connected | The pack is OFF, cut off, or its lead is not fully in | Switch the pack ON and push both plugs fully home. See [When a pack drops out](operation.md#pack-drop-out). |
