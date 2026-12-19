@@ -5,7 +5,7 @@ Lithium-ion cells store a lot of energy. The pack's protection reduces the risks
 ## Actions that cause damage
 
 - **Do not fit a cell the wrong way round: It can damage the board and the cell.**
-- **Do not short the cells, the test points or the XT30 contacts.**
+- **Do not short the cells, the test points or the XT30 contacts on J1 or the lead.**
 - **Do not charge below 0 °C or above 45 °C: The pack does not block cold charging, and charging a frozen cell damages it permanently.**
 - **Do not fit damaged, dented, swollen or leaking cells, or cells with torn wraps.**
 - **Do not bridge or replace the fuse: It is soldered to the board and is not user-serviceable. Contact PinGoblin support.**

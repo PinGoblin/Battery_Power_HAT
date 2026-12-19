@@ -7,7 +7,8 @@
 | Capacity | 3.0 Ah (21.6 Wh) with 3,000 mAh cells |
 | Recommended charge | CC/CV, 8.2–8.4 V, 2 A or less. PinGoblin UPS HAT+: 8.2 V at 1.5 A |
 | Continuous discharge current | 5 A |
-| Output | XT30 female plug on a 150 mm, 18 AWG lead (+ red, − black) |
+| Output | XT30 female connector on the board |
+| Lead to the PinGoblin UPS HAT+ | XT30 male-to-female lead (18 AWG or thicker; thicker means a lower AWG number, such as 16 AWG), not included |
 | Cell over-charge / over-discharge cut-off | 4.25 V / 2.80 V per cell |
 | Over-current cut-off | 9–17 A discharge; 10 A charge; short circuit off within 0.4 ms |
 | Fuse | 10 A, fast-acting, at the cells; soldered, not user-serviceable |
@@ -24,7 +25,7 @@
 | --- | --- |
 | Cell holders BT1 and BT2 | Hold the cells. The + end of each holder is marked; the holders face opposite ways |
 | SW1 | ON connects the output and runs the temperature monitor; OFF disconnects the output |
-| Output lead | XT30 female plug |
+| J1 | Output, XT30 female connector |
 | F1 | 10 A fuse, not user-serviceable |
 | RT1 | Temperature sensor, under the heat pad between the cells |
 

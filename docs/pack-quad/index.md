@@ -10,14 +10,15 @@ The PinGoblin UPS Pack QUAD is a protected 2-cell (2S) lithium-ion battery board
 | Balancing | A cell that reaches 4.20 V while charging is bled down, so the cells stay matched |
 | Temperature cut-off | 2 temperature sensors (RT1, RT2); either one switches the pack off. The pack switches off at 60 °C and back on below 56 °C |
 | On/off switch | OFF disconnects the output. ON restores it, even while the pack is plugged into the PinGoblin UPS HAT+ |
-| Output | 150 mm, 18 AWG lead with an XT30 female plug, 5 A continuous |
+| Output | XT30 female connector on the board, 5 A continuous |
 | Cell fitting | Cells clip into holders: No soldering |
 
 ## What's in the box
 
 | Item | Included |
 | --- | --- |
-| PinGoblin UPS Pack QUAD board, with cell holders, heat pad and XT30 lead fitted | ✓ |
+| PinGoblin UPS Pack QUAD board, with cell holders and heat pad fitted | ✓ |
+| XT30 male-to-female lead (18 AWG or thicker), to connect the pack to the PinGoblin UPS HAT+ J3 | ✗ |
 | 18650 cells (see [Cell requirements](cells.md)) | ✗ |
 | Charger, mounting screws | ✗ |
 

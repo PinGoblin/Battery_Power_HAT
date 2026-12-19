@@ -6,7 +6,7 @@ The PinGoblin UPS HAT+ takes any 2S lithium-ion pack that meets these requiremen
 | --- | --- |
 | Chemistry | Lithium-ion, 2 cells in series (2S): 7.2 V nominal, 8.4 V fully charged. |
 | Protection | The pack must have its own protection circuit: Over-charge, over-discharge, over-current and short circuit. The board has no cell protection. |
-| Connector | XT30 plug, wired + to pad 2 of J3. |
+| Connector | XT30 female, wired + to pad 2 of J3. The PinGoblin UPS Pack has an XT30 female connector on the board: Connect it to J3 with an XT30 male-to-female lead (18 AWG or thicker; thicker means a lower AWG number, such as 16 AWG). |
 | Discharge rating | 5 A continuous or more, for the board's full 5 A output. |
 | Capacity | 1.5 A charge current suits packs of 3,000 mAh or more (`--pack dual`); 2.0 A suits packs of 6,000 mAh or more (`--pack quad`). |
 

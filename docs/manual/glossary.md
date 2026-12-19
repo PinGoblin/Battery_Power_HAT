@@ -23,4 +23,4 @@
 | Shutdown hook | Part of the software that switches the board off at the end of a shutdown on battery |
 | UPS | Uninterruptible power supply: It keeps the Pi running when mains power fails |
 | Wh | Energy: Capacity (Ah) × voltage (V) |
-| XT30 | The 2-pin battery connector, J3 |
+| XT30 | The 2-pin battery connector: Male on the board (J3), female on the pack |
