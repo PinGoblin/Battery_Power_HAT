@@ -4,7 +4,7 @@ Register map: TI datasheet SLUSDV2. 16-bit registers are most significant byte f
 Voltages are in volts, currents in amps and temperatures in °C unless the name ends in
 `_mv`, `_ma` or `_raw`.
 
-The PinGoblin UPS HAT+ does not use OTG (it would drive VBUS on a sink-only USB-C port), the
+The PinGoblin 2S Battery Power HAT+ does not use OTG (it would drive VBUS on a sink-only USB-C port), the
 ACFET/RBFET input switches or MPPT, so this driver deliberately offers no way to turn
 them on. The board holds the TS input at normal temperature (60 % of REGN), so
 `ts_ignore` is not used by [`UPS`][ups_hat.board.UPS].
@@ -220,7 +220,7 @@ class BQ25798:
 
     Danger:
         This driver writes any value within the chip's own range, which can be outside
-        the PinGoblin UPS HAT+ limits and over-charge the cells. Set the charge voltage and
+        the PinGoblin 2S Battery Power HAT+ limits and over-charge the cells. Set the charge voltage and
         current through [`UPS`][ups_hat.board.UPS] instead.
 
     Example:
@@ -788,7 +788,7 @@ class BQ25798:
     def hvdcp(self):
         """HVDCP settings as `(HVDCP_EN, EN_9V, EN_12V)`. Read only.
 
-        The UPS HAT+ negotiates voltage with the STUSB4500, so leave these off.
+        The 2S Battery Power HAT+ negotiates voltage with the STUSB4500, so leave these off.
 
         Example:
             ```python
@@ -1093,7 +1093,7 @@ class BQ25798:
 
         `True` makes the charger behave as if at room temperature: no JEITA limits and no
         cold/hot stop. Reset to `False` by power-on reset, `REG_RST` and the I²C watchdog, so
-        re-apply it after any charger reset. Not needed on the PinGoblin UPS HAT+, whose TS
+        re-apply it after any charger reset. Not needed on the PinGoblin 2S Battery Power HAT+, whose TS
         input already reads as normal temperature.
 
         Example:

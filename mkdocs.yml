@@ -1,5 +1,5 @@
-site_name: PinGoblin UPS HAT+
-site_description: User manual and Python / MicroPython library for the PinGoblin UPS HAT+ for Raspberry Pi
+site_name: PinGoblin 2S Battery Power HAT+
+site_description: User manual and Python / MicroPython library for the PinGoblin 2S Battery Power HAT+ for Raspberry Pi
 repo_url: https://github.com/PinGoblin/UPS_HAT
 repo_name: PinGoblin/UPS_HAT
 edit_uri: edit/main/docs/
@@ -28,7 +28,7 @@ theme:
 
 nav:
   - Home: index.md
-  - UPS HAT+ User Manual:
+  - 2S Battery Power HAT+ User Manual:
       - manual/index.md
       - Installation: manual/installation.md
       - Operation: manual/operation.md
@@ -42,7 +42,7 @@ nav:
       - Board overview: manual/board-overview.md
       - Shipping, storage and disposal: manual/shipping-storage.md
       - "Appendix A: Electrical characteristics": manual/appendix-a.md
-      - "Appendix B: UPS HAT+ technical information": manual/appendix-b.md
+      - "Appendix B: 2S Battery Power HAT+ technical information": manual/appendix-b.md
       - Glossary: manual/glossary.md
       - Battery requirements: manual/battery.md
       - Important safety information: manual/safety.md
@@ -75,7 +75,7 @@ nav:
       - Storage, transport and disposal: series-adapter/storage.md
       - Glossary: series-adapter/glossary.md
       - Important safety information: series-adapter/safety.md
-  - UPS HAT+ API:
+  - 2S Battery Power HAT+ API:
       - api/index.md
       - Guide:
           - Installation: api/guide/install.md

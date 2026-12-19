@@ -1,6 +1,6 @@
 # Complete example: Power logger
 
-`examples/ups_logger.py` is a complete application built on the library. Use it as the starting point for your own project. It does everything a program that depends on the PinGoblin UPS HAT+ needs:
+`examples/ups_logger.py` is a complete application built on the library. Use it as the starting point for your own project. It does everything a program that depends on the PinGoblin 2S Battery Power HAT+ needs:
 
 | Part | What it does |
 |---|---|
@@ -54,7 +54,7 @@ The logger replaces the `ups-hat` service: Two programs that both shut the Pi do
 
     ```ini
     [Unit]
-    Description=PinGoblin UPS HAT+ power logger
+    Description=PinGoblin 2S Battery Power HAT+ power logger
     After=local-fs.target
 
     [Service]

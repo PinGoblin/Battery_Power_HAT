@@ -1,11 +1,11 @@
-# ups_hat: PinGoblin UPS HAT+ library for Python and MicroPython
+# ups_hat: PinGoblin 2S Battery Power HAT+ library for Python and MicroPython
 
-`ups_hat` reads and controls everything the PinGoblin UPS HAT+ can measure, control or report. The same code runs on a Raspberry Pi (Python 3.7 or later) and on MicroPython boards. It needs no third-party packages.
+`ups_hat` reads and controls everything the PinGoblin 2S Battery Power HAT+ can measure, control or report. The same code runs on a Raspberry Pi (Python 3.7 or later) and on MicroPython boards. It needs no third-party packages.
 
 **Documentation:** <https://pingoblin.github.io/UPS_HAT/>
 
-- **UPS HAT+ User Manual** (`docs/manual/`): Setting up and using the board and the battery pack.
-- **UPS HAT+ API** (`docs/api/`): Installation, concepts, power-off integration, fault codes and the full API reference.
+- **2S Battery Power HAT+ User Manual** (`docs/manual/`): Setting up and using the board and the battery pack.
+- **2S Battery Power HAT+ API** (`docs/api/`): Installation, concepts, power-off integration, fault codes and the full API reference.
 
 The files in `docs/` are the master copy of both. CI builds and publishes the site on every push to `main`.
 
@@ -46,7 +46,7 @@ try:
     ups = UPS(cells_parallel=1, cell_capacity_mah=3000)   # Raspberry Pi
     s = ups.poll()
 except (UPSError, OSError) as e:
-    raise SystemExit("UPS HAT+ not available: %s" % e)
+    raise SystemExit("2S Battery Power HAT+ not available: %s" % e)
 
 print(s.vbat, s.ibat, s.soc, s.on_battery)
 print(s.fault_codes())

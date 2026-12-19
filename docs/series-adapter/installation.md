@@ -14,7 +14,7 @@
 ## 1. Prepare the packs
 
 1. Use packs of one type only: All PinGoblin Battery Pack DUAL, or all PinGoblin Battery Pack QUAD.
-2. Charge every pack fully on the PinGoblin UPS HAT+ or a 2S charger. Packs at different charge levels drop out one after another as they run down.
+2. Charge every pack fully on the PinGoblin 2S Battery Power HAT+ or a 2S charger. Packs at different charge levels drop out one after another as they run down.
 3. Switch every pack OFF.
 
 !!! danger "Mixed packs"
@@ -28,12 +28,12 @@
 4. Switch every pack ON. Each slot with a pack shows green.
 5. Switch the adapter ON. The output is live.
 
-!!! danger "PinGoblin UPS HAT+"
-    **Never connect OUT to the PinGoblin UPS HAT+.** The adapter supplies up to 25.2 V; the PinGoblin UPS HAT+ accepts 8.4 V at most and is destroyed. Label the output lead with its voltage.
+!!! danger "PinGoblin 2S Battery Power HAT+"
+    **Never connect OUT to the PinGoblin 2S Battery Power HAT+.** The adapter supplies up to 25.2 V; the PinGoblin 2S Battery Power HAT+ accepts 8.4 V at most and is destroyed. Label the output lead with its voltage.
 
 ## Charging
 
-Charge each pack on its own, on the PinGoblin UPS HAT+ or a 2S charger. Never connect a charger or power supply to the adapter: There is no balancing between packs, and a pack that is OFF blocks the charge.
+Charge each pack on its own, on the PinGoblin 2S Battery Power HAT+ or a 2S charger. Never connect a charger or power supply to the adapter: There is no balancing between packs, and a pack that is OFF blocks the charge.
 
 ## Other equipment
 

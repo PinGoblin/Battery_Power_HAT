@@ -1,6 +1,6 @@
 # PinGoblin Battery Pack QUAD User Manual
 
-The PinGoblin Battery Pack QUAD is a protected 2-cell (2S) lithium-ion battery board for 4 × 18650 cells (2S2P). It is the battery for the PinGoblin UPS HAT+, and works with any equipment that takes a 2S lithium-ion battery on an XT30 connector. The protection, balancing, fuse and temperature cut-off are on the pack, next to the cells.
+The PinGoblin Battery Pack QUAD is a protected 2-cell (2S) lithium-ion battery board for 4 × 18650 cells (2S2P). It is the battery for the PinGoblin 2S Battery Power HAT+, and works with any equipment that takes a 2S lithium-ion battery on an XT30 connector. The protection, balancing, fuse and temperature cut-off are on the pack, next to the cells.
 
 This manual covers board version 1.2, marked "Ver 1.2 (2026)" on the underside.
 
@@ -15,7 +15,7 @@ This manual covers board version 1.2, marked "Ver 1.2 (2026)" on the underside.
 | Over-current protection | The output switches off at 9–17 A, and within 0.4 ms on a short circuit. 10 A fuse at the cells |
 | Balancing | A cell that reaches 4.20 V while charging is bled down, so the cells stay matched |
 | Temperature cut-off | 2 temperature sensors (RT1, RT2); either one switches the pack off. The pack switches off at 60 °C and back on below 56 °C |
-| On/off switch | OFF disconnects the output. ON restores it, even while the pack is plugged into the PinGoblin UPS HAT+ |
+| On/off switch | OFF disconnects the output. ON restores it, even while the pack is plugged into the PinGoblin 2S Battery Power HAT+ |
 | Output | XT30 female connector on the board, 5 A continuous |
 | Cell fitting | Cells clip into holders: No soldering |
 
@@ -24,7 +24,7 @@ This manual covers board version 1.2, marked "Ver 1.2 (2026)" on the underside.
 | Item | Included |
 | --- | --- |
 | PinGoblin Battery Pack QUAD board, with cell holders and heat pad fitted | ✓ |
-| XT30 male-to-female lead (18 AWG or thicker), to connect the pack to the PinGoblin UPS HAT+ J3 | ✗ |
+| XT30 male-to-female lead (18 AWG or thicker), to connect the pack to the PinGoblin 2S Battery Power HAT+ J3 | ✗ |
 | 18650 cells (see [Cell requirements](cells.md)) | ✗ |
 | Charger, mounting screws | ✗ |
 

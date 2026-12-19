@@ -1,8 +1,8 @@
-# PinGoblin UPS HAT+ Library
+# PinGoblin 2S Battery Power HAT+ Library
 
-The `ups_hat` library reads and controls everything the PinGoblin UPS HAT+ can measure, control or report. The same code runs on a Raspberry Pi (Python 3.7 or later) and on MicroPython boards such as the Raspberry Pi Pico and ESP32. It needs no third-party packages.
+The `ups_hat` library reads and controls everything the PinGoblin 2S Battery Power HAT+ can measure, control or report. The same code runs on a Raspberry Pi (Python 3.7 or later) and on MicroPython boards such as the Raspberry Pi Pico and ESP32. It needs no third-party packages.
 
-The library talks to two chips on the PinGoblin UPS HAT+ I²C bus:
+The library talks to two chips on the PinGoblin 2S Battery Power HAT+ I²C bus:
 
 | Chip | Function | Address |
 |---|---|---|
@@ -23,7 +23,7 @@ try:
     ups = UPS(cells_parallel=1, cell_capacity_mah=3000)   # Raspberry Pi
     s = ups.poll()
 except (UPSError, OSError) as e:
-    raise SystemExit("UPS HAT+ not available: %s" % e)
+    raise SystemExit("2S Battery Power HAT+ not available: %s" % e)
 
 print(s.vbat, s.ibat, s.soc, s.on_battery)
 print(s.fault_codes())

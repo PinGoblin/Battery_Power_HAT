@@ -1,4 +1,4 @@
-"""MicroPython example (for example a Raspberry Pi Pico): poll the PinGoblin UPS HAT+.
+"""MicroPython example (for example a Raspberry Pi Pico): poll the PinGoblin 2S Battery Power HAT+.
 
 Connect the HAT's header I²C pins to the board: pin 3 (SDA), pin 5 (SCL) and pin 6 (GND).
 Copy the ups_hat folder (or the precompiled .mpy files) to the board first:
@@ -28,7 +28,7 @@ else:
 try:
     ups = UPS(i2c, cells_parallel=1, cell_capacity_mah=3000, pi_monitor=False)
 except UPSError as e:
-    print("UPS HAT+ error:", e)
+    print("2S Battery Power HAT+ error:", e)
     sys.exit(1)
 
 ups.on_fault(lambda f: print("FAULT", f))
@@ -38,7 +38,7 @@ n = 0
 while polls is None or n < polls:
     s = ups.poll()
     if not s.charger_ok:
-        print("UPS HAT+ not answering: check the I2C wiring (SDA, SCL, GND) and pins.")
+        print("2S Battery Power HAT+ not answering: check the I2C wiring (SDA, SCL, GND) and pins.")
     print("{:5.2f} V {:+5.2f} A  SoC {}  {}".format(
         s.vbat or 0, s.ibat or 0, "--" if s.soc is None else "%.0f%%" % s.soc,
         "battery" if s.on_battery else "mains"))

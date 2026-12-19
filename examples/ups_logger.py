@@ -1,6 +1,6 @@
-"""PinGoblin UPS HAT+ power logger: a complete example application (Raspberry Pi).
+"""PinGoblin 2S Battery Power HAT+ power logger: a complete example application (Raspberry Pi).
 
-Uses the ups_hat library for everything a project that depends on the PinGoblin UPS HAT+
+Uses the ups_hat library for everything a project that depends on the PinGoblin 2S Battery Power HAT+
 needs:
 
 - Opens the board and reports a clear message if I2C or the board is missing.
@@ -35,7 +35,7 @@ def say(msg):
 
 
 def main(argv=None):
-    ap = argparse.ArgumentParser(description="PinGoblin UPS HAT+ power logger")
+    ap = argparse.ArgumentParser(description="PinGoblin 2S Battery Power HAT+ power logger")
     ap.add_argument("--pack", choices=["dual", "quad"], default="dual", help="Battery pack type (default dual)")
     ap.add_argument("--cell-mah", type=float, default=3000, help="rated capacity of one cell (default 3000)")
     ap.add_argument("--interval", type=float, default=10, help="seconds between CSV rows (default 10)")
@@ -73,7 +73,7 @@ def main(argv=None):
         say("I2C error: %s" % e)
         return 1
     except UPSError as e:
-        say("UPS HAT+ error: %s" % e)
+        say("2S Battery Power HAT+ error: %s" % e)
         return 1
 
     # 2. React to faults as they appear and clear ----------------------------------------------
@@ -105,7 +105,7 @@ def main(argv=None):
                 mock_power_cut(i2c, n)
             s = ups.poll()
             if not s.charger_ok:
-                say("The board is not answering: check that the UPS HAT+ is seated on the header")
+                say("The board is not answering: check that the 2S Battery Power HAT+ is seated on the header")
             elif s.on_battery != on_battery:
                 if s.on_battery:
                     say("Mains lost: running on the pack (%s %% charge, %s h left)"

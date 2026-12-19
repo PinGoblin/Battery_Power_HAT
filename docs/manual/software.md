@@ -1,6 +1,6 @@
 # Software
 
-The `ups_hat` library and its `ups-hat` service do everything the PinGoblin UPS HAT+ needs from the Pi. They are installed in [Installation](installation.md). The [UPS HAT+ API](../api/index.md) section documents the library in full.
+The `ups_hat` library and its `ups-hat` service do everything the PinGoblin 2S Battery Power HAT+ needs from the Pi. They are installed in [Installation](installation.md). The [2S Battery Power HAT+ API](../api/index.md) section documents the library in full.
 
 ## What the service does
 

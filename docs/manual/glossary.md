@@ -21,6 +21,6 @@
 | Service (`ups-hat`) | The program that runs on the Pi, watches the battery and shuts the Pi down at low battery |
 | Ship mode | The board's off state: It disconnects the battery and draws 11 µA. Press SW1 or plug in the adapter to wake it |
 | Shutdown hook | Part of the software that switches the board off at the end of a shutdown on battery |
-| UPS | Uninterruptible power supply: It keeps the Pi running when mains power fails |
+| UPS | Uninterruptible power supply: It keeps a device running when its main power fails. The board works as one, and the software's main class is named `UPS` |
 | Wh | Energy: Capacity (Ah) × voltage (V) |
 | XT30 | The 2-pin battery connector: Male on the board (J3), female on the pack |

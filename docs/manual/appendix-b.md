@@ -1,6 +1,6 @@
-# Appendix B: PinGoblin UPS HAT+ technical information
+# Appendix B: PinGoblin 2S Battery Power HAT+ technical information
 
-The PinGoblin UPS HAT+ ratings on one page. Ranges are worst case over component tolerances; the typical value is in the notes. [Appendix A](appendix-a.md) gives the full electrical characteristics and their conditions.
+The PinGoblin 2S Battery Power HAT+ ratings on one page. Ranges are worst case over component tolerances; the typical value is in the notes. [Appendix A](appendix-a.md) gives the full electrical characteristics and their conditions.
 
 | Parameter | Value or range | Notes |
 | --- | --- | --- |

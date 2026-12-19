@@ -17,8 +17,8 @@
 | NMC, NCA | Lithium-ion cell chemistries, 3.6–3.7 V nominal, 4.2 V full, that this pack supports |
 | NTC | A temperature sensor whose resistance falls as it warms; RT1 on this pack |
 | P+, P− | Test points TP5 and TP4 on the pack output, after the protection and the fuse |
-| PinGoblin UPS HAT+ | The Raspberry Pi battery backup board this pack is designed for |
+| PinGoblin 2S Battery Power HAT+ | The Raspberry Pi battery backup board this pack is designed for |
 | Protected cell | A cell with its own protection circuit in its wrap. This pack needs unprotected cells, because it provides the protection |
 | Short circuit | A direct connection between + and −; the pack switches off within 0.4 ms |
 | Wh | Energy: Capacity (Ah) × voltage (V) |
-| XT30 | The keyed 2-pin battery connector: The female socket J1 on the pack and the male J3 on the PinGoblin UPS HAT+, joined by a male-to-female lead |
+| XT30 | The keyed 2-pin battery connector: The female socket J1 on the pack and the male J3 on the PinGoblin 2S Battery Power HAT+, joined by a male-to-female lead |

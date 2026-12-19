@@ -1,4 +1,4 @@
-"""PinGoblin UPS HAT+ monitoring service for Raspberry Pi OS.
+"""PinGoblin 2S Battery Power HAT+ monitoring service for Raspberry Pi OS.
 
 - Polls the board every 2 s.
 - Logs every new and cleared fault (to the journal when run under systemd).
@@ -33,7 +33,7 @@ def log(msg):
 
 
 def main(argv=None):
-    ap = argparse.ArgumentParser(description="PinGoblin UPS HAT+ monitoring service")
+    ap = argparse.ArgumentParser(description="PinGoblin 2S Battery Power HAT+ monitoring service")
     ap.add_argument("--mock", action="store_true", help="use a simulated board")
     ap.add_argument("--polls", type=int, default=None, help="stop after this many polls")
     args = ap.parse_args(argv)
@@ -67,7 +67,7 @@ def main(argv=None):
         log("I²C error: %s" % e)
         return 1
     except UPSError as e:
-        log("UPS HAT+ error: %s" % e)
+        log("2S Battery Power HAT+ error: %s" % e)
         return 1
 
     ups.on_fault(lambda f: log("FAULT %s" % f))

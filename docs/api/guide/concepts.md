@@ -60,7 +60,7 @@ It checks these every minute and re-applies them after a charger reset, reportin
 | Level | Action |
 |---|---|
 | 5 % SoC, or 6.2 V under load | The library sets `should_shutdown`. The [power-off integration](power-off.md) shuts the Pi down. |
-| 5.6 V (2.8 V per cell) | The PinGoblin UPS HAT+ switches its 5.1 V output off, whether or not software is running. It switches back on above 6.1 V. |
+| 5.6 V (2.8 V per cell) | The PinGoblin 2S Battery Power HAT+ switches its 5.1 V output off, whether or not software is running. It switches back on above 6.1 V. |
 
 Change the first level with `low_battery_soc` and `low_battery_voltage`.
 

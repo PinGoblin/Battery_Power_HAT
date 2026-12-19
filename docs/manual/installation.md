@@ -2,7 +2,7 @@
 
 You need Raspberry Pi OS Bookworm or later, an internet connection, and a USB-C PD adapter that offers 9 V or 15 V at 3 A (see [Power sources](power-sources.md)).
 
-**Minimum connections:** The PinGoblin UPS HAT+ on the Pi's 40-pin header, a battery pack on J3 (PinGoblin Battery Pack: through an XT30 male-to-female lead, 18 AWG or thicker), and the USB-C adapter in J1.
+**Minimum connections:** The PinGoblin 2S Battery Power HAT+ on the Pi's 40-pin header, a battery pack on J3 (PinGoblin Battery Pack: through an XT30 male-to-female lead, 18 AWG or thicker), and the USB-C adapter in J1.
 
 | Connection | Status |
 | --- | --- |
@@ -17,7 +17,7 @@ You need Raspberry Pi OS Bookworm or later, an internet connection, and a USB-C 
 2. Connect the USB-C adapter to J1. The Pi starts.
 
 !!! info "The Pi's own USB-C port"
-    The Pi needs no supply of its own. If one is connected, the PinGoblin UPS HAT+ blocks it from feeding back into the board.
+    The Pi needs no supply of its own. If one is connected, the PinGoblin 2S Battery Power HAT+ blocks it from feeding back into the board.
 
 ## 2. Enable I²C
 
@@ -86,11 +86,11 @@ try:
     ups = UPS(cells_parallel=1, cell_capacity_mah=3000)   # cells_parallel=2 for a QUAD pack
     s = ups.poll()
 except (UPSError, OSError) as e:
-    raise SystemExit("UPS HAT+ not available: %s" % e)
+    raise SystemExit("2S Battery Power HAT+ not available: %s" % e)
 
 print(s.vbat, s.ibat, s.soc, s.on_battery)
 print(s.fault_codes())
 print(ups.report(s))
 ```
 
-It prints the battery voltage (V), the battery current (A), the charge (%) and whether the Pi is on battery, then any fault codes and a full report. The [UPS HAT+ API](../api/index.md) documents every reading, and its [Complete example](../api/guide/example.md) is a full program that logs readings and reacts to power cuts.
+It prints the battery voltage (V), the battery current (A), the charge (%) and whether the Pi is on battery, then any fault codes and a full report. The [2S Battery Power HAT+ API](../api/index.md) documents every reading, and its [Complete example](../api/guide/example.md) is a full program that logs readings and reacts to power cuts.

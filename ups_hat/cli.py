@@ -37,7 +37,7 @@ HOOK = "usr/lib/systemd/system-shutdown/ups-hat-shutdown"
 RUN_DIR = "/run/ups-hat"
 LOWBATT_FLAG = "/run/ups-lowbatt"
 
-_SETTINGS_TEXT = """# PinGoblin UPS HAT+ settings, read by the ups-hat service and its shutdown hook.
+_SETTINGS_TEXT = """# PinGoblin 2S Battery Power HAT+ settings, read by the ups-hat service and its shutdown hook.
 # After editing: sudo systemctl restart ups-hat
 
 # 1 = DUAL pack (2 cells), 2 = QUAD pack (4 cells)
@@ -51,7 +51,7 @@ UPS_HAT_LOW_SOC={soc}
 """
 
 _UNIT_TEXT = """[Unit]
-Description=PinGoblin UPS HAT+ monitor
+Description=PinGoblin 2S Battery Power HAT+ monitor
 After=local-fs.target
 
 [Service]
@@ -66,7 +66,7 @@ WantedBy=multi-user.target
 """
 
 _HOOK_TEXT = """#!/bin/sh
-# PinGoblin UPS HAT+ shutdown hook, installed by 'ups-hat install'.
+# PinGoblin 2S Battery Power HAT+ shutdown hook, installed by 'ups-hat install'.
 # systemd runs it as the very last step of a shutdown, with the action as $1.
 # poweroff/halt: no adapter -> ship mode (board off); adapter and a low-battery
 # shutdown -> power-cycle so the Pi starts again on mains. Never acts on reboot.
