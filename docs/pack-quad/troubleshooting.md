@@ -1,6 +1,6 @@
 # Troubleshooting
 
-Use a multimeter on the test points (see [Specifications](specifications.md#test-points)). Switch the pack OFF before removing or fitting cells.
+Use a multimeter on the test points on the underside of the board (see [Specifications](specifications.md#test-points)). "Output" means TP5 (P+) to TP4 (P−). Switch the pack OFF before removing or fitting cells.
 
 | Symptom | Likely cause | Fix |
 | --- | --- | --- |

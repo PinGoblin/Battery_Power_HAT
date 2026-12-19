@@ -2,6 +2,10 @@
 
 **Minimum connections:** 4 matched cells in the holders **(Required)**, and an XT30 male-to-female lead (18 AWG or thicker) from J1 to the PinGoblin UPS HAT+ J3, or a 2S charger on J1 **(Required)**.
 
+![Top view of the pack: the + and − (spring) end of each holder, RT1 and RT2 between the holders, SW1 and J1 on the right-hand edge](images/pack-quad-top.png)
+
+*Cell 1 pair: BT1 and BT3, + end on the left. Cell 2 pair: BT2 and BT4, + end on the right. The − end of each holder has the spring.*
+
 ## 1. Fit the cells
 
 1. Switch the pack OFF and disconnect it.
@@ -9,7 +13,9 @@
 3. Check that each heat pad stands on its temperature sensor between the holders.
 4. Fit cell 1 in BT1, then its partner in BT3, matching the + marks.
 5. Fit cell 2 in BT2, then its partner in BT4. BT2 and BT4 face the other way.
-6. Switch the pack ON. J1 reads the pack voltage, 6.0–8.4 V. If it reads 0 V, see [Troubleshooting](troubleshooting.md).
+6. Switch the pack ON. Measure the output on the underside test points, TP5 (P+) to TP4 (P−): 6.0–8.4 V. If it reads 0 V, see [Troubleshooting](troubleshooting.md).
+
+![Pack with all four cells fitted and the switch ON](images/pack-quad-3d-cells.png)
 
 !!! danger "Matching cells"
     **Cells in the same pair must be within 0.1 V of each other before fitting.** Paired cells are joined directly: When the second cell goes in, current flows between them at once, 5 A for a 0.3 V difference.
