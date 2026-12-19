@@ -1,6 +1,6 @@
 # Installation
 
-**Minimum connections:** 4 matched cells in the holders **(Required)**, and an XT30 male-to-female lead (18 AWG or thicker) from J1 to the PinGoblin UPS HAT+ J3, or a 2S charger on J1 **(Required)**.
+**Minimum connections:** 4 matched cells in the holders **(Required)**, and an XT30 male-to-female lead (18 AWG or thicker) from J1 to the PinGoblin 2S Battery Power HAT+ J3, or a 2S charger on J1 **(Required)**.
 
 ![Top view of the pack: the + and − (spring) end of each holder, RT1 and RT2 between the holders, SW1 and J1 on the right-hand edge](images/pack-quad-top.png)
 
@@ -20,16 +20,16 @@
 !!! danger "Matching cells"
     **Cells in the same pair must be within 0.1 V of each other before fitting.** Paired cells are joined directly: When the second cell goes in, current flows between them at once, 5 A for a 0.3 V difference.
 
-## 2. Connect it to the PinGoblin UPS HAT+
+## 2. Connect it to the PinGoblin 2S Battery Power HAT+
 
-1. Plug the male end of an XT30 male-to-female lead (18 AWG or thicker) into J1 on the pack, and the female end into J3 on the PinGoblin UPS HAT+. A lead thinner than 18 AWG gets hot and drops voltage at 5 A.
-2. When you install the PinGoblin UPS HAT+ software, choose this pack:
+1. Plug the male end of an XT30 male-to-female lead (18 AWG or thicker) into J1 on the pack, and the female end into J3 on the PinGoblin 2S Battery Power HAT+. A lead thinner than 18 AWG gets hot and drops voltage at 5 A.
+2. When you install the PinGoblin 2S Battery Power HAT+ software, choose this pack:
 
     ```bash
     sudo ups-hat install --pack quad --cell-mah 3000
     ```
 
-    Change `3000` to the capacity printed on one cell. The PinGoblin UPS HAT+ then charges the pack to 8.2 V at 2.0 A.
+    Change `3000` to the capacity printed on one cell. The PinGoblin 2S Battery Power HAT+ then charges the pack to 8.2 V at 2.0 A.
 
 3. Give the pack a full first charge. The balancer levels the cells and the charge gauge gets a full reference point.
 
@@ -37,7 +37,7 @@
 
 The pack powers any equipment that works from 5.6–8.4 V, draws 5 A or less continuously, and needs no battery temperature or data wire.
 
-To charge it without the PinGoblin UPS HAT+, use a 2S lithium-ion CC/CV charger set to 8.2–8.4 V and 4 A or less, with the pack switched ON. Do not use a LiFePO4, lead-acid or NiMH charger. A balance plug is not needed: The pack balances itself.
+To charge it without the PinGoblin 2S Battery Power HAT+, use a 2S lithium-ion CC/CV charger set to 8.2–8.4 V and 4 A or less, with the pack switched ON. Do not use a LiFePO4, lead-acid or NiMH charger. A balance plug is not needed: The pack balances itself.
 
 ## Replacing cells
 

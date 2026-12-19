@@ -28,7 +28,7 @@ Lithium-ion battery packs store a lot of energy. Misuse can cause fire, burns or
 
 ## Intended use
 
-The PinGoblin UPS HAT+ is a power accessory for a Raspberry Pi in indoor, non-critical applications. Do not use it in medical, life-support or safety-critical equipment.
+The PinGoblin 2S Battery Power HAT+ is a power accessory for a Raspberry Pi in indoor, non-critical applications. Do not use it in medical, life-support or safety-critical equipment.
 
 ## In an emergency
 

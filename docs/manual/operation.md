@@ -1,6 +1,6 @@
 # Operation
 
-The PinGoblin UPS HAT+ has no processor of its own. The Raspberry Pi reads the board over I²C and decides when to shut down, so install the `ups-hat` service for safe shutdowns (see [Installation](installation.md)).
+The PinGoblin 2S Battery Power HAT+ has no processor of its own. The Raspberry Pi reads the board over I²C and decides when to shut down, so install the `ups-hat` service for safe shutdowns (see [Installation](installation.md)).
 
 | State | What happens | LEDs |
 | --- | --- | --- |

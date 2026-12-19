@@ -17,7 +17,7 @@
 
     To install a particular release, add its tag: `git+https://github.com/PinGoblin/UPS_HAT@v1.4.0`.
 
-4. Check that the library can see the PinGoblin UPS HAT+:
+4. Check that the library can see the PinGoblin 2S Battery Power HAT+:
 
     ```sh
     ups-hat status
@@ -25,7 +25,7 @@
 
 ## MicroPython
 
-Connect the PinGoblin UPS HAT+ header I²C pins to the board: Pin 3 (SDA), pin 5 (SCL) and pin 6 (GND).
+Connect the PinGoblin 2S Battery Power HAT+ header I²C pins to the board: Pin 3 (SDA), pin 5 (SCL) and pin 6 (GND).
 
 === "Precompiled files (recommended)"
 

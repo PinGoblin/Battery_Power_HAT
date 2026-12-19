@@ -2,22 +2,22 @@
 
 You need Raspberry Pi OS Bookworm or later, an internet connection, and a USB-C PD adapter that offers 9 V or 15 V at 3 A (see [Power sources](power-sources.md)).
 
-**Minimum connections:** The PinGoblin UPS HAT+ on the Pi's 40-pin header, a battery pack on J3 (PinGoblin UPS Pack: through an XT30 male-to-female lead, 18 AWG or thicker), and the USB-C adapter in J1.
+**Minimum connections:** The PinGoblin 2S Battery Power HAT+ on the Pi's 40-pin header, a battery pack on J3 (PinGoblin Battery Pack: through an XT30 male-to-female lead, 18 AWG or thicker), and the USB-C adapter in J1.
 
 | Connection | Status |
 | --- | --- |
 | 40-pin header to the Raspberry Pi | **(Required)** |
 | J3: Battery pack, XT30 (see [Battery requirements](battery.md)) | **(Required)** for battery backup |
-| XT30 male-to-female lead (18 AWG or thicker), PinGoblin UPS Pack to J3 | **(Required)** with the PinGoblin UPS Pack |
+| XT30 male-to-female lead (18 AWG or thicker), PinGoblin Battery Pack to J3 | **(Required)** with the PinGoblin Battery Pack |
 | J1: USB-C PD adapter | **(Required)** for the first start and for charging |
 
 ## 1. Connect power
 
-1. Switch the battery pack on, if it has a switch, and connect it to J3. PinGoblin UPS Pack: Plug the male end of the XT30 male-to-female lead (18 AWG or thicker) into the pack and the female end into J3.
+1. Switch the battery pack on, if it has a switch, and connect it to J3. PinGoblin Battery Pack: Plug the male end of the XT30 male-to-female lead (18 AWG or thicker) into the pack and the female end into J3.
 2. Connect the USB-C adapter to J1. The Pi starts.
 
 !!! info "The Pi's own USB-C port"
-    The Pi needs no supply of its own. If one is connected, the PinGoblin UPS HAT+ blocks it from feeding back into the board.
+    The Pi needs no supply of its own. If one is connected, the PinGoblin 2S Battery Power HAT+ blocks it from feeding back into the board.
 
 ## 2. Enable I²C
 
@@ -35,13 +35,13 @@ sudo pip install --break-system-packages git+https://github.com/PinGoblin/UPS_HA
 
 The service shuts the Pi down cleanly at 5 % charge, then switches the board off. Change `3000` to the capacity printed on one cell (mAh):
 
-=== "2 cells (2S1P), such as the PinGoblin UPS Pack DUAL"
+=== "2 cells (2S1P), such as the PinGoblin Battery Pack DUAL"
 
     ```bash
     sudo ups-hat install --pack dual --cell-mah 3000
     ```
 
-=== "4 cells (2S2P), such as the PinGoblin UPS Pack QUAD"
+=== "4 cells (2S2P), such as the PinGoblin Battery Pack QUAD"
 
     ```bash
     sudo ups-hat install --pack quad --cell-mah 3000
@@ -86,11 +86,11 @@ try:
     ups = UPS(cells_parallel=1, cell_capacity_mah=3000)   # cells_parallel=2 for a QUAD pack
     s = ups.poll()
 except (UPSError, OSError) as e:
-    raise SystemExit("UPS HAT+ not available: %s" % e)
+    raise SystemExit("2S Battery Power HAT+ not available: %s" % e)
 
 print(s.vbat, s.ibat, s.soc, s.on_battery)
 print(s.fault_codes())
 print(ups.report(s))
 ```
 
-It prints the battery voltage (V), the battery current (A), the charge (%) and whether the Pi is on battery, then any fault codes and a full report. The [UPS HAT+ API](../api/index.md) documents every reading, and its [Complete example](../api/guide/example.md) is a full program that logs readings and reacts to power cuts.
+It prints the battery voltage (V), the battery current (A), the charge (%) and whether the Pi is on battery, then any fault codes and a full report. The [2S Battery Power HAT+ API](../api/index.md) documents every reading, and its [Complete example](../api/guide/example.md) is a full program that logs readings and reacts to power cuts.

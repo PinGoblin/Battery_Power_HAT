@@ -46,7 +46,7 @@ i2c = I2C(0, sda=Pin(4), scl=Pin(5), freq=400000)
 try:
     ups = UPS(i2c, cells_parallel=1, cell_capacity_mah=3000, pi_monitor=False)
 except UPSError as e:
-    print("UPS HAT+ not available:", e)
+    print("2S Battery Power HAT+ not available:", e)
     raise SystemExit(1)
 
 led = Pin("LED", Pin.OUT)

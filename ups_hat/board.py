@@ -1,4 +1,4 @@
-"""This module exposes a high-level interface to the PinGoblin UPS HAT+.
+"""This module exposes a high-level interface to the PinGoblin 2S Battery Power HAT+.
 
 [`UPS`][ups_hat.board.UPS] is the class most programs use. Each
 [`poll()`][ups_hat.board.UPS.poll] returns a [`Snapshot`][ups_hat.board.Snapshot].
@@ -185,7 +185,7 @@ class Snapshot:
 
 
 class UPS:
-    """The UPS HAT+.
+    """The 2S Battery Power HAT+.
 
     Creating the object connects to both chips and, with `auto_configure`, applies the
     charger settings. Call [`poll()`][ups_hat.board.UPS.poll] every 1–5 s.
@@ -313,7 +313,7 @@ class UPS:
         if self.charger is None:
             self._connect()
         if self.charger is None:
-            raise DeviceNotFound("BQ25798 charger not answering at 0x6B: check that the PinGoblin UPS "
+            raise DeviceNotFound("BQ25798 charger not answering at 0x6B: check that the PinGoblin 2S Battery Power "
                                  "HAT+ is seated on the header and I2C is enabled")
         return self.charger
 
@@ -322,7 +322,7 @@ class UPS:
             self._connect()
         if self.pd is None:
             raise DeviceNotFound("STUSB4500 USB-C controller not answering at 0x28: check that the PinGoblin "
-                                 "UPS HAT+ is seated on the header and I2C is enabled")
+                                 "2S Battery Power HAT+ is seated on the header and I2C is enabled")
         return self.pd
 
     # ---- configuration ---------------------------------------------------------------

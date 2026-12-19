@@ -4,10 +4,10 @@
     **[`ship_mode()`][ups_hat.board.UPS.ship_mode], [`shutdown_mode()`][ups_hat.board.UPS.shutdown_mode] and [`system_reset()`][ups_hat.board.UPS.system_reset] cut power to the Pi immediately, or after 10 s with `delay=True`.** A Pi that is still running can corrupt its SD card or SSD. Call them only after the Pi has shut down, as the [shutdown hook](power-off.md) does.
 
 !!! danger "USB-C controller NVM"
-    **`restore_pd_defaults(write_nvm=True)` and `STUSB4500.write_nvm()` reprogram the USB-C controller's NVM, which has limited write endurance.** The PinGoblin UPS HAT+ leaves the factory programmed. Use `restore_pd_defaults()` without `write_nvm` to correct the settings until the next power cycle, and contact PinGoblin support if `PD_CONFIG_MISMATCH` returns after a restart.
+    **`restore_pd_defaults(write_nvm=True)` and `STUSB4500.write_nvm()` reprogram the USB-C controller's NVM, which has limited write endurance.** The PinGoblin 2S Battery Power HAT+ leaves the factory programmed. Use `restore_pd_defaults()` without `write_nvm` to correct the settings until the next power cycle, and contact PinGoblin support if `PD_CONFIG_MISMATCH` returns after a restart.
 
 !!! danger "Driver-level settings"
-    **The `BQ25798` driver accepts values outside the PinGoblin UPS HAT+ limits, and can over-charge the cells.** Set the charge voltage and charge current through the `UPS` class, which keeps them within the limits below.
+    **The `BQ25798` driver accepts values outside the PinGoblin 2S Battery Power HAT+ limits, and can over-charge the cells.** Set the charge voltage and charge current through the `UPS` class, which keeps them within the limits below.
 
 ## Limits
 
@@ -21,7 +21,7 @@ The `UPS` class clamps a value outside these limits to the nearest limit.
 
 ## USB-C adapter
 
-Use a USB PD adapter that offers 9 V or 15 V at 3 A. A 9 V adapter carries up to 22 W of Pi load; above that, and on any 5 V source, the UPS Pack makes up the difference.
+Use a USB PD adapter that offers 9 V or 15 V at 3 A. A 9 V adapter carries up to 22 W of Pi load; above that, and on any 5 V source, the battery pack makes up the difference.
 
 ## Boards without the ship FET
 

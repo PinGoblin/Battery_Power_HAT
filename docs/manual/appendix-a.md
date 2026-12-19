@@ -1,6 +1,6 @@
 # Appendix A: Electrical characteristics
 
-These limits apply to the PinGoblin UPS HAT+ Ver 1.4 over 0–45 °C ambient, unless the Conditions column says otherwise. Typical values are at 25 °C with an 8.0 V pack. Minimum and maximum values combine the component datasheet limits with the board's 1 % resistor values.
+These limits apply to the PinGoblin 2S Battery Power HAT+ Ver 1.4 over 0–45 °C ambient, unless the Conditions column says otherwise. Typical values are at 25 °C with an 8.0 V pack. Minimum and maximum values combine the component datasheet limits with the board's 1 % resistor values.
 
 ## A.1 USB-C input
 
@@ -61,8 +61,8 @@ The output switch-on and switch-off limits include the converter's enable-thresh
 
 | Parameter | Conditions | Min | Typ | Max | Unit |
 | --- | --- | --- | --- | --- | --- |
-| PinGoblin UPS HAT+ in ship mode (board off) | 8 V pack, Pi off |  | 11 | 20 | µA |
-| PinGoblin UPS HAT+ running, no load | Output on, Pi disconnected, includes the 5 V LED |  | 3 |  | mA |
+| PinGoblin 2S Battery Power HAT+ in ship mode (board off) | 8 V pack, Pi off |  | 11 | 20 | µA |
+| PinGoblin 2S Battery Power HAT+ running, no load | Output on, Pi disconnected, includes the 5 V LED |  | 3 |  | mA |
 
 These figures are the board's drain only. The pack's own drain is in its documentation.
 

@@ -1,4 +1,4 @@
-"""UPS HAT+ for Raspberry Pi: Python and MicroPython library.
+"""2S Battery Power HAT+ for Raspberry Pi: Python and MicroPython library.
 
 The package re-exports everything most programs need, so `from ups_hat import UPS`
 is enough for normal use.

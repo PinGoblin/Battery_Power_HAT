@@ -1,6 +1,6 @@
 # Compatibility
 
-The PinGoblin UPS HAT+ is designed for the Raspberry Pi 5 and works with any Raspberry Pi that has the standard 40-pin header.
+The PinGoblin 2S Battery Power HAT+ is designed for the Raspberry Pi 5 and works with any Raspberry Pi that has the standard 40-pin header.
 
 | Raspberry Pi model | Supported | Notes |
 | --- | --- | --- |

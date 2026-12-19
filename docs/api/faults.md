@@ -62,6 +62,6 @@ Every fault the library reports, with what to do. [`CATALOGUE`][ups_hat.faults.C
 | `CABLE_RESISTANCE_HIGH` | warning | inferred | High voltage drop in the USB-C cable or connector. | Use a shorter or better USB-C cable (rated 3 A or 5 A). |
 | `OUTPUT_5V_FAULT` | critical | inferred | 5 V output is low while the battery/adapter rail is healthy. | Remove USB devices and accessories from the Pi. If the fault returns with only the Pi connected, contact PinGoblin support. |
 | `OUTPUT_OVERLOAD` | warning | inferred | Output power is near the 25 W limit. | Reduce the load on the Pi and its USB ports. |
-| `PI_EXTERNAL_SUPPLY` | info | inferred | The Pi appears to be powered from its own USB-C supply. | The UPS HAT+ is not carrying the load. Remove the Pi's own supply to get battery backup. |
+| `PI_EXTERNAL_SUPPLY` | info | inferred | The Pi appears to be powered from its own USB-C supply. | The 2S Battery Power HAT+ is not carrying the load. Remove the Pi's own supply to get battery backup. |
 | `PI_UNDERVOLTAGE` | warning | pi | The Pi reports under-voltage on its 5 V input. | Remove USB devices from the Pi. If it returns, use a USB-C PD adapter that offers 15 V at 3 A. |
 | `PI_UNDERVOLTAGE_OCCURRED` | info | pi | The Pi has seen under-voltage since boot. | — |

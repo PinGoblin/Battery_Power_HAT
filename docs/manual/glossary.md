@@ -16,11 +16,11 @@
 | mAh, Ah | Capacity: The charge a cell or pack holds |
 | PD (USB Power Delivery) | The USB-C standard that lets the board ask the adapter for 9 V or 15 V |
 | PD contract | The voltage and current the adapter and the board agree on, for example 9 V at 3 A |
-| PinGoblin UPS Pack | The officially supported battery packs: DUAL (2 cells) and QUAD (4 cells), each with its own manual |
+| PinGoblin Battery Pack | The officially supported battery packs: DUAL (2 cells) and QUAD (4 cells), each with its own manual |
 | Protection circuit | The circuit in a battery pack that switches it off on over-charge, over-discharge, over-current or a short circuit |
 | Service (`ups-hat`) | The program that runs on the Pi, watches the battery and shuts the Pi down at low battery |
 | Ship mode | The board's off state: It disconnects the battery and draws 11 µA. Press SW1 or plug in the adapter to wake it |
 | Shutdown hook | Part of the software that switches the board off at the end of a shutdown on battery |
-| UPS | Uninterruptible power supply: It keeps the Pi running when mains power fails |
+| UPS | Uninterruptible power supply: It keeps a device running when its main power fails. The board works as one, and the software's main class is named `UPS` |
 | Wh | Energy: Capacity (Ah) × voltage (V) |
 | XT30 | The 2-pin battery connector: Male on the board (J3), female on the pack |

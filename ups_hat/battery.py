@@ -49,7 +49,7 @@ class BatteryMonitor:
     Usable on its own: feed it measurements with [`update()`][ups_hat.battery.BatteryMonitor.update].
 
     Args:
-        series: Cells in series (2 on the UPS HAT+).
+        series: Cells in series (2 on the 2S Battery Power HAT+).
         parallel: Cells in parallel: 1 = 2S1P, 2 = 2S2P.
         cell_capacity_mah: Rated capacity of one cell (mAh).
         full_cell_voltage: Cell voltage that counts as 100 % (V).

@@ -60,7 +60,7 @@ It checks these every minute and re-applies them after a charger reset, reportin
 | Level | Action |
 |---|---|
 | 5 % SoC, or 6.2 V under load | The library sets `should_shutdown`. The [power-off integration](power-off.md) shuts the Pi down. |
-| 5.6 V (2.8 V per cell) | The PinGoblin UPS HAT+ switches its 5.1 V output off, whether or not software is running. It switches back on above 6.1 V. |
+| 5.6 V (2.8 V per cell) | The PinGoblin 2S Battery Power HAT+ switches its 5.1 V output off, whether or not software is running. It switches back on above 6.1 V. |
 
 Change the first level with `low_battery_soc` and `low_battery_voltage`.
 
@@ -84,4 +84,4 @@ with LinuxI2C(1) as i2c:
 The BQ25798 driver has no way to turn on OTG, ACFET/RBFET or MPPT. OTG would drive voltage back into the USB-C port, which is sink-only.
 
 !!! danger "Settings written through the drivers"
-    The drivers accept any value in the chip's own range, for example a charge voltage up to 18.8 V. A charge voltage or charge current that does not suit the UPS Pack can over-charge or damage the cells. Use the [`UPS`][ups_hat.board.UPS] methods, which clamp every value to the board's limits, unless you need a register the `UPS` class does not cover.
+    The drivers accept any value in the chip's own range, for example a charge voltage up to 18.8 V. A charge voltage or charge current that does not suit the battery pack can over-charge or damage the cells. Use the [`UPS`][ups_hat.board.UPS] methods, which clamp every value to the board's limits, unless you need a register the `UPS` class does not cover.

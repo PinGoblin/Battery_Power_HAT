@@ -1,4 +1,4 @@
-"""Simulated PinGoblin UPS HAT+ for running the examples without hardware (--mock).
+"""Simulated PinGoblin 2S Battery Power HAT+ for running the examples without hardware (--mock).
 
 Uses the register-level simulator in tests/sim.py, so run the examples from a copy of
 the repository. The simulated board is on mains power, charging a DUAL pack at 7.8 V

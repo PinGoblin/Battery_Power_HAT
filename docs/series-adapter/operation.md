@@ -10,7 +10,7 @@ Each slot has a green and a red light.
 | Off | On | The slot is empty, or its pack is OFF or has cut off. Another pack is supplying |
 | Off | Off | No pack is supplying: Every pack is OFF, cut off or missing |
 
-The lights work with the combiner's switch ON or OFF.
+The lights work with the adapter's switch ON or OFF.
 
 ## The switch
 
@@ -37,12 +37,12 @@ A pack comes back as follows.
 | --- | --- |
 | Pack switched OFF | Switch the pack ON |
 | Temperature cut-off (60 °C) | By itself, once the pack is below 56 °C |
-| Over-current or short circuit | Switch the combiner OFF and ON |
+| Over-current or short circuit | Switch the adapter OFF and ON |
 | Pack empty (2.80 V per cell) | Recharge the pack |
 
 ## When to stop
 
-The combiner has no low-battery cut-off. Each pack switches itself off at 2.80 V per cell. For longer cell life, stop at 3.1 V per cell.
+The adapter has no low-battery cut-off. Each pack switches itself off at 2.80 V per cell. For longer cell life, stop at 3.1 V per cell.
 
 | Packs | Full | Stop at | Packs switch off at |
 | --- | --- | --- | --- |
@@ -57,4 +57,4 @@ Check the lowest input voltage of the device you are powering, and recharge befo
 
 ## Heat
 
-A slot that is empty or OFF carries the full current through its bypass diode, which runs warm: 2 W at 5 A. Mount the combiner where air can reach it, and keep it away from the packs.
+A slot that is empty or OFF carries the full current through its bypass diode, which runs warm: 2 W at 5 A. Mount the adapter where air can reach it, and keep it away from the packs.

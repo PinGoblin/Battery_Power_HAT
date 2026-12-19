@@ -8,7 +8,7 @@
 | Unused for more than a few days | OFF | 0.3 mA |
 | Unused for more than a month | OFF, cells removed | – |
 
-Switching ON restores the output at once, whether or not the pack is plugged into the PinGoblin UPS HAT+.
+Switching ON restores the output at once, whether or not the pack is plugged into the PinGoblin 2S Battery Power HAT+.
 
 ## Automatic cut-offs
 
@@ -24,11 +24,11 @@ The pack switches itself off in these cases. None of them harms the pack.
 | Too hot | 60 °C at a sensor | Whole pack off | Automatic, below 56 °C |
 | Cell missing or at 0 V | – | Output stays off | Fit a good cell |
 
-On the PinGoblin UPS HAT+, the software shuts the Raspberry Pi down at 5 % charge or 6.2 V under load, well before the pack's own 5.6 V cut-off.
+On the PinGoblin 2S Battery Power HAT+, the software shuts the Raspberry Pi down at 5 % charge or 6.2 V under load, well before the pack's own 5.6 V cut-off.
 
 ## Balancing
 
-While charging, a cell that reaches 4.20 V is bled at 35 mA until it falls below 4.19 V. At the PinGoblin UPS HAT+ default charge of 8.2 V (4.10 V per cell), balancing acts only when the cells have drifted 0.1 V or more apart. Balancing is slow by design: It cannot correct a badly mismatched or failing cell.
+While charging, a cell that reaches 4.20 V is bled at 35 mA until it falls below 4.19 V. At the PinGoblin 2S Battery Power HAT+ default charge of 8.2 V (4.10 V per cell), balancing acts only when the cells have drifted 0.1 V or more apart. Balancing is slow by design: It cannot correct a badly mismatched or failing cell.
 
 ## Temperature
 
