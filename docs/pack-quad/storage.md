@@ -2,7 +2,7 @@
 
 ## Storage
 
-1. Charge or discharge the pack to half full: 7.4–7.6 V on J1 (3.7–3.8 V per cell).
+1. Charge or discharge the pack to half full: 7.4–7.6 V from TP5 (P+) to TP4 (P−) (3.7–3.8 V per cell).
 2. Switch the pack OFF and disconnect it. For storage over a month, remove the cells.
 3. Store at 10–25 °C, dry, away from heat and flammable materials.
 4. Check the voltage every 3 months, and charge to half full if it is below 7.0 V.
