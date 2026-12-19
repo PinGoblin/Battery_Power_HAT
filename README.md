@@ -55,7 +55,7 @@ print(hat.report(s))
 
 ## Examples
 
-| Script | What it does |
+| Script | Description |
 |---|---|
 | `examples/pi_status.py` | Prints the status once. |
 | `examples/pi_daemon.py` | A standalone version of the `power-hat service` loop, as a starting point for your own program. |

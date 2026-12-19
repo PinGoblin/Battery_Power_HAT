@@ -1,6 +1,6 @@
 # PinGoblin Battery Pack DUAL User Manual
 
-The PinGoblin Battery Pack DUAL is a protected 2-cell (2S) lithium-ion battery board for 2 × 18650 cells (2S1P). It is the battery for the PinGoblin 2S Battery Power HAT+, and works with any equipment that takes a 2S lithium-ion battery on an XT30 connector. The protection, balancing, fuse and temperature cut-off are on the pack, next to the cells.
+The PinGoblin Battery Pack DUAL is a protected 2-cell (2S) lithium-ion battery board for 2 × 18650 cells (2S1P). It powers the PinGoblin 2S Battery Power HAT+ or any equipment that takes a 2S lithium-ion battery on an XT30 connector. Cell protection, balancing, a fuse and a temperature cut-off are built in.
 
 This manual covers board version 1.2, marked "Ver 1.2 (2026)" on the underside.
 
@@ -16,7 +16,7 @@ This manual covers board version 1.2, marked "Ver 1.2 (2026)" on the underside.
 | Capacity | 3.0 Ah (21.6 Wh) with 3,000 mAh cells |
 | Cell protection | Charging stops if any cell reaches 4.25 V; the output switches off if any cell falls to 2.80 V; a cell at 0 V is not charged |
 | Over-current protection | The output switches off at 9–17 A, and within 0.4 ms on a short circuit. 10 A fuse at the cells |
-| Balancing | A cell that reaches 4.20 V while charging is bled down, so the cells stay matched |
+| Balancing | Cells above 4.20 V are discharged during charging to keep the cells matched |
 | Temperature cut-off | 1 temperature sensor (RT1). The pack switches off at 60 °C and back on below 56 °C |
 | On/off switch | OFF disconnects the output. ON restores it, even while the pack is plugged into the PinGoblin 2S Battery Power HAT+ |
 | Output | XT30 female socket on the board (J1), 5 A continuous |
@@ -31,9 +31,9 @@ This manual covers board version 1.2, marked "Ver 1.2 (2026)" on the underside.
 | XT30 male-to-female lead, 18 AWG or thicker | ✗ |
 | Charger, mounting screws | ✗ |
 
-Cells are not included: Lithium-ion cells cannot be shipped with the board.
+Cells are not included.
 
-## You will also need
+## Required items
 
 | Item | Detail |
 | --- | --- |

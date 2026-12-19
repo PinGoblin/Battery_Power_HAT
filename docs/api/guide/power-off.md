@@ -13,7 +13,7 @@ The `power-hat` service shuts the Pi down cleanly at low battery. The shutdown h
 
 The command writes three files, then enables and starts the service:
 
-| File | What it is |
+| File | Description |
 |---|---|
 | `/etc/default/power-hat` | Settings: `POWER_HAT_CELLS_PARALLEL`, `POWER_HAT_CELL_MAH`, `POWER_HAT_LOW_SOC`. Read by the service and the hook. |
 | `/etc/systemd/system/power-hat.service` | The service. It runs `python3 -m power_hat.cli service`. |
@@ -21,7 +21,7 @@ The command writes three files, then enables and starts the service:
 
 Run the command again to change the settings: Options you leave out keep their current values. After editing `/etc/default/power-hat` by hand, run `sudo systemctl restart power-hat`. `sudo power-hat uninstall` removes all three files.
 
-## The service
+## Service
 
 `power-hat service`:
 
@@ -31,7 +31,7 @@ Run the command again to change the settings: Options you leave out keep their c
 
 `examples/pi_daemon.py` in the repository is the same loop as a standalone script, as a starting point for your own monitoring program.
 
-## The shutdown hook
+## Shutdown hook
 
 The hook runs as the last step of a power-off or halt. It never acts on a reboot. It calls [`power_off()`][power_hat.board.Power.power_off], which does one of three things:
 

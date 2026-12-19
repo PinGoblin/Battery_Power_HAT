@@ -2,14 +2,14 @@
 
 `examples/power_logger.py` is a complete application built on the library. Use it as the starting point for your own project. It does everything a program that depends on the PinGoblin 2S Battery Power HAT+ needs:
 
-| Part | What it does |
+| Part | Description |
 |---|---|
 | 1. Open the board | Creates a [`Power`][power_hat.board.Power] and reports a clear message if I²C, the board or a setting is wrong. |
 | 2. React to faults | Prints every fault when it appears and when it clears, through [`on_fault`][power_hat.board.Power.on_fault] and [`on_clear`][power_hat.board.Power.on_clear]. |
 | 3. Log | Writes the battery and power readings to a CSV file every 10 s. |
 | 4. Poll and act | Reports mains loss and return, and shuts the Pi down cleanly when [`should_shutdown`][power_hat.board.Snapshot] is set. The shutdown hook then switches the board off. |
 
-## Try it without hardware
+## Simulation
 
 From a copy of the repository:
 
@@ -30,7 +30,7 @@ PYTHONPATH=. python3 examples/power_logger.py --mock
 21:55:09 Log written to /tmp/power-logger-uzdwpeg2/power.csv
 ```
 
-## Run it on the Pi
+## Installation on the Raspberry Pi
 
 The logger replaces the `power-hat` service: Two programs that both shut the Pi down would each act on low battery. It keeps the shutdown hook that `sudo power-hat install` installed.
 
@@ -77,13 +77,13 @@ The logger replaces the `power-hat` service: Two programs that both shut the Pi 
 
 The readings are in `/var/log/power-hat/power.csv`. To go back to the standard service: `sudo systemctl disable --now power-logger` and `sudo systemctl enable --now power-hat`.
 
-## The code
+## Source code
 
 ```python
 --8<-- "examples/power_logger.py"
 ```
 
-## How it works
+## Description
 
 **1. Open the board.** `Power()` opens `/dev/i2c-1` and applies the board settings: The charge voltage and current for the pack, the measurement ADC, and the short SW1 wake-up. It raises `ValueError` for a wrong setting, `OSError` when I²C is not enabled, and [`PowerError`][power_hat.bus.PowerError] for a board problem. The message of each says what to do.
 
@@ -93,9 +93,9 @@ The readings are in `/var/log/power-hat/power.csv`. To go back to the standard s
 
 **4. Poll and act.** `on_battery` changes the moment mains is lost or returns. `should_shutdown` is set at 5 % charge, or at 6.2 V under load, whichever comes first. The logger then writes `/run/power-hat-lowbatt` and runs `systemctl poweroff`. At the end of the shutdown, the hook sees the flag. On battery, it switches the board off. If mains has returned, it power-cycles the Pi instead, so the Pi starts again.
 
-## Adapting it
+## Modification
 
-| To | Change |
+| Task | Change |
 |---|---|
 | Save your own program's work before the Pi shuts down | Do it where the logger prints `Battery low`, before `systemctl poweroff`. |
 | Close your program gracefully on mains loss | Act where it prints `Mains lost`; `s.time_to_empty_h` says how long is left. |

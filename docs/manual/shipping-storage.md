@@ -10,7 +10,7 @@ Lithium-ion batteries are regulated dangerous goods. Follow the shipping instruc
 
 ## Storage
 
-| Storage time | Do |
+| Storage time | Action |
 | --- | --- |
 | Over a week | Shut the Pi down on battery, so the board enters ship mode, then unplug the pack or switch it off. |
 | Any time | Keep the board in its anti-static bag in a dry place at −20 °C to 60 °C. Store the pack as its documentation describes. |

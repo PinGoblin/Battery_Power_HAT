@@ -1,8 +1,8 @@
 # Operation
 
-The PinGoblin 2S Battery Power HAT+ has no processor of its own. The Raspberry Pi reads the board over I²C and decides when to shut down, so install the `power-hat` service for safe shutdowns (see [Installation](installation.md)).
+The Raspberry Pi monitors and controls the board over I²C. Install the `power-hat` service for automatic shutdown (see [Installation](installation.md)).
 
-| State | What happens | LEDs |
+| State | Behaviour | LEDs |
 | --- | --- | --- |
 | Mains power | The adapter powers the Pi and charges the battery. | PWR on; CHG on while charging |
 | Battery power | The battery powers the Pi with no interruption. | PWR on; CHG off |
@@ -12,7 +12,7 @@ The PinGoblin 2S Battery Power HAT+ has no processor of its own. The Raspberry P
 
 ## Turning on and off
 
-| To | Do |
+| Task | Action |
 | --- | --- |
 | Turn on | Plug in the USB-C adapter, or press SW1 briefly to start from battery. |
 | Turn off | Shut down the Pi with `sudo poweroff`. On battery, the board then switches itself off. On mains, the board stays on and the Pi halts: Unplug the adapter, or restart the Pi with its power button. |
@@ -21,22 +21,22 @@ The PinGoblin 2S Battery Power HAT+ has no processor of its own. The Raspberry P
 !!! danger "Unplugging the pack"
     **Do not unplug the pack from J3 while the Pi runs on battery.** The Pi loses power at once, which can corrupt its SD card or SSD. With the adapter connected, unplugging the pack is safe.
 
-## When the pack switches itself off
+## Pack protection cut-off
 
-If the pack's protection switches it off, for example after a deep discharge, connect the adapter: The pack switches back on once it accepts charge. On battery alone, the Pi loses power without a clean shutdown when the pack switches off.
+If the pack's protection switches the pack off, for example after a deep discharge, connect the adapter. The pack switches on again when it accepts charge. Without the adapter, the Pi loses power without a clean shutdown.
 
 ## Temperature limits
 
 | Condition | Min | Max | Notes |
 | --- | --- | --- | --- |
-| Running, on the adapter or on battery | 0 °C | 45 °C | Air around the board and the pack. The Raspberry Pi 5 itself is rated to 50 °C |
-| Charging the pack | 0 °C | 45 °C | Nothing on the board stops charging outside this range |
+| Running, on the adapter or on battery | 0 °C | 45 °C | Air around the board and the pack |
+| Charging the pack | 0 °C | 45 °C | Not enforced by the board |
 | Storage, board only | −20 °C | 60 °C | In its anti-static bag |
 
-**Hot cars:** On a hot day the cabin of a parked car reaches 60–75 °C, beyond every limit above. Do not leave the board or the pack in a parked car in summer.
+**Vehicles:** Do not leave the board or the pack in a parked vehicle in hot weather. Cabin temperatures can exceed 60 °C.
 
 !!! danger "Cold"
-    **Do not charge the pack below 0 °C.** Charging a cold lithium-ion cell plates lithium inside it, which permanently reduces its capacity and can cause an internal short circuit. Let a cold pack warm to room temperature before connecting the adapter. Frosts below 0 °C occur in inland and alpine Australia.
+    **Do not charge the pack below 0 °C.** Charging below 0 °C permanently damages the cells and can cause an internal short circuit. Let a cold pack warm to room temperature before connecting the adapter.
 
 ## Shutdown hook
 

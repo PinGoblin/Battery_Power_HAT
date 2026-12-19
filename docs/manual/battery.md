@@ -1,12 +1,12 @@
 # Battery requirements
 
-The PinGoblin 2S Battery Power HAT+ takes any 2S lithium-ion pack that meets these requirements. The PinGoblin Battery Pack meets all of them and is officially supported: See the [PinGoblin Battery Pack DUAL](../pack-dual/index.md) and [PinGoblin Battery Pack QUAD](../pack-quad/index.md) manuals for choosing and fitting cells.
+The board accepts any 2S lithium-ion pack that meets these requirements. The PinGoblin Battery Pack is officially supported. See the [PinGoblin Battery Pack DUAL](../pack-dual/index.md) and [PinGoblin Battery Pack QUAD](../pack-quad/index.md) manuals for choosing and fitting cells.
 
 | Requirement | Detail |
 | --- | --- |
 | Chemistry | Lithium-ion, 2 cells in series (2S): 7.2 V nominal, 8.4 V fully charged. |
 | Protection | The pack must have its own protection circuit: Over-charge, over-discharge, over-current and short circuit. The board has no cell protection. |
-| Connector | XT30 female, wired + to pad 2 of J3. The PinGoblin Battery Pack has an XT30 female connector on the board: Connect it to J3 with an XT30 male-to-female lead (18 AWG or thicker; thicker means a lower AWG number, such as 16 AWG). |
+| Connector | XT30 female, + on pad 2 of J3. PinGoblin Battery Pack: Connect to J3 with an XT30 male-to-female lead, 18 AWG or thicker (for example 16 AWG). |
 | Discharge rating | 5 A continuous or more, for the board's full 5 A output. |
 | Capacity | 1.5 A charge current suits packs of 3,000 mAh or more (`--pack dual`); 2.0 A suits packs of 6,000 mAh or more (`--pack quad`). |
 
@@ -22,10 +22,10 @@ Cells in series add their voltage; cells in parallel add their capacity. A 2S pa
 | 3.0 Ah | 19.5 Wh | 2.7 h | 1.1 h | 1.5 A, 2.5 h |
 | 6.0 Ah | 39 Wh | 5.5 h | 2.2 h | 2.0 A, 3.5 h |
 
-Usable energy uses the software's 8.2 V charge voltage, which stores 10 % less than charging to 8.4 V but extends cell life. Runtimes assume 85 % conversion efficiency and end at the 5 % shutdown.
+Usable energy is for an 8.2 V charge, which stores 10 % less than an 8.4 V charge. Runtimes assume 85 % conversion efficiency and end at the 5 % shutdown.
 
-**To estimate the runtime for your own load:**
+**Runtime estimate:**
 
 Runtime (h) = 7.2 V × capacity (Ah) × 0.85 ÷ Pi load (W)
 
-For example, a 3.0 Ah pack running a Pi 5 that draws 6 W: 7.2 × 3.0 × 0.85 ÷ 6 = 3.1 h. The software shuts the Pi down at 5 % charge, and the 8.2 V charge stores 10 % less, so plan on 2.7 h.
+Example: A 3.0 Ah pack and a 6 W load give 7.2 × 3.0 × 0.85 ÷ 6 = 3.1 h. Allow for the 8.2 V charge and the 5 % shutdown: 2.7 h.

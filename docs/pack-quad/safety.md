@@ -11,7 +11,7 @@ Lithium-ion cells store a lot of energy. The pack's protection reduces the risks
 - **Do not bridge or replace the fuse: It is soldered to the board and is not user-serviceable. Contact PinGoblin support.**
 - **Do not fit paired cells more than 0.1 V apart: They pass a large current between them the moment they are fitted.**
 
-## Using the pack
+## Use
 
 - Switch the pack OFF before fitting or removing cells, before connecting it, and for storage and transport.
 - Charge only with the PinGoblin 2S Battery Power HAT+ or a 2S lithium-ion charger (see [Installation](installation.md#other-equipment)), on a non-flammable surface, away from anything that can burn.

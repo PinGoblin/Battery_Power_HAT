@@ -2,11 +2,11 @@
 
 **Use a USB-C PD adapter that offers 9 V or 15 V at 3 A (27 W or more).** A 15 V, 3 A (45 W) adapter runs the Pi at its full 5 A and charges the pack at the same time. The official Raspberry Pi 27 W USB-C power supply runs the board at 9 V, 3 A.
 
-The Pi's 5.1 V supply is the same from every source; the source sets only how much power the Pi can draw.
+The output is 5.1 V from every source. The source sets the maximum power available to the Pi.
 
-## On the adapter
+## Adapter power
 
-Power the adapter cannot cover comes from the pack, while the pack is connected and charged.
+When the load exceeds the adapter power, the pack supplies the difference.
 
 | Adapter (USB-C contract) | Input current limit | Power for the Pi from the adapter | Pi current at 5.1 V | Result |
 | --- | --- | --- | --- | --- |
@@ -16,11 +16,11 @@ Power the adapter cannot cover comes from the pack, while the pack is connected 
 | 5 V, USB-C 1.5 A | 1.5 A | 6 W | 1.2 A | ✗ Not supported. Most loads drain the pack |
 | 5 V, no current advertised (plain USB) | 0.5 A | 2 W | 0.4 A | ✗ Not supported. The Pi runs from the pack until it is flat |
 
-With the pack flat, switched off or tripped, nothing makes up a shortfall: If the Pi draws more than the adapter's figure, the 5.1 V output switches off. The software warns when the adapter offers less than 9 V, or when the pack discharges on mains.
+If the pack is flat, switched off or cut off and the Pi draws more than the adapter power, the 5.1 V output switches off. The software warns when the adapter offers less than 9 V, or when the pack discharges while the adapter is connected.
 
-## On battery
+## Battery power
 
-With no adapter, the Pi has the full 25.5 W (5 A) at every pack voltage down to the software shutdown. The pack current rises as the pack voltage falls.
+Without the adapter, the full 25.5 W (5 A) is available down to the software shutdown. The pack current increases as the pack voltage falls.
 
 | Pack state | Pack voltage | Power for the Pi | Pack current at 5 A out |
 | --- | --- | --- | --- |

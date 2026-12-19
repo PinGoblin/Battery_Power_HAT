@@ -40,7 +40,7 @@ def alert(fault):
 hat.run(interval_s=2)       # poll forever
 ```
 
-## Where next
+## Contents
 
 - [Installation](guide/install.md): Raspberry Pi OS or MicroPython.
 - [Concepts](guide/concepts.md): Polling, units, state of charge and the settings the library enforces.

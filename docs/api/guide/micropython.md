@@ -12,7 +12,7 @@ The library has the same interface on MicroPython and on the Raspberry Pi. This 
 | Power-off integration (service and shutdown hook) | ✓ | ✗ |
 | `state_file` | ✓ | ✓ On boards with a filesystem. The library saves at most every 5 minutes to limit flash wear. |
 
-## Free RAM needed
+## RAM requirements
 
 Check the free RAM on your board before importing anything:
 

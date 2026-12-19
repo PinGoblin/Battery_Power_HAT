@@ -11,7 +11,7 @@ The PinGoblin 2S to 6S Battery Pack Series Adapter joins up to 3 PinGoblin Batte
 | Output current | 5 A continuous, 10 A peak (200 ms) |
 | Pack drop-out | A pack that is OFF, cut off or missing is bypassed: The other packs keep supplying the output |
 | Slot lights | Green: Pack ON and supplying. Red: Slot empty, or pack OFF or cut off |
-| Output switch | ON/OFF switch for the output, with a soft start that protects the XT30 contacts |
+| Output switch | ON/OFF switch for the output, with soft start |
 | Fuse | 5 × 20 mm glass fuse, T6.3A, in a holder with a flip-open lid: User-replaceable |
 | Output protection | Surge clamp at 26 V |
 | Connectors | 3 × XT30 male (packs), 1 × XT30 female (output) |

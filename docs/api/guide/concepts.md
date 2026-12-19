@@ -42,7 +42,7 @@ A fault that appears and clears between two polls is still caught from the charg
 | `pi` | Read from the Raspberry Pi 5 firmware with `vcgencmd`. |
 | `inferred` | Worked out from measurements over time. Most must hold for 5 s to 2 minutes before they are reported. Confirm an inferred battery fault by measuring the cells before replacing anything. |
 
-## Settings the library enforces
+## Enforced settings
 
 With `auto_configure=True`, the library sets:
 

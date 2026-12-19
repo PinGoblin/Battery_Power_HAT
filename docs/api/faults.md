@@ -16,7 +16,7 @@ Every fault the library reports, with what to do. [`CATALOGUE`][power_hat.faults
 | `inferred` | Worked out from measurements over time. Most must hold for 5 s to 2 minutes before they are reported. Confirm an inferred battery fault by measuring the cells before replacing anything. |
 | `pi` | Read from the Raspberry Pi 5 firmware. |
 
-| Code | Severity | Source | Meaning | What to do |
+| Code | Severity | Source | Meaning | Action |
 |---|---|---|---|---|
 | `BUS_CHARGER_MISSING` | critical | bus | Charger (BQ25798, 0x6B) is not answering on I²C. | Check that I²C is enabled and the HAT is fully seated on the header. If the fault returns, contact PinGoblin support. |
 | `BUS_PD_MISSING` | warning | bus | USB-C controller (STUSB4500, 0x28) is not answering on I²C. | Power is unaffected, but USB PD information is unavailable. Re-seat the HAT on the header. |

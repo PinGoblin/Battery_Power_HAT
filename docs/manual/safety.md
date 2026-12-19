@@ -14,7 +14,7 @@ Lithium-ion battery packs store a lot of energy. Misuse can cause fire, burns or
 ## Battery pack
 
 - Use only 2S lithium-ion packs that meet [Battery requirements](battery.md). Never use a pack that is swollen, dented, leaking or hot.
-- The board cannot measure the battery temperature, so nothing on the board stops charging in the cold or the heat: Charge only between 0 °C and 45 °C. Keep the pack out of direct sunlight and away from heat sources, including the board.
+- The board does not measure the battery temperature. Charge only between 0 °C and 45 °C. Keep the pack out of direct sunlight and away from heat sources, including the board.
 - Do not leave a charging pack near flammable materials.
 
 ## Board

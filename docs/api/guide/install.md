@@ -64,7 +64,7 @@ print(hat.report())
 
 Raspberry Pi only.
 
-| Command | What it does |
+| Command | Description |
 |---|---|
 | `power-hat status` | One-off report (the default). |
 | `power-hat watch [secs]` | Live report, refreshed every `secs` seconds (default 2). |

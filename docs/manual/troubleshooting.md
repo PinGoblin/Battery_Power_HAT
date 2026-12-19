@@ -1,6 +1,6 @@
 # Troubleshooting
 
-| Symptom | Likely cause | Fix |
+| Symptom | Possible cause | Action |
 | --- | --- | --- |
 | Nothing happens when the pack is plugged in | The pack is switched off, or its protection switched it off after a deep discharge | Switch the pack on and plug in the USB-C adapter: It wakes the board and the pack, and charges the pack. After a shutdown on battery, press SW1 briefly. |
 | The board runs from the adapter but never from the battery | The pack is switched off, over-discharged or too hot, or has a fault | Check the pack against its own documentation. Let a hot pack cool, then reconnect it and charge for at least 30 minutes. |
@@ -18,7 +18,7 @@
 | The Pi 5 shows a low-power or USB current warning | The Pi cannot detect a 5 A supply through the header | Add `usb_max_current_enable=1` and `PSU_MAX_CURRENT=5000` (see [Installation](installation.md)). |
 | The Pi restarts or freezes under heavy load on battery | The pack is nearly empty, or not rated for the load current | Charge the pack. Use a pack rated for 5 A continuous discharge or more (see [Battery requirements](battery.md)). |
 | Charging is slow, or the battery drains on mains | The adapter is 5 V only, or under 27 W | Use a USB-C PD adapter of 27 W or more that offers 9 V or 15 V. |
-| The board stays on after `sudo poweroff` | The adapter is connected (by design), or the shutdown hook is not installed | On mains, unplug the adapter. Otherwise run `sudo power-hat install` (see [Installation](installation.md)). |
+| The board stays on after `sudo poweroff` | The adapter is connected, or the shutdown hook is not installed | On mains, unplug the adapter. Otherwise run `sudo power-hat install` (see [Installation](installation.md)). |
 | The Pi does not restart when mains returns | The Pi halted on mains and is waiting for its power button | Press the Pi's power button, or disconnect and reconnect the adapter. |
 
 If the problem continues, note the version number printed on the board and the output of `i2cdetect -y 1` and `journalctl -u power-hat -n 50`, then contact PinGoblin support.
