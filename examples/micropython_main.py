@@ -1,8 +1,8 @@
 """MicroPython example (for example a Raspberry Pi Pico): poll the PinGoblin 2S Battery Power HAT+.
 
 Connect the HAT's header I²C pins to the board: pin 3 (SDA), pin 5 (SCL) and pin 6 (GND).
-Copy the ups_hat folder (or the precompiled .mpy files) to the board first:
-    mpremote cp -r ups_hat :
+Copy the power_hat folder (or the precompiled .mpy files) to the board first:
+    mpremote cp -r power_hat :
 
 To run without hardware on a PC, from a copy of the repository:
     micropython examples/micropython_main.py --mock
@@ -10,7 +10,7 @@ To run without hardware on a PC, from a copy of the repository:
 import sys
 import time
 
-from ups_hat import UPS, UPSError, CRITICAL
+from power_hat import Power, PowerError, CRITICAL
 
 MOCK = "--mock" in getattr(sys, "argv", [])
 
@@ -26,17 +26,17 @@ else:
     polls = None                      # forever
 
 try:
-    ups = UPS(i2c, cells_parallel=1, cell_capacity_mah=3000, pi_monitor=False)
-except UPSError as e:
+    hat = Power(i2c, cells_parallel=1, cell_capacity_mah=3000, pi_monitor=False)
+except PowerError as e:
     print("2S Battery Power HAT+ error:", e)
     sys.exit(1)
 
-ups.on_fault(lambda f: print("FAULT", f))
-ups.on_clear(lambda f: print("cleared", f.code))
+hat.on_fault(lambda f: print("FAULT", f))
+hat.on_clear(lambda f: print("cleared", f.code))
 
 n = 0
 while polls is None or n < polls:
-    s = ups.poll()
+    s = hat.poll()
     if not s.charger_ok:
         print("2S Battery Power HAT+ not answering: check the I2C wiring (SDA, SCL, GND) and pins.")
     print("{:5.2f} V {:+5.2f} A  SoC {}  {}".format(

@@ -1,4 +1,4 @@
-"""ups_hat.cli: the ups-hat command, run against the simulators."""
+"""power_hat.cli: the power-hat command, run against the simulators."""
 
 import io
 import json
@@ -9,15 +9,15 @@ from unittest import mock
 
 import helpers
 from helpers import BoardTestCase, battery
-from ups_hat import cli
-from ups_hat.faults import CATALOGUE
+from power_hat import cli
+from power_hat.faults import CATALOGUE
 
 
 class CliTests(BoardTestCase):
     def setUp(self):
         super().setUp()
-        self.bus, self.ups = self.make()
-        patcher = mock.patch.object(cli, "_ups", return_value=self.ups)
+        self.bus, self.hat = self.make()
+        patcher = mock.patch.object(cli, "_hat", return_value=self.hat)
         self.factory = patcher.start()
         self.addCleanup(patcher.stop)
 
@@ -81,41 +81,41 @@ class CliTests(BoardTestCase):
 
 
 class FactoryTests(unittest.TestCase):
-    """cli._ups reads its settings from the environment."""
+    """cli._hat reads its settings from the environment."""
 
     def test_defaults(self):
         with mock.patch.dict(os.environ, {}, clear=True), \
-                mock.patch("os.makedirs") as mk, mock.patch("ups_hat.UPS") as UPS:
-            cli._ups([])
-        mk.assert_called_once_with("/var/lib/ups-hat", exist_ok=True)
-        UPS.assert_called_once_with(cells_parallel=1, cell_capacity_mah=3000.0, state_file=cli.DEFAULT_STATE)
+                mock.patch("os.makedirs") as mk, mock.patch("power_hat.Power") as Power:
+            cli._hat([])
+        mk.assert_called_once_with("/var/lib/power-hat", exist_ok=True)
+        Power.assert_called_once_with(cells_parallel=1, cell_capacity_mah=3000.0, state_file=cli.DEFAULT_STATE)
 
     def test_environment(self):
-        env = {"UPS_HAT_CELLS_PARALLEL": "2", "UPS_HAT_CELL_MAH": "3500", "UPS_HAT_STATE": "/tmp/x/s.json"}
+        env = {"POWER_HAT_CELLS_PARALLEL": "2", "POWER_HAT_CELL_MAH": "3500", "POWER_HAT_STATE": "/tmp/x/s.json"}
         with mock.patch.dict(os.environ, env, clear=True), \
-                mock.patch("os.makedirs"), mock.patch("ups_hat.UPS") as UPS:
-            cli._ups([])
-        UPS.assert_called_once_with(cells_parallel=2, cell_capacity_mah=3500.0, state_file="/tmp/x/s.json")
+                mock.patch("os.makedirs"), mock.patch("power_hat.Power") as Power:
+            cli._hat([])
+        Power.assert_called_once_with(cells_parallel=2, cell_capacity_mah=3500.0, state_file="/tmp/x/s.json")
 
     def test_unwritable_state_dir_disables_state(self):
         with mock.patch.dict(os.environ, {}, clear=True), \
-                mock.patch("os.makedirs", side_effect=PermissionError), mock.patch("ups_hat.UPS") as UPS:
-            cli._ups([])
-        self.assertIsNone(UPS.call_args.kwargs["state_file"])
+                mock.patch("os.makedirs", side_effect=PermissionError), mock.patch("power_hat.Power") as Power:
+            cli._hat([])
+        self.assertIsNone(Power.call_args.kwargs["state_file"])
 
     def test_module_entry_point(self):
         import runpy
         import sys
-        with mock.patch("sys.argv", ["ups-hat", "faults"]), redirect_stdout(io.StringIO()), \
+        with mock.patch("sys.argv", ["power-hat", "faults"]), redirect_stdout(io.StringIO()), \
                 mock.patch.dict(sys.modules):
-            sys.modules.pop("ups_hat.cli", None)     # run it fresh, as `python -m ups_hat.cli` would
+            sys.modules.pop("power_hat.cli", None)     # run it fresh, as `python -m power_hat.cli` would
             with self.assertRaises(SystemExit) as cm:
-                runpy.run_module("ups_hat.cli", run_name="__main__")
+                runpy.run_module("power_hat.cli", run_name="__main__")
         self.assertEqual(cm.exception.code, 0)
 
 
 class ServiceInstallTests(unittest.TestCase):
-    """ups-hat install / uninstall write and remove the service files under a test root."""
+    """power-hat install / uninstall write and remove the service files under a test root."""
 
     def setUp(self):
         import tempfile
@@ -137,25 +137,25 @@ class ServiceInstallTests(unittest.TestCase):
 
     def test_install_writes_settings_unit_and_hook(self):
         self.assertEqual(self.install("--pack", "quad", "--cell-mah", "3500"), 0)
-        self.assertIn("UPS_HAT_CELLS_PARALLEL=2", self.read(cli.SETTINGS))
-        self.assertIn("UPS_HAT_CELL_MAH=3500", self.read(cli.SETTINGS))
+        self.assertIn("POWER_HAT_CELLS_PARALLEL=2", self.read(cli.SETTINGS))
+        self.assertIn("POWER_HAT_CELL_MAH=3500", self.read(cli.SETTINGS))
         unit = self.read(cli.UNIT)
-        self.assertIn("EnvironmentFile=-/etc/default/ups-hat", unit)
-        self.assertIn("-m ups_hat.cli service", unit)
+        self.assertIn("EnvironmentFile=-/etc/default/power-hat", unit)
+        self.assertIn("-m power_hat.cli service", unit)
         self.assertNotIn("After=multi-user.target", unit)     # would be an ordering cycle with WantedBy
         hook = self.read(cli.HOOK)
         self.assertTrue(os.stat(os.path.join(self.root, cli.HOOK)).st_mode & 0o111)
-        self.assertIn(". /etc/default/ups-hat", hook)
-        self.assertIn("-m ups_hat.cli poweroff low", hook)
-        self.assertEqual(self.calls, [("daemon-reload",), ("enable", "ups-hat"), ("restart", "ups-hat")])
+        self.assertIn(". /etc/default/power-hat", hook)
+        self.assertIn("-m power_hat.cli poweroff low", hook)
+        self.assertEqual(self.calls, [("daemon-reload",), ("enable", "power-hat"), ("restart", "power-hat")])
 
     def test_reinstall_keeps_settings_unless_given(self):
         self.install("--pack", "quad", "--cell-mah", "3500")
         self.install()
-        self.assertIn("UPS_HAT_CELLS_PARALLEL=2", self.read(cli.SETTINGS))
-        self.assertIn("UPS_HAT_CELL_MAH=3500", self.read(cli.SETTINGS))
+        self.assertIn("POWER_HAT_CELLS_PARALLEL=2", self.read(cli.SETTINGS))
+        self.assertIn("POWER_HAT_CELL_MAH=3500", self.read(cli.SETTINGS))
         self.install("--pack", "dual")
-        self.assertIn("UPS_HAT_CELLS_PARALLEL=1", self.read(cli.SETTINGS))
+        self.assertIn("POWER_HAT_CELLS_PARALLEL=1", self.read(cli.SETTINGS))
 
     def test_install_rejects_bad_options(self):
         self.assertEqual(self.install("--pack", "triple"), 2)
@@ -177,12 +177,12 @@ class ServiceInstallTests(unittest.TestCase):
             self.assertEqual(cli._uninstall(root=self.root, systemctl=self.systemctl), 0)
         for rel in (cli.SETTINGS, cli.UNIT, cli.HOOK):
             self.assertFalse(os.path.exists(os.path.join(self.root, rel)))
-        self.assertEqual(self.calls, [("disable", "--now", "ups-hat"), ("daemon-reload",)])
+        self.assertEqual(self.calls, [("disable", "--now", "power-hat"), ("daemon-reload",)])
 
     def test_systemctl_runs_systemctl(self):
         with mock.patch("subprocess.call", return_value=0) as call:
-            self.assertEqual(cli._systemctl("restart", "ups-hat"), 0)
-        call.assert_called_once_with(["systemctl", "restart", "ups-hat"])
+            self.assertEqual(cli._systemctl("restart", "power-hat"), 0)
+        call.assert_called_once_with(["systemctl", "restart", "power-hat"])
 
     def test_install_on_the_real_root_notes_missing_i2c(self):
         out = io.StringIO()
@@ -204,7 +204,7 @@ class ServiceInstallTests(unittest.TestCase):
 
 
 class ServiceLoopTests(BoardTestCase):
-    """ups-hat service: status.json every poll, and a clean shutdown at low battery."""
+    """power-hat service: status.json every poll, and a clean shutdown at low battery."""
 
     def setUp(self):
         import tempfile
@@ -247,17 +247,17 @@ class ServiceLoopTests(BoardTestCase):
         self.assertIn("Mains lost: running on the battery", out.getvalue())
         self.assertIn("Mains back: running on the adapter", out.getvalue())
 
-    def test_service_ups_reads_settings(self):
-        env = {"UPS_HAT_CELLS_PARALLEL": "2", "UPS_HAT_CELL_MAH": "3500", "UPS_HAT_LOW_SOC": "8",
-               "UPS_HAT_STATE": "/tmp/x/s.json"}
+    def test_service_hat_reads_settings(self):
+        env = {"POWER_HAT_CELLS_PARALLEL": "2", "POWER_HAT_CELL_MAH": "3500", "POWER_HAT_LOW_SOC": "8",
+               "POWER_HAT_STATE": "/tmp/x/s.json"}
         with mock.patch.dict(os.environ, env, clear=True), mock.patch("os.makedirs"), \
-                mock.patch("ups_hat.UPS") as UPS:
-            cli._service_ups()
-        UPS.assert_called_once_with(cells_parallel=2, cell_capacity_mah=3500.0, low_battery_soc=8.0,
+                mock.patch("power_hat.Power") as Power:
+            cli._service_hat()
+        Power.assert_called_once_with(cells_parallel=2, cell_capacity_mah=3500.0, low_battery_soc=8.0,
                                     state_file="/tmp/x/s.json")
 
     def test_main_runs_service(self):
-        with mock.patch.object(cli, "_service_ups", return_value="u"), \
+        with mock.patch.object(cli, "_service_hat", return_value="u"), \
                 mock.patch.object(cli, "_service", return_value=0) as svc:
             self.assertEqual(cli.main(["service"]), 0)
         svc.assert_called_once_with("u")

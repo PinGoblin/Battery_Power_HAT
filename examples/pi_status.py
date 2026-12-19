@@ -6,7 +6,7 @@
 import argparse
 import sys
 
-from ups_hat import UPS, UPSError
+from power_hat import Power, PowerError
 
 
 def main(argv=None):
@@ -20,16 +20,16 @@ def main(argv=None):
     else:
         i2c = None                    # /dev/i2c-1
     try:
-        ups = UPS(i2c, cells_parallel=1, cell_capacity_mah=3000, pi_monitor=not args.mock)
-        s = ups.poll()
+        hat = Power(i2c, cells_parallel=1, cell_capacity_mah=3000, pi_monitor=not args.mock)
+        s = hat.poll()
     except OSError as e:
         print("I²C error: %s" % e, file=sys.stderr)
         return 1
-    except UPSError as e:
+    except PowerError as e:
         print("2S Battery Power HAT+ error: %s" % e, file=sys.stderr)
         return 1
 
-    print(ups.report(s))
+    print(hat.report(s))
     print()
     print("On battery:", s.on_battery, " SoC:", s.soc, " Faults:", s.fault_codes())
     return 0 if s.charger_ok else 1

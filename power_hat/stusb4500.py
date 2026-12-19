@@ -8,7 +8,7 @@ source's list of voltages is only on the bus for about 3 ms during negotiation, 
 contract voltage is best taken from the charger's VBUS ADC.
 """
 
-from .bus import I2CDevice, DeviceNotFound, UPSError
+from .bus import I2CDevice, DeviceNotFound, PowerError
 from ._compat import const, sleep_ms, clamp
 
 ADDRESS = const(0x28)
@@ -158,7 +158,7 @@ class STUSB4500:
 
     Example:
         ```python
-        from ups_hat import STUSB4500, LinuxI2C
+        from power_hat import STUSB4500, LinuxI2C
 
         with LinuxI2C(1) as i2c:
             pd = STUSB4500(i2c)
@@ -191,7 +191,7 @@ class STUSB4500:
         """Read the connection status.
 
         Reads one register at a time, so the clear-on-read transition registers are left for
-        [`monitoring_events()`][ups_hat.stusb4500.STUSB4500.monitoring_events].
+        [`monitoring_events()`][power_hat.stusb4500.STUSB4500.monitoring_events].
 
         Returns:
             A dict with `attached`, `power_role`, `data_role`, `attach_mode`, `vbus_valid`,
@@ -341,7 +341,7 @@ class STUSB4500:
     def set_sink_pdo(self, index, volts, amps):
         """Change one sink PDO in RAM (lost at power-off).
 
-        Call [`renegotiate()`][ups_hat.stusb4500.STUSB4500.renegotiate] to apply it.
+        Call [`renegotiate()`][power_hat.stusb4500.STUSB4500.renegotiate] to apply it.
 
         Args:
             index: PDO number, 1 to 3. PDO1 is always 5 V.
@@ -405,7 +405,7 @@ class STUSB4500:
             if not self.dev.u8(REG_FTP_CTRL_0) & FTP_REQ:
                 return
             sleep_ms(1)
-        raise UPSError("STUSB4500 NVM operation timed out: the NVM was not changed or is incomplete. "
+        raise PowerError("STUSB4500 NVM operation timed out: the NVM was not changed or is incomplete. "
                        "Power-cycle the board and try again, or contact PinGoblin support.")
 
     def _ftp_exit(self):
@@ -419,7 +419,7 @@ class STUSB4500:
             Five `bytes` objects of 8 bytes each.
 
         Raises:
-            UPSError: An NVM operation timed out.
+            PowerError: An NVM operation timed out.
 
         Example:
             ```python
@@ -453,26 +453,26 @@ class STUSB4500:
             confirm: Must be `True`.
 
         Raises:
-            UPSError: `confirm` is not true, or an NVM operation timed out.
+            PowerError: `confirm` is not true, or an NVM operation timed out.
             ValueError: `sectors` is not five 8-byte sectors.
 
         Danger:
             The NVM has limited write endurance, and the PinGoblin 2S Battery Power HAT+ leaves the factory
-            programmed. Use [`UPS.restore_pd_defaults()`][ups_hat.board.UPS.restore_pd_defaults]
+            programmed. Use [`Power.restore_pd_defaults()`][power_hat.board.Power.restore_pd_defaults]
             without `write_nvm` to correct the settings until the next power cycle.
 
         Example:
             ```python
-            from ups_hat import FACTORY_PDOS
+            from power_hat import FACTORY_PDOS
 
             sectors = pd.read_nvm()
             pd.write_nvm(STUSB4500.encode_nvm_pdos(sectors, FACTORY_PDOS), confirm=True)
             ```
         """
         if not confirm:
-            raise UPSError("write_nvm needs confirm=True: the NVM has limited write endurance and is "
+            raise PowerError("write_nvm needs confirm=True: the NVM has limited write endurance and is "
                            "programmed in the factory. To correct the settings until the next power "
-                           "cycle, use UPS.restore_pd_defaults() without write_nvm.")
+                           "cycle, use Power.restore_pd_defaults() without write_nvm.")
         if len(sectors) != 5 or any(len(s) != 8 for s in sectors):
             raise ValueError("write_nvm needs 5 sectors of 8 bytes each: start from read_nvm() and "
                              "change it with encode_nvm_pdos()")
@@ -507,7 +507,7 @@ class STUSB4500:
 
         Args:
             sectors: Five NVM sectors, as returned by
-                [`read_nvm()`][ups_hat.stusb4500.STUSB4500.read_nvm].
+                [`read_nvm()`][power_hat.stusb4500.STUSB4500.read_nvm].
 
         Returns:
             `(count, pdos)`: the number of PDOs in use and a list of three `(volts, amps)` pairs.
@@ -543,11 +543,11 @@ class STUSB4500:
 
         Returns:
             Five new `bytes` sectors, ready for
-            [`write_nvm()`][ups_hat.stusb4500.STUSB4500.write_nvm].
+            [`write_nvm()`][power_hat.stusb4500.STUSB4500.write_nvm].
 
         Example:
             ```python
-            from ups_hat import FACTORY_PDOS
+            from power_hat import FACTORY_PDOS
 
             new = STUSB4500.encode_nvm_pdos(pd.read_nvm(), FACTORY_PDOS)
             ```

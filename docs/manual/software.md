@@ -1,34 +1,34 @@
 # Software
 
-The `ups_hat` library and its `ups-hat` service do everything the PinGoblin 2S Battery Power HAT+ needs from the Pi. They are installed in [Installation](installation.md). The [2S Battery Power HAT+ API](../api/index.md) section documents the library in full.
+The `power_hat` library and the `power-hat` service run on the Raspberry Pi. See [Installation](installation.md) to install them, and the [2S Battery Power HAT+ API](../api/index.md) for the library reference.
 
-## What the service does
+## Service functions
 
 - Reads the charger every 2 s: Battery voltage and current, input voltage and current, system voltage and charger status.
-- Sets up the charger at start-up: Watchdog off, charge voltage 8.2 V, the charge current for your pack, an input current limit that matches the USB-C adapter, and the short SW1 press that wakes the board.
-- Tracks the remaining charge by counting the current into and out of the battery, and recalibrates it at every full charge.
-- Writes faults, with advice, to the system journal (see [Fault codes](../api/faults.md)).
+- Configures the charger at start-up: Charge voltage 8.2 V, charge current for the pack, input current limit for the adapter, and SW1 wake-up.
+- Estimates the remaining charge, and recalibrates the estimate at every full charge.
+- Records faults in the system journal (see [Fault codes](../api/faults.md)).
 - On battery, shuts the Pi down at 5 % charge, or sooner if the battery voltage under load falls to 6.2 V.
-- Switches the board off (ship mode) at the end of a shutdown on battery.
+- Switches the board off (ship mode) after a shutdown on battery.
 
 ## Commands
 
-| Command | What it does |
+| Command | Description |
 | --- | --- |
-| `ups-hat status` | Prints a report: Readings, charge, adapter and faults. |
-| `ups-hat watch` | Live report, refreshed every 2 s. Press Ctrl+C to stop. |
-| `ups-hat faults` | Lists every fault code and what to do about it. |
-| `systemctl status ups-hat` | Shows whether the service is running. |
-| `journalctl -u ups-hat -f` | Shows faults and events as they happen. |
-| `sudo ups-hat install --pack dual --cell-mah 3000` | Installs the service, or changes the pack settings. |
-| `sudo ups-hat uninstall` | Removes the service and the shutdown hook. |
+| `power-hat status` | Prints a report: Readings, charge, adapter and faults. |
+| `power-hat watch` | Live report, refreshed every 2 s. Press Ctrl+C to stop. |
+| `power-hat faults` | Lists every fault code and what to do about it. |
+| `systemctl status power-hat` | Shows whether the service is running. |
+| `journalctl -u power-hat -f` | Shows faults and events as they happen. |
+| `sudo power-hat install --pack dual --cell-mah 3000` | Installs the service, or changes the pack settings. |
+| `sudo power-hat uninstall` | Removes the service and the shutdown hook. |
 
-To update or remove the software, see [Installation](installation.md#change-update-or-remove-the-software).
+To update or remove the software, see [Installation](installation.md#changing-updating-and-removing-the-software).
 
-## Your own program
+## Custom programs
 
-To make your own program react to power cuts, for example to save its work before the Pi shuts down, start from the complete example in the API guide: [Complete example: Power logger](../api/guide/example.md).
+For a program that responds to power loss, start from the [Complete example: Power logger](../api/guide/example.md).
 
-## Settings stay in the charger
+## Charger settings
 
-With its watchdog off, the charger keeps the service's settings even if the service stops. It returns to its own defaults (8.4 V, 1 A) only when the pack is disconnected, until the service next runs.
+The charger keeps the service's settings while the service is stopped. It returns to its defaults (8.4 V, 1 A) when the pack is disconnected, until the service runs again.

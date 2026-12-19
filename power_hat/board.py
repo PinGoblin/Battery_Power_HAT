@@ -1,7 +1,7 @@
 """This module exposes a high-level interface to the PinGoblin 2S Battery Power HAT+.
 
-[`UPS`][ups_hat.board.UPS] is the class most programs use. Each
-[`poll()`][ups_hat.board.UPS.poll] returns a [`Snapshot`][ups_hat.board.Snapshot].
+[`Power`][power_hat.board.Power] is the class most programs use. Each
+[`poll()`][power_hat.board.Power.poll] returns a [`Snapshot`][power_hat.board.Snapshot].
 """
 
 import json
@@ -11,7 +11,7 @@ from .bq25798 import BQ25798
 from .stusb4500 import STUSB4500
 from .battery import BatteryMonitor
 from .faults import Fault, CRITICAL, WARNING, INFO
-from .bus import BusError, DeviceNotFound, NotSupported, UPSError, open_bus
+from .bus import BusError, DeviceNotFound, NotSupported, PowerError, open_bus
 from ._compat import now_s, wall_time, clamp, sleep_ms
 
 # Factory USB-PD sink configuration (written in the test jig).
@@ -33,7 +33,7 @@ OUTPUT_EFFICIENCY = 0.93
 
 
 class Snapshot:
-    """Everything measured or worked out in one [`UPS.poll()`][ups_hat.board.UPS.poll].
+    """Everything measured or worked out in one [`Power.poll()`][power_hat.board.Power.poll].
 
     Values are `None` when the chip that provides them did not answer.
 
@@ -83,7 +83,7 @@ class Snapshot:
 
     Example:
         ```python
-        s = ups.poll()
+        s = hat.poll()
         if s.on_battery and s.soc is not None and s.soc < 20:
             print("%.0f %% left, %.1f h to empty" % (s.soc, s.time_to_empty_h or 0))
         ```
@@ -134,7 +134,7 @@ class Snapshot:
 
         Example:
             ```python
-            print(ups.poll().fault_codes())     # ['BAT_LOW']
+            print(hat.poll().fault_codes())     # ['BAT_LOW']
             ```
         """
         return [f.code for f in self.faults]
@@ -147,9 +147,9 @@ class Snapshot:
 
         Example:
             ```python
-            from ups_hat import CRITICAL
+            from power_hat import CRITICAL
 
-            if ups.poll().worst_severity() >= CRITICAL:
+            if hat.poll().worst_severity() >= CRITICAL:
                 print("Critical fault")
             ```
         """
@@ -166,7 +166,7 @@ class Snapshot:
             ```python
             import json
 
-            print(json.dumps(ups.poll().to_dict(), default=str))
+            print(json.dumps(hat.poll().to_dict(), default=str))
             ```
         """
         keys = ("time", "wall_time", "charger_ok", "pd_ok", "vbus", "ibus", "vbat", "ibat", "vsys", "tdie", "ts_pct",
@@ -184,11 +184,11 @@ class Snapshot:
         return d
 
 
-class UPS:
+class Power:
     """The 2S Battery Power HAT+.
 
     Creating the object connects to both chips and, with `auto_configure`, applies the
-    charger settings. Call [`poll()`][ups_hat.board.UPS.poll] every 1–5 s.
+    charger settings. Call [`poll()`][power_hat.board.Power.poll] every 1–5 s.
 
     Args:
         i2c: Object with MicroPython `machine.I2C` memory methods. Defaults to
@@ -200,7 +200,7 @@ class UPS:
         charge_current: Charge current (A), clamped to 0.1–3.0 A. Defaults to 1.5 A for
             2S1P and 2.0 A for 2S2P.
         ship_fet: The board has the SDRV ship FET fitted. Needed for
-            [`power_off()`][ups_hat.board.UPS.power_off] and ship mode.
+            [`power_off()`][power_hat.board.Power.power_off] and ship mode.
         state_file: JSON file that keeps learned battery data between runs. `None` keeps
             it in memory only.
         low_battery_soc: On battery, `should_shutdown` becomes true at or below this state
@@ -226,15 +226,15 @@ class UPS:
 
     Example:
         ```python
-        from ups_hat import UPS
+        from power_hat import Power
 
-        ups = UPS(cells_parallel=2, cell_capacity_mah=2500, state_file="/var/lib/ups-hat/state.json")
+        hat = Power(cells_parallel=2, cell_capacity_mah=2500, state_file="/var/lib/power-hat/state.json")
 
-        @ups.on_fault
+        @hat.on_fault
         def alert(fault):
             print(fault)
 
-        ups.run(interval_s=2)
+        hat.run(interval_s=2)
         ```
     """
 
@@ -340,7 +340,7 @@ class UPS:
 
         Example:
             ```python
-            ups.configure()
+            hat.configure()
             ```
         """
         c = self._need_charger()
@@ -371,7 +371,7 @@ class UPS:
 
         Uses the PD contract current, or the Type-C Rp advertisement when there is no contract
         (3.0 A, 1.5 A, otherwise 0.5 A). Called automatically by
-        [`poll()`][ups_hat.board.UPS.poll] whenever the contract changes.
+        [`poll()`][power_hat.board.Power.poll] whenever the contract changes.
 
         Returns:
             The limit set (A), or `None` if the USB-C controller could not be read.
@@ -381,7 +381,7 @@ class UPS:
 
         Example:
             ```python
-            ups.sync_input_current_limit()
+            hat.sync_input_current_limit()
             ```
         """
         c = self._need_charger()
@@ -413,7 +413,7 @@ class UPS:
 
         Example:
             ```python
-            print(ups.charging_enabled)          # True
+            print(hat.charging_enabled)          # True
             ```
         """
         return self._need_charger().charge_enabled
@@ -432,8 +432,8 @@ class UPS:
 
         Example:
             ```python
-            ups.enable_charging(False)           # stop charging
-            ups.enable_charging()                # allow it again
+            hat.enable_charging(False)           # stop charging
+            hat.enable_charging()                # allow it again
             ```
         """
         self._charging_wanted = bool(on)
@@ -453,7 +453,7 @@ class UPS:
 
         Example:
             ```python
-            ups.set_charge_voltage(8.0)          # 4.00 V per cell, for longer cell life
+            hat.set_charge_voltage(8.0)          # 4.00 V per cell, for longer cell life
             ```
         """
         self.target_charge_voltage = clamp(volts, *CHARGE_VOLTAGE_RANGE)
@@ -471,7 +471,7 @@ class UPS:
 
         Example:
             ```python
-            ups.set_charge_current(1.0)
+            hat.set_charge_current(1.0)
             ```
         """
         self.target_charge_current = clamp(amps, 0.1, CHARGE_CURRENT_MAX)
@@ -481,7 +481,7 @@ class UPS:
         """Set the USB-C input current limit.
 
         The next change of PD contract overwrites it (see
-        [`sync_input_current_limit()`][ups_hat.board.UPS.sync_input_current_limit]).
+        [`sync_input_current_limit()`][power_hat.board.Power.sync_input_current_limit]).
 
         Args:
             amps: Current (A), clamped to 0.1–3.0 A.
@@ -491,7 +491,7 @@ class UPS:
 
         Example:
             ```python
-            ups.set_input_current_limit(2.0)
+            hat.set_input_current_limit(2.0)
             ```
         """
         self._need_charger().input_current_limit = clamp(amps, 0.1, INPUT_CURRENT_MAX)
@@ -499,7 +499,7 @@ class UPS:
     # ---- power control ---------------------------------------------------------------
     def _need_ship_fet(self):
         if not self.ship_fet:
-            raise NotSupported("power off needs the ship FET, and this UPS was created with "
+            raise NotSupported("power off needs the ship FET, and this Power object was created with "
                                "ship_fet=False. Pass ship_fet=True if the board has the ship FET fitted.")
         c = self._need_charger()
         c.sfet_present = True
@@ -524,7 +524,7 @@ class UPS:
 
         Example:
             ```python
-            ups.ship_mode(delay=True)            # board turns off 10 s later
+            hat.ship_mode(delay=True)            # board turns off 10 s later
             ```
         """
         self._save_state(clean=True)
@@ -548,7 +548,7 @@ class UPS:
 
         Example:
             ```python
-            ups.shutdown_mode(delay=True)
+            hat.shutdown_mode(delay=True)
             ```
         """
         self._save_state(clean=True)
@@ -572,7 +572,7 @@ class UPS:
 
         Example:
             ```python
-            ups.system_reset(delay=True)
+            hat.system_reset(delay=True)
             ```
         """
         self._save_state(clean=True)
@@ -591,7 +591,7 @@ class UPS:
 
         Args:
             low_battery: This is a low-battery shutdown. `None` uses what the last
-                [`poll()`][ups_hat.board.UPS.poll] found.
+                [`poll()`][power_hat.board.Power.poll] found.
 
         Returns:
             `"ship"`, `"reset"` or `"none"`.
@@ -602,7 +602,7 @@ class UPS:
 
         Example:
             ```python
-            print(ups.power_off(low_battery=True))   # "ship", "reset" or "none"
+            print(hat.power_off(low_battery=True))   # "ship", "reset" or "none"
             ```
         """
         if low_battery is None:
@@ -627,7 +627,7 @@ class UPS:
 
         Example:
             ```python
-            ups.renegotiate_pd()
+            hat.renegotiate_pd()
             ```
         """
         self._need_pd().renegotiate()
@@ -643,7 +643,7 @@ class UPS:
 
         Example:
             ```python
-            print(ups.pd_config())
+            print(hat.pd_config())
             ```
         """
         pd = self._need_pd()
@@ -655,7 +655,7 @@ class UPS:
         """Compare the sink profiles in use with the factory set.
 
         Returns:
-            `True` when they match [`FACTORY_PDOS`][ups_hat.board.FACTORY_PDOS] within 60 mV
+            `True` when they match [`FACTORY_PDOS`][power_hat.board.FACTORY_PDOS] within 60 mV
             and 60 mA.
 
         Raises:
@@ -663,8 +663,8 @@ class UPS:
 
         Example:
             ```python
-            if not ups.check_pd_config():
-                ups.restore_pd_defaults()
+            if not hat.check_pd_config():
+                hat.restore_pd_defaults()
             ```
         """
         pd = self._need_pd()
@@ -685,7 +685,7 @@ class UPS:
 
         Raises:
             DeviceNotFound: The USB-C controller is not answering.
-            UPSError: The NVM operation timed out.
+            PowerError: The NVM operation timed out.
 
         Danger:
             `write_nvm=True` reprograms the USB-C controller's NVM, which has limited write
@@ -693,7 +693,7 @@ class UPS:
 
         Example:
             ```python
-            ups.restore_pd_defaults()            # until the next power cycle
+            hat.restore_pd_defaults()            # until the next power cycle
             ```
         """
         pd = self._need_pd()
@@ -709,18 +709,18 @@ class UPS:
     def on_fault(self, fn):
         """Register a callback for new faults. Usable as a decorator.
 
-        The callback runs inside [`poll()`][ups_hat.board.UPS.poll] when a fault becomes active,
+        The callback runs inside [`poll()`][power_hat.board.Power.poll] when a fault becomes active,
         or when a transient fault is seen.
 
         Args:
-            fn: Function taking one [`Fault`][ups_hat.faults.Fault].
+            fn: Function taking one [`Fault`][power_hat.faults.Fault].
 
         Returns:
             `fn`, unchanged.
 
         Example:
             ```python
-            @ups.on_fault
+            @hat.on_fault
             def alert(fault):
                 print(fault)
             ```
@@ -732,14 +732,14 @@ class UPS:
         """Register a callback for cleared faults. Usable as a decorator.
 
         Args:
-            fn: Function taking one [`Fault`][ups_hat.faults.Fault].
+            fn: Function taking one [`Fault`][power_hat.faults.Fault].
 
         Returns:
             `fn`, unchanged.
 
         Example:
             ```python
-            ups.on_clear(lambda fault: print("cleared", fault.code))
+            hat.on_clear(lambda fault: print("cleared", fault.code))
             ```
         """
         self._clear_callbacks.append(fn)
@@ -751,7 +751,7 @@ class UPS:
 
         Example:
             ```python
-            for fault in ups.faults:
+            for fault in hat.faults:
                 print(fault.code, fault.advice)
             ```
         """
@@ -785,7 +785,7 @@ class UPS:
 
         Example:
             ```python
-            s = ups.poll()
+            s = hat.poll()
             print(s.vbat, s.ibat, s.soc, s.fault_codes())
             ```
         """
@@ -1121,12 +1121,12 @@ class UPS:
 
         Args:
             interval_s: Seconds between polls.
-            callback: Called with each [`Snapshot`][ups_hat.board.Snapshot].
+            callback: Called with each [`Snapshot`][power_hat.board.Snapshot].
             count: Number of polls; `None` runs forever.
 
         Example:
             ```python
-            ups.run(interval_s=2, callback=lambda s: print(s.soc))   # poll forever
+            hat.run(interval_s=2, callback=lambda s: print(s.soc))   # poll forever
             ```
         """
         n = 0
@@ -1189,7 +1189,7 @@ class UPS:
 
         Example:
             ```python
-            ups.save_state(clean=True)           # on a normal shutdown
+            hat.save_state(clean=True)           # on a normal shutdown
             ```
         """
         self._save_state(clean)
@@ -1203,7 +1203,7 @@ class UPS:
 
         Example:
             ```python
-            ups.acknowledge("BAT_EARLY_CUTOFF")
+            hat.acknowledge("BAT_EARLY_CUTOFF")
             ```
         """
         self._boot_events = [e for e in self._boot_events if e[0] != code]
@@ -1221,7 +1221,7 @@ class UPS:
 
         Example:
             ```python
-            ups.new_cells_fitted()
+            hat.new_cells_fitted()
             ```
         """
         self.battery.reset_learning()
@@ -1245,7 +1245,7 @@ class UPS:
 
         Example:
             ```python
-            print(ups.report())
+            print(hat.report())
             ```
         """
         s = s or self.poll()

@@ -16,7 +16,7 @@ try:
     from sim import FakeI2C  # type: ignore
 except ImportError:
     raise SystemExit("--mock needs tests/sim.py: run the example from a copy of the "
-                     "UPS_HAT repository, for example python3 examples/pi_status.py --mock")
+                     "Battery_Power_HAT repository, for example python3 examples/pi_status.py --mock")
 
 
 def mock_i2c():

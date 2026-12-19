@@ -1,14 +1,14 @@
-"""ups_hat.stusb4500: USB-C PD controller driver, PDO/RDO decoding and NVM handling."""
+"""power_hat.stusb4500: USB-C PD controller driver, PDO/RDO decoding and NVM handling."""
 
 import unittest
 from unittest import mock
 
 import helpers  # noqa: F401
 from sim import FakeI2C
-from ups_hat import stusb4500 as st_mod
-from ups_hat.board import FACTORY_PDOS
-from ups_hat.bus import BusError, DeviceNotFound, UPSError
-from ups_hat.stusb4500 import PDO, STUSB4500, Contract
+from power_hat import stusb4500 as st_mod
+from power_hat.board import FACTORY_PDOS
+from power_hat.bus import BusError, DeviceNotFound, PowerError
+from power_hat.stusb4500 import PDO, STUSB4500, Contract
 
 
 def pd_chip():
@@ -194,7 +194,7 @@ class NvmTests(unittest.TestCase):
     def test_write_needs_confirm_and_valid_sectors(self):
         bus, pd = pd_chip()
         good = pd.read_nvm()
-        with self.assertRaises(UPSError):
+        with self.assertRaises(PowerError):
             pd.write_nvm(good)
         for bad in (good[:4], good[:4] + [b"\x00" * 7]):
             with self.subTest(n=len(bad)), self.assertRaises(ValueError):
@@ -219,7 +219,7 @@ class NvmTests(unittest.TestCase):
                 bus.stusb.r[0x96] |= 0x10
         bus.stusb.write = stuck
         with mock.patch.object(st_mod, "sleep_ms"):
-            with self.assertRaises(UPSError):
+            with self.assertRaises(PowerError):
                 pd.read_nvm()
         self.assertEqual(bus.stusb.r[0x95], 0, "password cleared in finally")
 

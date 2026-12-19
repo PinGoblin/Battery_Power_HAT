@@ -2,7 +2,7 @@
 
 Use a multimeter on the test points on the underside of the board (see [Specifications](specifications.md#test-points)). "Output" means TP5 (P+) to TP4 (P−). Switch the pack OFF before removing or fitting cells.
 
-| Symptom | Likely cause | Fix |
+| Symptom | Possible cause | Action |
 | --- | --- | --- |
 | Output 0 V; cells read normally | The switch is OFF | Switch ON. |
 | Output 0 V; cells read normally; pack warm | Temperature cut-off | Let the pack cool below 56 °C and remove the heat source. |

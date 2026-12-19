@@ -1,7 +1,7 @@
 name: Release
 
 # Push a tag such as v1.5.0 (matching the version in pyproject.toml,
-# ups_hat/__init__.py and micropython/package.json) to publish a release
+# power_hat/__init__.py and micropython/package.json) to publish a release
 # with the precompiled MicroPython files attached.
 on:
   push:

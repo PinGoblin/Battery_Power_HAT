@@ -12,12 +12,12 @@ import unittest
 import helpers
 from helpers import BoardTestCase
 from sim import FakeI2C
-from ups_hat._compat import clamp, to_signed16
-from ups_hat.battery import OCV_TABLE, BatteryMonitor, soc_from_ocv
-from ups_hat.bq25798 import BQ25798
-from ups_hat.bus import I2CDevice
-from ups_hat.faults import CATALOGUE, Fault
-from ups_hat.stusb4500 import PDO, STUSB4500, Contract
+from power_hat._compat import clamp, to_signed16
+from power_hat.battery import OCV_TABLE, BatteryMonitor, soc_from_ocv
+from power_hat.bq25798 import BQ25798
+from power_hat.bus import I2CDevice
+from power_hat.faults import CATALOGUE, Fault
+from power_hat.stusb4500 import PDO, STUSB4500, Contract
 from test_bus import MemoryBus
 
 SAMPLES = 300
@@ -116,7 +116,7 @@ def prop_poll_never_raises(status, faults, flags, adc, pd_regs):
     case = BoardTestCase("run")
     case.setUp()
     try:
-        bus, ups = case.make()
+        bus, hat = case.make()
         for i, v in enumerate(status):
             bus.bq.r[0x1B + i] = v
         bus.bq.r[0x20], bus.bq.r[0x21] = faults
@@ -127,10 +127,10 @@ def prop_poll_never_raises(status, faults, flags, adc, pd_regs):
             bus.stusb.r[reg] = v
         for _ in range(3):
             case.clock.advance(2)
-            s = ups.poll()
+            s = hat.poll()
             assert s.charger_ok and s.pd_ok
             json.dumps(s.to_dict(), default=str)
-            assert isinstance(ups.report(s), str)
+            assert isinstance(hat.report(s), str)
             assert s.worst_severity() in (-1, 0, 1, 2)
     finally:
         case.tearDown()

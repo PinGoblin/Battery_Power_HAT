@@ -20,7 +20,7 @@
 
 ## Board layout
 
-| Item | What it does |
+| Item | Description |
 | --- | --- |
 | SLOT 1, SLOT 2, SLOT 3 | Pack inputs, joined in series |
 | Slot lights | One green and one red light per slot |

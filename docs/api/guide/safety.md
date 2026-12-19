@@ -1,13 +1,13 @@
 # Safety and limits
 
 !!! danger "Calls that cut power to the Pi"
-    **[`ship_mode()`][ups_hat.board.UPS.ship_mode], [`shutdown_mode()`][ups_hat.board.UPS.shutdown_mode] and [`system_reset()`][ups_hat.board.UPS.system_reset] cut power to the Pi immediately, or after 10 s with `delay=True`.** A Pi that is still running can corrupt its SD card or SSD. Call them only after the Pi has shut down, as the [shutdown hook](power-off.md) does.
+    **[`ship_mode()`][power_hat.board.Power.ship_mode], [`shutdown_mode()`][power_hat.board.Power.shutdown_mode] and [`system_reset()`][power_hat.board.Power.system_reset] cut power to the Pi immediately, or after 10 s with `delay=True`.** A Pi that is still running can corrupt its SD card or SSD. Call them only after the Pi has shut down, as the [shutdown hook](power-off.md) does.
 
 !!! danger "USB-C controller NVM"
     **`restore_pd_defaults(write_nvm=True)` and `STUSB4500.write_nvm()` reprogram the USB-C controller's NVM, which has limited write endurance.** The PinGoblin 2S Battery Power HAT+ leaves the factory programmed. Use `restore_pd_defaults()` without `write_nvm` to correct the settings until the next power cycle, and contact PinGoblin support if `PD_CONFIG_MISMATCH` returns after a restart.
 
 !!! danger "Driver-level settings"
-    **The `BQ25798` driver accepts values outside the PinGoblin 2S Battery Power HAT+ limits, and can over-charge the cells.** Set the charge voltage and charge current through the `UPS` class, which keeps them within the limits below.
+    **The `BQ25798` driver accepts values outside the PinGoblin 2S Battery Power HAT+ limits, and can over-charge the cells.** Set the charge voltage and charge current through the `Power` class, which keeps them within the limits below.
 
 ## Limits
 
@@ -17,7 +17,7 @@
 | Charge current | 0.1–3.0 A (1.5 A by default with `cells_parallel=1`, 2.0 A with `cells_parallel=2`) |
 | Input current limit | 0.1–3.0 A |
 
-The `UPS` class clamps a value outside these limits to the nearest limit.
+The `Power` class clamps a value outside these limits to the nearest limit.
 
 ## USB-C adapter
 
@@ -25,7 +25,7 @@ Use a USB PD adapter that offers 9 V or 15 V at 3 A. A 9 V adapter carries up to
 
 ## Boards without the ship FET
 
-[`power_off()`][ups_hat.board.UPS.power_off], [`ship_mode()`][ups_hat.board.UPS.ship_mode], [`shutdown_mode()`][ups_hat.board.UPS.shutdown_mode] and [`system_reset()`][ups_hat.board.UPS.system_reset] need the ship FET. On a board built without it, pass `ship_fet=False`; these calls then raise [`NotSupported`][ups_hat.bus.NotSupported].
+[`power_off()`][power_hat.board.Power.power_off], [`ship_mode()`][power_hat.board.Power.ship_mode], [`shutdown_mode()`][power_hat.board.Power.shutdown_mode] and [`system_reset()`][power_hat.board.Power.system_reset] need the ship FET. On a board built without it, pass `ship_fet=False`; these calls then raise [`NotSupported`][power_hat.bus.NotSupported].
 
 ## Battery wiring protection
 

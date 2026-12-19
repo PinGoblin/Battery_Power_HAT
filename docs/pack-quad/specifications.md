@@ -23,14 +23,14 @@
 
 ![Top view of the pack with the holders, RT1, RT2, SW1, J1, Q1/Q2 and the mounting holes labelled](images/pack-quad-top.png)
 
-| Item | What it does |
+| Item | Description |
 | --- | --- |
 | Cell holders BT1 to BT4 | Hold the cells. BT1 and BT3 are the cell 1 pair, BT2 and BT4 the cell 2 pair. The + end of each holder is marked, and the − end has the spring |
 | SW1 | ON connects the output and runs the temperature monitor; OFF disconnects the output. ON and OFF are marked beside the switch |
 | J1 | Output, XT30 female connector |
 | F1 | 10 A fuse, on the underside, not user-serviceable |
 | RT1 and RT2 | Temperature sensors, under the heat pads between the cells |
-| Q1, Q2 | Protection MOSFETs: They switch the output off when a cut-off trips |
+| Q1, Q2 | Protection switches: They disconnect the output when a cut-off operates |
 
 ## Test points
 
@@ -38,7 +38,7 @@ The test points are gold pads on the underside of the board.
 
 ![Underside of the pack with test points TP1–TP5, the fuse F1 and the manual QR code labelled](images/pack-quad-bottom.png)
 
-| Measure between | Reads |
+| Test points | Reading |
 | --- | --- |
 | TP2 (B_MID) and TP1 (B−) | Cell 1 pair |
 | TP3 (B+) and TP2 (B_MID) | Cell 2 pair |

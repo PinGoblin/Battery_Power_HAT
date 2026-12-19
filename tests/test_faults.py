@@ -1,4 +1,4 @@
-"""ups_hat.faults: the fault catalogue and the Fault class."""
+"""power_hat.faults: the fault catalogue and the Fault class."""
 
 import json
 import os
@@ -6,14 +6,14 @@ import re
 import unittest
 
 import helpers
-from ups_hat import faults
-from ups_hat.faults import CATALOGUE, CRITICAL, INFO, SEVERITY_NAMES, WARNING, Fault
+from power_hat import faults
+from power_hat.faults import CATALOGUE, CRITICAL, INFO, SEVERITY_NAMES, WARNING, Fault
 
 SOURCES = {"charger", "pd", "bus", "inferred", "pi"}
 
 
 def _source(name):
-    with open(os.path.join(helpers.ROOT, "ups_hat", name)) as f:
+    with open(os.path.join(helpers.ROOT, "power_hat", name)) as f:
         return f.read()
 
 

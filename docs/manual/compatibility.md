@@ -1,6 +1,6 @@
 # Compatibility
 
-The PinGoblin 2S Battery Power HAT+ is designed for the Raspberry Pi 5 and works with any Raspberry Pi that has the standard 40-pin header.
+The PinGoblin 2S Battery Power HAT+ fits any Raspberry Pi with the standard 40-pin header.
 
 | Raspberry Pi model | Supported | Notes |
 | --- | --- | --- |
@@ -23,8 +23,8 @@ The PinGoblin 2S Battery Power HAT+ is designed for the Raspberry Pi 5 and works
 | 18 | GPIO24 | EEPROM write-protect, held high by a 1 kΩ resistor | 3.3 mA, only while the Pi drives it low |
 | 6, 9, 14, 20, 25, 30, 34, 39 | GND | Ground | – |
 
-Every signal is at 3.3 V, the Pi's GPIO voltage. The board uses no other pins.
+All signals are at 3.3 V. The board uses no other pins.
 
 **Other HATs:** A HAT that uses I2C1 can share the bus, as long as it does not use address 0x28 or 0x6B. Do not fit a HAT that powers the Pi through the header 5 V pins.
 
-**Cases and coolers:** The Raspberry Pi Active Cooler and most low-profile heatsinks fit underneath when the board is on 16 mm standoffs. Check the clearance before tightening the screws.
+**Cases and coolers:** The Raspberry Pi Active Cooler and most low-profile heatsinks fit under the board on 16 mm standoffs. Check the clearance before tightening the screws.

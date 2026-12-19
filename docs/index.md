@@ -1,6 +1,6 @@
 # PinGoblin 2S Battery Power HAT+
 
-The PinGoblin 2S Battery Power HAT+ keeps a Raspberry Pi running from a 2-cell lithium-ion battery pack when mains power fails, and shuts the Pi down cleanly before the battery runs flat. This site is the documentation for the board and its software.
+The PinGoblin 2S Battery Power HAT+ powers a Raspberry Pi from a 2-cell (2S) lithium-ion battery pack and charges the pack from a USB-C adapter. This site contains the documentation for the board, the battery packs, the series adapter and the software.
 
 <div class="grid cards" markdown>
 
@@ -32,6 +32,6 @@ The PinGoblin 2S Battery Power HAT+ keeps a Raspberry Pi running from a 2-cell l
 
     ---
 
-    The `ups_hat` Python and MicroPython library.
+    The `power_hat` Python and MicroPython library.
 
 </div>

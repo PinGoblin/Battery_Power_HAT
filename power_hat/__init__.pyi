@@ -1,6 +1,6 @@
 from .battery import BatteryMonitor as BatteryMonitor
 from .board import FACTORY_PDOS as FACTORY_PDOS
-from .board import UPS as UPS
+from .board import Power as Power
 from .board import Snapshot as Snapshot
 from .bq25798 import BQ25798 as BQ25798
 from .bq25798 import ADCReading as ADCReading
@@ -9,7 +9,7 @@ from .bus import DeviceNotFound as DeviceNotFound
 from .bus import I2CDevice as I2CDevice
 from .bus import LinuxI2C as LinuxI2C
 from .bus import NotSupported as NotSupported
-from .bus import UPSError as UPSError
+from .bus import PowerError as PowerError
 from .bus import open_bus as open_bus
 from .faults import CATALOGUE as CATALOGUE
 from .faults import CRITICAL as CRITICAL

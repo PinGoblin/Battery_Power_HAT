@@ -2,7 +2,7 @@
 
     python3 tools/check_packaging.py [tag]
 
-Checks pyproject.toml, ups_hat.__version__ and micropython/package.json share
+Checks pyproject.toml, power_hat.__version__ and micropython/package.json share
 one version (and match the Git tag, e.g. v1.4.0, if one is given), and that
 package.json lists every module except the Raspberry Pi-only cli.py and pimon.py.
 """
@@ -23,16 +23,16 @@ def _read(*parts):
 def main():
     errors = []
     py = re.search(r'^version = "([^"]+)"', _read("pyproject.toml"), re.M).group(1)
-    init = re.search(r'^__version__ = "([^"]+)"', _read("ups_hat", "__init__.py"),
+    init = re.search(r'^__version__ = "([^"]+)"', _read("power_hat", "__init__.py"),
                      re.M).group(1)
     pkg = json.loads(_read("micropython", "package.json"))
-    versions = {"pyproject.toml": py, "ups_hat/__init__.py": init, "micropython/package.json": pkg["version"]}
+    versions = {"pyproject.toml": py, "power_hat/__init__.py": init, "micropython/package.json": pkg["version"]}
     if len(sys.argv) > 1:
         versions["git tag"] = sys.argv[1].lstrip("v")
     if len(set(versions.values())) != 1:
         errors.append("versions differ: " + ", ".join("%s %s" % kv for kv in versions.items()))
 
-    modules = {f for f in os.listdir(os.path.join(ROOT, "ups_hat")) if f.endswith(".py")} - PI_ONLY
+    modules = {f for f in os.listdir(os.path.join(ROOT, "power_hat")) if f.endswith(".py")} - PI_ONLY
     listed = {dest.split("/")[-1] for dest, _ in pkg["urls"]}
     if listed != modules:
         errors.append("package.json lists %s, expected %s" % (sorted(listed), sorted(modules)))

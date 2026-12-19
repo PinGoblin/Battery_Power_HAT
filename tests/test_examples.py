@@ -13,8 +13,8 @@ from unittest import mock
 import helpers
 from helpers import BoardTestCase
 from sim import FakeI2C
-import ups_hat
-from ups_hat import bus as bus_mod
+import power_hat
+from power_hat import bus as bus_mod
 
 MODULES = ("board", "bq25798", "stusb4500", "battery", "bus", "faults", "pimon")
 BLOCK = re.compile(r"```python\n(.*?)```", re.S)
@@ -23,7 +23,7 @@ BLOCK = re.compile(r"```python\n(.*?)```", re.S)
 def docstring_examples():
     """Yield (qualified name, code) for every ```python block in an Example section."""
     for mod in MODULES:
-        path = os.path.join(helpers.ROOT, "ups_hat", mod + ".py")
+        path = os.path.join(helpers.ROOT, "power_hat", mod + ".py")
         with open(path) as f:
             tree = ast.parse(f.read())
         for node in ast.walk(tree):
@@ -67,25 +67,25 @@ class FakeLinuxI2C(FakeI2C):
 
 class DocstringExamples(BoardTestCase):
     def namespace(self):
-        from ups_hat import UPS, BatteryMonitor, I2CDevice
-        from ups_hat.pimon import PiPower
+        from power_hat import Power, BatteryMonitor, I2CDevice
+        from power_hat.pimon import PiPower
         import time
         bus = FakeLinuxI2C()
-        ups = UPS(bus, pi_monitor=False)
+        hat = Power(bus, pi_monitor=False)
         bm = BatteryMonitor(parallel=1, cell_capacity_mah=3000)
         bm.update(time.monotonic(), vbat=7.6, ibat=-1.2)
-        ns = {"ups": ups, "chg": ups.charger, "pd": ups.pd, "bm": bm, "i2c": bus, "time": time,
+        ns = {"hat": hat, "chg": hat.charger, "pd": hat.pd, "bm": bm, "i2c": bus, "time": time,
               "dev": I2CDevice(bus, 0x6B, "BQ25798"), "I2CDevice": I2CDevice, "saved": bm.to_dict(),
-              "fault": ups_hat.Fault("BAT_LOW"), "pi": PiPower(), "STUSB4500": ups_hat.STUSB4500}
+              "fault": power_hat.Fault("BAT_LOW"), "pi": PiPower(), "STUSB4500": power_hat.STUSB4500}
         return ns
 
     def test_every_docstring_example_runs(self):
         examples = list(docstring_examples())
         self.assertGreater(len(examples), 150)
-        patches = [mock.patch.object(ups_hat, "LinuxI2C", FakeLinuxI2C),
+        patches = [mock.patch.object(power_hat, "LinuxI2C", FakeLinuxI2C),
                    mock.patch.object(bus_mod, "LinuxI2C", FakeLinuxI2C),
-                   mock.patch.object(ups_hat, "open_bus", lambda bus=1: FakeLinuxI2C()),
-                   mock.patch("ups_hat.board.UPS.run", lambda self, *a, **k: None)]
+                   mock.patch.object(power_hat, "open_bus", lambda bus=1: FakeLinuxI2C()),
+                   mock.patch("power_hat.board.Power.run", lambda self, *a, **k: None)]
         for p in patches:
             p.start()
             self.addCleanup(p.stop)
@@ -111,8 +111,8 @@ class ExampleScripts(unittest.TestCase):
         self.assertEqual(p.returncode, 0, p.stderr)
         self.assertIn("status written to", p.stdout)
 
-    def test_ups_logger_mock_power_cut(self):
-        p = self.run_example("examples/ups_logger.py", "--mock")
+    def test_power_logger_mock_power_cut(self):
+        p = self.run_example("examples/power_logger.py", "--mock")
         self.assertEqual(p.returncode, 0, p.stderr)
         for text in ("Mains lost: running on the pack", "FAULT", "Battery low", "not shutting down"):
             self.assertIn(text, p.stdout)

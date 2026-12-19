@@ -24,13 +24,13 @@
 
 ![Top view of the pack with the holders, RT1, SW1, J1, Q1/Q2 and the mounting holes labelled](images/pack-dual-top.png)
 
-| Item | What it does |
+| Item | Description |
 | --- | --- |
 | Cell holders BT1 and BT2 | Hold the cells. The + end of each holder is marked, and the − end has the spring. The holders face opposite ways |
 | SW1 | ON connects the output and runs the temperature monitor; OFF disconnects the output. ON and OFF are marked beside the switch |
 | J1 | XT30 female output socket. Keyed: The plug fits only one way round |
 | RT1 | Temperature sensor, under the heat pad between the holders |
-| Q1, Q2 | Protection MOSFETs: They switch the output off when a cut-off trips |
+| Q1, Q2 | Protection switches: They disconnect the output when a cut-off operates |
 | F1 | 10 A fuse, on the underside, not user-serviceable |
 
 ## Test points
@@ -39,7 +39,7 @@ The test points are gold pads on the underside of the board.
 
 ![Underside of the pack with test points TP1–TP5, the fuse F1 and the manual QR code labelled](images/pack-dual-bottom.png)
 
-| Measure between | Reads |
+| Test points | Reading |
 | --- | --- |
 | TP2 (B_MID) and TP1 (B−) | Cell 1 |
 | TP3 (B+) and TP2 (B_MID) | Cell 2 |

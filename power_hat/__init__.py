@@ -1,33 +1,33 @@
 """2S Battery Power HAT+ for Raspberry Pi: Python and MicroPython library.
 
-The package re-exports everything most programs need, so `from ups_hat import UPS`
+The package re-exports everything most programs need, so `from power_hat import Power`
 is enough for normal use.
 
 Example: Raspberry Pi
     ```python
-    from ups_hat import UPS
+    from power_hat import Power
 
-    ups = UPS(cells_parallel=1, cell_capacity_mah=3000)
-    print(ups.report())
+    hat = Power(cells_parallel=1, cell_capacity_mah=3000)
+    print(hat.report())
     ```
 
 Example: MicroPython
     ```python
     from machine import I2C, Pin
-    from ups_hat import UPS
+    from power_hat import Power
 
-    ups = UPS(I2C(0, sda=Pin(4), scl=Pin(5), freq=400000), pi_monitor=False)
-    s = ups.poll()
+    hat = Power(I2C(0, sda=Pin(4), scl=Pin(5), freq=400000), pi_monitor=False)
+    s = hat.poll()
     print(s.vbat, s.soc, s.fault_codes())
     ```
 """
 
-from .board import UPS, Snapshot, FACTORY_PDOS
+from .board import Power, Snapshot, FACTORY_PDOS
 from .bq25798 import BQ25798, ADCReading
 from .stusb4500 import STUSB4500, PDO, Contract
 from .battery import BatteryMonitor
 from .faults import Fault, CATALOGUE, INFO, WARNING, CRITICAL
-from .bus import (UPSError, DeviceNotFound, BusError, NotSupported, LinuxI2C,
+from .bus import (PowerError, DeviceNotFound, BusError, NotSupported, LinuxI2C,
                   I2CDevice, open_bus)
 
-__version__ = "1.5.0"
+__version__ = "2.0.0"

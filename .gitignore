@@ -3,7 +3,7 @@ __pycache__/
 *.egg-info/
 build/
 dist/
-ups_hat_test_state*.json
+power_hat_test_state*.json
 site/
 venv/.pytest_cache/
 .coverage

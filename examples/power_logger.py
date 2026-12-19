@@ -1,6 +1,6 @@
 """PinGoblin 2S Battery Power HAT+ power logger: a complete example application (Raspberry Pi).
 
-Uses the ups_hat library for everything a project that depends on the PinGoblin 2S Battery Power HAT+
+Uses the power_hat library for everything a project that depends on the PinGoblin 2S Battery Power HAT+
 needs:
 
 - Opens the board and reports a clear message if I2C or the board is missing.
@@ -8,13 +8,13 @@ needs:
 - Prints every fault as it appears and clears, and every mains loss and return.
 - Keeps the learned battery data in a state file between runs.
 - Shuts the Pi down cleanly when the battery is low. The shutdown hook installed by
-  `sudo ups-hat install` then switches the board off.
+  `sudo power-hat install` then switches the board off.
 
-Run it in place of the ups-hat service (see the Complete example page of the API guide):
+Run it in place of the power-hat service (see the Complete example page of the API guide):
 
-    sudo python3 ups_logger.py                       DUAL pack, log to /var/log/ups-hat/power.csv
-    sudo python3 ups_logger.py --pack quad --cell-mah 3500
-    python3 ups_logger.py --mock                     no hardware: a scripted power cut
+    sudo python3 power_logger.py                       DUAL pack, log to /var/log/power-hat/power.csv
+    sudo python3 power_logger.py --pack quad --cell-mah 3500
+    python3 power_logger.py --mock                     no hardware: a scripted power cut
 """
 import argparse
 import csv
@@ -24,10 +24,10 @@ import subprocess
 import sys
 import time
 
-from ups_hat import UPS, UPSError
+from power_hat import Power, PowerError
 
 FIELDS = ["time", "source", "vbat_v", "ibat_a", "soc_pct", "time_to_empty_h", "input_w", "output_w", "faults"]
-LOWBATT_FLAG = "/run/ups-lowbatt"     # tells the shutdown hook this was a low-battery shutdown
+LOWBATT_FLAG = "/run/power-hat-lowbatt"     # tells the shutdown hook this was a low-battery shutdown
 
 
 def say(msg):
@@ -39,8 +39,8 @@ def main(argv=None):
     ap.add_argument("--pack", choices=["dual", "quad"], default="dual", help="Battery pack type (default dual)")
     ap.add_argument("--cell-mah", type=float, default=3000, help="rated capacity of one cell (default 3000)")
     ap.add_argument("--interval", type=float, default=10, help="seconds between CSV rows (default 10)")
-    ap.add_argument("--log", default="/var/log/ups-hat/power.csv", help="CSV file")
-    ap.add_argument("--state", default="/var/lib/ups-hat/logger-state.json", help="learned battery data")
+    ap.add_argument("--log", default="/var/log/power-hat/power.csv", help="CSV file")
+    ap.add_argument("--state", default="/var/lib/power-hat/logger-state.json", help="learned battery data")
     ap.add_argument("--no-shutdown", action="store_true", help="log the low battery but do not shut down")
     ap.add_argument("--mock", action="store_true", help="simulated board with a scripted power cut")
     ap.add_argument("--polls", type=int, default=None, help="stop after this many polls")
@@ -51,10 +51,10 @@ def main(argv=None):
         try:
             from mock_board import mock_i2c, mock_power_cut
         except ImportError:
-            say("--mock needs examples/mock_board.py and tests/sim.py: run it from a copy of the UPS_HAT repository")
+            say("--mock needs examples/mock_board.py and tests/sim.py: run it from a copy of the Battery_Power_HAT repository")
             return 2
         i2c = mock_i2c()
-        folder = tempfile.mkdtemp(prefix="ups-logger-")
+        folder = tempfile.mkdtemp(prefix="power-logger-")
         args.log, args.state = os.path.join(folder, "power.csv"), None
         args.interval, args.polls = 0, args.polls or 8
     else:
@@ -64,7 +64,7 @@ def main(argv=None):
 
     # 1. Open the board ------------------------------------------------------------------------
     try:
-        ups = UPS(i2c, cells_parallel=2 if args.pack == "quad" else 1, cell_capacity_mah=args.cell_mah,
+        hat = Power(i2c, cells_parallel=2 if args.pack == "quad" else 1, cell_capacity_mah=args.cell_mah,
                   state_file=args.state, pi_monitor=not args.mock)
     except ValueError as e:
         say("Configuration error: %s" % e)
@@ -72,13 +72,13 @@ def main(argv=None):
     except OSError as e:
         say("I2C error: %s" % e)
         return 1
-    except UPSError as e:
+    except PowerError as e:
         say("2S Battery Power HAT+ error: %s" % e)
         return 1
 
     # 2. React to faults as they appear and clear ----------------------------------------------
-    ups.on_fault(lambda f: say("FAULT   %s" % f))
-    ups.on_clear(lambda f: say("CLEARED %s" % f.code))
+    hat.on_fault(lambda f: say("FAULT   %s" % f))
+    hat.on_clear(lambda f: say("CLEARED %s" % f.code))
 
     # 3. Open the CSV log ----------------------------------------------------------------------
     new = not os.path.exists(args.log)
@@ -88,7 +88,7 @@ def main(argv=None):
         log.writerow(FIELDS)
 
     def stop(signum=None, frame=None):
-        ups.save_state(clean=True)                    # systemd stops the program during every shutdown
+        hat.save_state(clean=True)                    # systemd stops the program during every shutdown
         log_file.close()
         say("Stopped")
         sys.exit(0)
@@ -103,7 +103,7 @@ def main(argv=None):
         while args.polls is None or n < args.polls:
             if args.mock:
                 mock_power_cut(i2c, n)
-            s = ups.poll()
+            s = hat.poll()
             if not s.charger_ok:
                 say("The board is not answering: check that the 2S Battery Power HAT+ is seated on the header")
             elif s.on_battery != on_battery:
@@ -122,7 +122,7 @@ def main(argv=None):
 
             if s.should_shutdown:
                 say("Battery low (%.2f V): shutting down" % s.vbat)
-                ups.save_state()
+                hat.save_state()
                 if args.mock or args.no_shutdown:
                     say("(--%s: not shutting down)" % ("mock" if args.mock else "no-shutdown"))
                     break
@@ -133,7 +133,7 @@ def main(argv=None):
             time.sleep(args.interval)
     except KeyboardInterrupt:
         pass
-    ups.save_state(clean=True)
+    hat.save_state(clean=True)
     log_file.close()
     if args.mock:
         say("Log written to %s" % args.log)

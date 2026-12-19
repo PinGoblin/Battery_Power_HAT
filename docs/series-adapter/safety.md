@@ -1,6 +1,6 @@
 # Important safety information
 
-The adapter joins up to 3 lithium-ion packs. Their combined energy is high: Treat the adapter with the same care as the packs.
+The adapter connects up to 3 lithium-ion packs. Handle it with the same care as the packs.
 
 ## Actions that cause damage
 
@@ -12,7 +12,7 @@ The adapter joins up to 3 lithium-ion packs. Their combined energy is high: Trea
 - **Do not short OUT, the slots or the fuse holder contacts.**
 - **Below 0 °C, do not connect a load that returns energy, such as motors braking hard: The returned current charges the packs, and the packs do not block charging when cold.**
 
-## Using the adapter
+## Use
 
 - Switch the adapter and the packs OFF before connecting or disconnecting anything.
 - Use XT30 leads of 18 AWG or heavier, and push every plug fully home.

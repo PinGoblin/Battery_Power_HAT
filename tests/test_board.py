@@ -1,4 +1,4 @@
-"""ups_hat.board: the UPS class and Snapshot, against the register simulators.
+"""power_hat.board: the Power class and Snapshot, against the register simulators.
 
 Each fault rule gets its own test: the condition is set up on the simulated chips, the
 simulated clock is advanced past the rule's debounce time, and the fault must appear, and
@@ -13,15 +13,15 @@ from unittest import mock
 import helpers
 from helpers import BoardTestCase, battery, mains, set_adc
 from sim import FakeBQ25798, FakeI2C
-from ups_hat import UPS, bq25798 as bq
-from ups_hat import board as board_mod
-from ups_hat.board import FACTORY_PDOS, Snapshot, _nearest_pd_voltage
-from ups_hat.bus import DeviceNotFound, NotSupported
-from ups_hat.faults import CRITICAL, INFO, WARNING
+from power_hat import Power, bq25798 as bq
+from power_hat import board as board_mod
+from power_hat.board import FACTORY_PDOS, Snapshot, _nearest_pd_voltage
+from power_hat.bus import DeviceNotFound, NotSupported
+from power_hat.faults import CRITICAL, INFO, WARNING
 
 
 class FakePi:
-    """Stand-in for ups_hat.pimon.PiPower."""
+    """Stand-in for power_hat.pimon.PiPower."""
 
     available = True
 
@@ -43,7 +43,7 @@ class ConstructionTests(BoardTestCase):
     def test_bad_cells_parallel(self):
         for n in (0, 3, "2"):
             with self.subTest(n=n), self.assertRaises(ValueError):
-                UPS(FakeI2C(), cells_parallel=n, pi_monitor=False)
+                Power(FakeI2C(), cells_parallel=n, pi_monitor=False)
 
     def test_defaults_per_pack(self):
         _, u1 = self.make(cells_parallel=1)
@@ -81,7 +81,7 @@ class ConstructionTests(BoardTestCase):
 
     def test_opens_linux_bus_when_none_given(self):
         with mock.patch.object(board_mod, "open_bus", return_value=FakeI2C()) as ob:
-            u = UPS(bus=3, pi_monitor=False)
+            u = Power(bus=3, pi_monitor=False)
         ob.assert_called_once_with(3)
         self.assertIsNotNone(u.charger)
 
@@ -163,7 +163,7 @@ class RecoveryTests(BoardTestCase):
         bus.stusb.set_attached()
         bus.stusb.set_contract(2, 3.0)
         kw.setdefault("pi_monitor", False)
-        return bus, UPS(bus, **kw)
+        return bus, Power(bus, **kw)
 
     def test_pd_found_later_and_pd_absent(self):
         _, u = self.make(pd=False)
@@ -727,7 +727,7 @@ class PiFaultTests(BoardTestCase):
         self.assertIn("Pi 5 V input : 5.05 V", u.report())
 
     def test_pi_monitor_detection(self):
-        with mock.patch("ups_hat.pimon.PiPower") as cls:
+        with mock.patch("power_hat.pimon.PiPower") as cls:
             cls.return_value.available = False
             _, u = self.make(pi_monitor=True)
             self.assertIsNone(u.pi)

@@ -20,7 +20,7 @@ from unittest import mock
 
 import helpers
 
-PKG = os.path.join(helpers.ROOT, "ups_hat")
+PKG = os.path.join(helpers.ROOT, "power_hat")
 PI_ONLY = {"cli", "pimon"}
 MODULES = sorted(f[:-3] for f in os.listdir(PKG) if f.endswith(".py"))
 MP_MODULE_IMPORTS = {"sys", "time", "json", "micropython"}   # all exist on MicroPython
@@ -58,13 +58,13 @@ class VersionTests(unittest.TestCase):
             self.assertEqual(tool.main(), 0, out.getvalue())
 
     def test_versions_agree(self):
-        import ups_hat
+        import power_hat
         with open(os.path.join(helpers.ROOT, "pyproject.toml")) as f:
             py = re.search(r'^version = "([^"]+)"', f.read(), re.M).group(1)
         with open(os.path.join(helpers.ROOT, "micropython", "package.json")) as f:
             mp = json.load(f)["version"]
-        self.assertEqual({py, mp, ups_hat.__version__}, {ups_hat.__version__})
-        self.assertRegex(ups_hat.__version__, r"^\d+\.\d+\.\d+$")
+        self.assertEqual({py, mp, power_hat.__version__}, {power_hat.__version__})
+        self.assertRegex(power_hat.__version__, r"^\d+\.\d+\.\d+$")
 
     def test_package_json_urls(self):
         with open(os.path.join(helpers.ROOT, "micropython", "package.json")) as f:
@@ -72,7 +72,7 @@ class VersionTests(unittest.TestCase):
         self.assertEqual(pkg["deps"], [])
         for dest, src in pkg["urls"]:
             with self.subTest(dest=dest):
-                self.assertTrue(src.startswith("github:PinGoblin/UPS_HAT/"))
+                self.assertTrue(src.startswith("github:PinGoblin/Battery_Power_HAT/"))
                 self.assertTrue(os.path.exists(os.path.join(helpers.ROOT, dest)))
 
 
@@ -91,7 +91,7 @@ class TypingTests(unittest.TestCase):
                 self.assertEqual(missing, set(), "public names missing from the stub")
 
     def test_package_exports_match_stub(self):
-        import ups_hat
+        import power_hat
         stub = _tree(os.path.join(PKG, "__init__.pyi"))
         exported = set()
         for node in stub.body:
@@ -99,7 +99,7 @@ class TypingTests(unittest.TestCase):
                 exported.update(a.asname or a.name for a in node.names)
         for name in exported:
             with self.subTest(name=name):
-                self.assertTrue(hasattr(ups_hat, name))
+                self.assertTrue(hasattr(power_hat, name))
 
 
 class DocsTests(unittest.TestCase):
@@ -113,7 +113,7 @@ class DocsTests(unittest.TestCase):
             if name.startswith("_"):
                 continue
             with self.subTest(module=name):
-                self.assertIn("::: ups_hat." + name, pages)
+                self.assertIn("::: power_hat." + name, pages)
 
     def test_every_module_has_a_docstring(self):
         for name in MODULES:
@@ -161,7 +161,7 @@ class PortabilityTests(unittest.TestCase):
     def test_all_modules_import(self):
         for name in MODULES:
             with self.subTest(module=name):
-                importlib.import_module("ups_hat" if name == "__init__" else "ups_hat." + name)
+                importlib.import_module("power_hat" if name == "__init__" else "power_hat." + name)
 
 
 if __name__ == "__main__":
