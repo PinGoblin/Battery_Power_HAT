@@ -27,8 +27,8 @@ This manual covers board version 1.2, marked "Ver 1.2 (2026)" on the underside.
 | Item | Included |
 | --- | --- |
 | PinGoblin UPS Pack DUAL board | ✓ |
-| 2 × 18650 cells | ✗ |
-| XT30 male-to-male lead | ✗ |
+| 2 × 18650 cells (see [Cell requirements](cells.md)) | ✗ |
+| XT30 male-to-female lead, 18 AWG or thicker | ✗ |
 | Charger, mounting screws | ✗ |
 
 Cells are not included: Lithium-ion cells cannot be shipped with the board.
@@ -38,7 +38,7 @@ Cells are not included: Lithium-ion cells cannot be shipped with the board.
 | Item | Detail |
 | --- | --- |
 | 2 × 18650 cells | See [Cell requirements](cells.md) |
-| XT30 male-to-male lead | 18 AWG or heavier wire, wired red to + at both ends. Use a lead with right-angle XT30 plugs if height is limited or the boards are stacked |
+| XT30 male-to-female lead | 18 AWG or thicker wire, wired red to + at both ends. Use a lead with right-angle XT30 plugs if height is limited or the boards are stacked |
 
 ## Contents
 

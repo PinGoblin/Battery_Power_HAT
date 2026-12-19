@@ -54,7 +54,7 @@ CATALOGUE = {
                           "Use a USB-C PD adapter that offers 9 V or 15 V at 3 A (15 V for full load while charging)."),
     "CHG_POOR_SOURCE": (WARNING, "charger", "Weak adapter detected.", "Use a USB-C PD adapter that offers 9 V or 15 V at 3 A, and a good cable."),
     "CHG_RESET_DETECTED": (WARNING, "charger", "Charger settings had returned to defaults (power-on reset).",
-                           "No action needed if it happens once: The library has re-applied its settings. If it repeats, check the pack lead, its XT30 plug and the cells."),
+                           "No action needed if it happens once: The library has re-applied its settings. If it repeats, check the XT30 lead, its plugs and the cells."),
     # ---- PD --------------------------------------------------------------------------
     "PD_CC_OVERVOLTAGE": (CRITICAL, "pd", "Over-voltage on the USB-C CC lines.", "Unplug the cable: The cable or the adapter is faulty."),
     "PD_NO_CONTRACT": (INFO, "pd", "Adapter is not USB PD (5 V only).",
@@ -65,7 +65,7 @@ CATALOGUE = {
                            "Run ups.restore_pd_defaults(). If the fault returns after a restart, contact PinGoblin support."),
     # ---- battery, inferred -----------------------------------------------------------
     "BAT_ABSENT": (CRITICAL, "inferred", "No battery detected.",
-                   "Plug the pack's XT30 lead into J3, switch the pack on and check its cells are fitted. A pack that is switched off, has tripped its protection or temperature cut-off, or has a blown fuse also reads as absent."),
+                   "Connect the pack to J3 with its XT30 lead, switch the pack on and check its cells are fitted. A pack that is switched off, has tripped its protection or temperature cut-off, or has a blown fuse also reads as absent."),
     "BAT_WIRING_FAULT": (CRITICAL, "inferred", "Battery reads like a single cell or a reversed cell.",
                          "Check both cells in the pack are fitted the right way round. Charging is stopped."),
     "BAT_DEEPLY_DISCHARGED": (WARNING, "inferred", "Battery is below 6.0 V (deeply discharged).",

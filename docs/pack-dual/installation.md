@@ -1,6 +1,6 @@
 # Installation
 
-**Minimum connections:** 2 matched cells in the holders **(Required)**, and the XT30 lead from J1 to the PinGoblin UPS HAT+ J3 or a 2S charger **(Required)**.
+**Minimum connections:** 2 matched cells in the holders **(Required)**, and an XT30 male-to-female lead (18 AWG or thicker) from J1 to the PinGoblin UPS HAT+ J3, or a 2S charger on J1 **(Required)**.
 
 ![Top view of the pack: the + and − (spring) end of each holder, RT1 between the holders, SW1 and J1 on the right-hand edge](images/pack-dual-top.png)
 
@@ -20,7 +20,7 @@
 ## 2. Connect it to the PinGoblin UPS HAT+
 
 1. Switch the pack OFF.
-2. Plug one end of an XT30 male-to-male lead into J1 on the pack and the other end into J3 on the PinGoblin UPS HAT+. Both ends are the same, so either end fits either socket. Use a lead with right-angle plugs if height is limited or the boards are stacked. The XT30 is keyed: Each plug fits only one way round. Push each plug fully home.
+2. Plug the male end of an XT30 male-to-female lead (18 AWG or thicker) into J1 on the pack, and the female end into J3 on the PinGoblin UPS HAT+. A lead thinner than 18 AWG gets hot and drops voltage at 5 A. Use a lead with right-angle plugs if height is limited or the boards are stacked. The XT30 is keyed: Each plug fits only one way round. Push each plug fully home.
 3. Switch the pack ON.
 4. When you install the PinGoblin UPS HAT+ software, choose this pack:
 

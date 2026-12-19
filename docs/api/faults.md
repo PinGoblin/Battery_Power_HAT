@@ -27,7 +27,7 @@ Every fault the library reports, with what to do. [`CATALOGUE`][ups_hat.faults.C
 | `CHG_INPUT_LIMITED` | info | charger | Adapter is at its current or voltage limit. | Use a USB-C PD adapter that offers 9 V or 15 V at 3 A (15 V for full load while charging). |
 | `CHG_POOR_SOURCE` | warning | charger | Weak adapter detected. | Use a USB-C PD adapter that offers 9 V or 15 V at 3 A, and a good cable. |
 | `CHG_PRECHARGE_TIMER_EXPIRED` | warning | charger | Pre-charge timer expired: The battery did not recover from deep discharge. | A cell is probably damaged. Replace both cells. |
-| `CHG_RESET_DETECTED` | warning | charger | Charger settings had returned to defaults (power-on reset). | No action needed if it happens once: The library has re-applied its settings. If it repeats, check the pack lead, its XT30 plug and the cells. |
+| `CHG_RESET_DETECTED` | warning | charger | Charger settings had returned to defaults (power-on reset). | No action needed if it happens once: The library has re-applied its settings. If it repeats, check the XT30 lead, its plugs and the cells. |
 | `CHG_THERMAL_REGULATION` | info | charger | Charger is reducing current to limit its temperature. | Improve airflow. |
 | `CHG_THERMAL_SHUTDOWN` | critical | charger | Charger thermal shutdown. | Improve airflow, and reduce the load or the charge current. |
 | `CHG_TIMER_EXPIRED` | warning | charger | Fast-charge safety timer expired before the battery was full. | The cells may be worn, or the charge current is too low for their capacity (check cells_parallel). |
@@ -44,7 +44,7 @@ Every fault the library reports, with what to do. [`CATALOGUE`][ups_hat.faults.C
 | `PD_LOW_CONTRACT` | info | pd | Adapter offered less than 9 V. | Use a PD adapter that offers 9 V or 15 V at 3 A. |
 | `PD_NO_CONTRACT` | info | pd | Adapter is not USB PD (5 V only). | Not supported: The Pi gets less power and charging is slow. Use a USB-C PD adapter that offers 9 V or 15 V at 3 A. |
 | `ADAPTER_INSUFFICIENT` | warning | inferred | Running partly from battery while the adapter is connected. | The adapter cannot carry the load. Use a USB-C PD adapter that offers 15 V at 3 A. |
-| `BAT_ABSENT` | critical | inferred | No battery detected. | Plug the pack's XT30 lead into J3, switch the pack on and check its cells are fitted. A pack that is switched off, has tripped its protection or temperature cut-off, or has a blown fuse also reads as absent. |
+| `BAT_ABSENT` | critical | inferred | No battery detected. | Connect the pack to J3 with its XT30 lead, switch the pack on and check its cells are fitted. A pack that is switched off, has tripped its protection or temperature cut-off, or has a blown fuse also reads as absent. |
 | `BAT_CAPACITY_LOW` | warning | inferred | Measured battery capacity is well below the rated capacity. | The cells are worn, or cell_capacity_mah is set too high. |
 | `BAT_CHARGE_BLOCKED` | warning | inferred | Charging has stopped before the battery is full. | The pack's protection has blocked charging: One cell reached 4.25 V, so the cells are out of balance. Check the cells in the pack. |
 | `BAT_CRITICAL` | critical | inferred | Battery critically low: Shut down now. | Connect the adapter. |

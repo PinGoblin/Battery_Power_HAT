@@ -21,4 +21,4 @@
 | Protected cell | A cell with its own protection circuit in its wrap. This pack needs unprotected cells, because it provides the protection |
 | Short circuit | A direct connection between + and −; the pack switches off within 0.4 ms |
 | Wh | Energy: Capacity (Ah) × voltage (V) |
-| XT30 | The keyed 2-pin battery connector: The female socket J1 on the pack, and the female socket J3 on the PinGoblin UPS HAT+, joined by a male-to-male lead |
+| XT30 | The keyed 2-pin battery connector: The female socket J1 on the pack and the male J3 on the PinGoblin UPS HAT+, joined by a male-to-female lead |

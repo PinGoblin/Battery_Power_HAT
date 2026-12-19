@@ -1,6 +1,6 @@
 # Installation
 
-**Minimum connections:** 4 matched cells in the holders **(Required)**, and the XT30 plug in the PinGoblin UPS HAT+ J3 or a 2S charger **(Required)**.
+**Minimum connections:** 4 matched cells in the holders **(Required)**, and an XT30 male-to-female lead (18 AWG or thicker) from J1 to the PinGoblin UPS HAT+ J3, or a 2S charger on J1 **(Required)**.
 
 ## 1. Fit the cells
 
@@ -9,14 +9,14 @@
 3. Check that each heat pad stands on its temperature sensor between the holders.
 4. Fit cell 1 in BT1, then its partner in BT3, matching the + marks.
 5. Fit cell 2 in BT2, then its partner in BT4. BT2 and BT4 face the other way.
-6. Switch the pack ON. The XT30 plug reads the pack voltage, 6.0–8.4 V. If it reads 0 V, see [Troubleshooting](troubleshooting.md).
+6. Switch the pack ON. J1 reads the pack voltage, 6.0–8.4 V. If it reads 0 V, see [Troubleshooting](troubleshooting.md).
 
 !!! danger "Matching cells"
     **Cells in the same pair must be within 0.1 V of each other before fitting.** Paired cells are joined directly: When the second cell goes in, current flows between them at once, 5 A for a 0.3 V difference.
 
 ## 2. Connect it to the PinGoblin UPS HAT+
 
-1. Plug the XT30 plug into J3 on the PinGoblin UPS HAT+.
+1. Plug the male end of an XT30 male-to-female lead (18 AWG or thicker) into J1 on the pack, and the female end into J3 on the PinGoblin UPS HAT+. A lead thinner than 18 AWG gets hot and drops voltage at 5 A.
 2. When you install the PinGoblin UPS HAT+ software, choose this pack:
 
     ```bash
