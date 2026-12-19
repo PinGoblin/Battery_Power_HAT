@@ -1,6 +1,6 @@
 # Software
 
-The `ups_hat` library and its `ups-hat` service do everything the PinGoblin 2S Battery Power HAT+ needs from the Pi. They are installed in [Installation](installation.md). The [2S Battery Power HAT+ API](../api/index.md) section documents the library in full.
+The `power_hat` library and its `power-hat` service do everything the PinGoblin 2S Battery Power HAT+ needs from the Pi. They are installed in [Installation](installation.md). The [2S Battery Power HAT+ API](../api/index.md) section documents the library in full.
 
 ## What the service does
 
@@ -15,13 +15,13 @@ The `ups_hat` library and its `ups-hat` service do everything the PinGoblin 2S B
 
 | Command | What it does |
 | --- | --- |
-| `ups-hat status` | Prints a report: Readings, charge, adapter and faults. |
-| `ups-hat watch` | Live report, refreshed every 2 s. Press Ctrl+C to stop. |
-| `ups-hat faults` | Lists every fault code and what to do about it. |
-| `systemctl status ups-hat` | Shows whether the service is running. |
-| `journalctl -u ups-hat -f` | Shows faults and events as they happen. |
-| `sudo ups-hat install --pack dual --cell-mah 3000` | Installs the service, or changes the pack settings. |
-| `sudo ups-hat uninstall` | Removes the service and the shutdown hook. |
+| `power-hat status` | Prints a report: Readings, charge, adapter and faults. |
+| `power-hat watch` | Live report, refreshed every 2 s. Press Ctrl+C to stop. |
+| `power-hat faults` | Lists every fault code and what to do about it. |
+| `systemctl status power-hat` | Shows whether the service is running. |
+| `journalctl -u power-hat -f` | Shows faults and events as they happen. |
+| `sudo power-hat install --pack dual --cell-mah 3000` | Installs the service, or changes the pack settings. |
+| `sudo power-hat uninstall` | Removes the service and the shutdown hook. |
 
 To update or remove the software, see [Installation](installation.md#change-update-or-remove-the-software).
 

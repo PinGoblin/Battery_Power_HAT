@@ -1,6 +1,6 @@
 # Fault codes
 
-Every fault the library reports, with what to do. [`CATALOGUE`][ups_hat.faults.CATALOGUE] holds the same list.
+Every fault the library reports, with what to do. [`CATALOGUE`][power_hat.faults.CATALOGUE] holds the same list.
 
 | Severity | Meaning |
 |---|---|
@@ -40,7 +40,7 @@ Every fault the library reports, with what to do. [`CATALOGUE`][ups_hat.faults.C
 | `CHG_WATCHDOG_EXPIRED` | warning | charger | Charger I²C watchdog expired: Charger settings returned to defaults. | No action needed: The library re-applies its settings. |
 | `PD_CAPABILITY_MISMATCH` | warning | pd | Adapter cannot supply the current requested. | Use a PD adapter that offers 9 V or 15 V at 3 A. |
 | `PD_CC_OVERVOLTAGE` | critical | pd | Over-voltage on the USB-C CC lines. | Unplug the cable: The cable or the adapter is faulty. |
-| `PD_CONFIG_MISMATCH` | warning | pd | USB-C controller PDO settings differ from the factory settings. | Run ups.restore_pd_defaults(). If the fault returns after a restart, contact PinGoblin support. |
+| `PD_CONFIG_MISMATCH` | warning | pd | USB-C controller PDO settings differ from the factory settings. | Run hat.restore_pd_defaults(). If the fault returns after a restart, contact PinGoblin support. |
 | `PD_LOW_CONTRACT` | info | pd | Adapter offered less than 9 V. | Use a PD adapter that offers 9 V or 15 V at 3 A. |
 | `PD_NO_CONTRACT` | info | pd | Adapter is not USB PD (5 V only). | Not supported: The Pi gets less power and charging is slow. Use a USB-C PD adapter that offers 9 V or 15 V at 3 A. |
 | `ADAPTER_INSUFFICIENT` | warning | inferred | Running partly from battery while the adapter is connected. | The adapter cannot carry the load. Use a USB-C PD adapter that offers 15 V at 3 A. |

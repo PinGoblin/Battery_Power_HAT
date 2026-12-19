@@ -11,7 +11,7 @@ import unittest
 
 import helpers  # noqa: F401  (sets up sys.path)
 import scenarios
-from ups_hat import board as board_mod
+from power_hat import board as board_mod
 
 
 class ScenarioTests(unittest.TestCase):
@@ -21,7 +21,7 @@ class ScenarioTests(unittest.TestCase):
         scenarios.CLOCK.t = 1000.0
         # Scenarios write state files in the working directory: use a temporary one.
         self._cwd = os.getcwd()
-        self._tmp = tempfile.mkdtemp(prefix="ups_hat_scn_")
+        self._tmp = tempfile.mkdtemp(prefix="power_hat_scn_")
         os.chdir(self._tmp)
 
     def tearDown(self):

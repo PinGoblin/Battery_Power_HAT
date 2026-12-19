@@ -1,12 +1,12 @@
-"""ups_hat.bq25798: register-level charger driver, against the register simulator."""
+"""power_hat.bq25798: register-level charger driver, against the register simulator."""
 
 import unittest
 
 import helpers
 from sim import FakeI2C
-from ups_hat import bq25798 as bq
-from ups_hat.bq25798 import BQ25798, ADCReading
-from ups_hat.bus import BusError, DeviceNotFound
+from power_hat import bq25798 as bq
+from power_hat.bq25798 import BQ25798, ADCReading
+from power_hat.bus import BusError, DeviceNotFound
 
 
 def adc_bytes(**mv):

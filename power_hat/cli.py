@@ -1,6 +1,6 @@
 """Command-line tool (Raspberry Pi, CPython).
 
-Installed as `ups-hat`; also runs as `python3 -m ups_hat.cli`.
+Installed as `power-hat`; also runs as `python3 -m power_hat.cli`.
 
 | Command | What it does |
 |---|---|
@@ -13,41 +13,41 @@ Installed as `ups-hat`; also runs as `python3 -m ups_hat.cli`.
 | `poweroff [low]` | systemd-shutdown hook: ship mode, reset or nothing. |
 | `install [--pack P] [--cell-mah N]` | Install and start the monitoring service and the shutdown hook (run with `sudo`). `P` is `dual` (2 cells) or `quad` (4 cells). |
 | `uninstall` | Stop and remove the service, the shutdown hook and the settings file (run with `sudo`). |
-| `service` | The monitoring loop that the `ups-hat` service runs. |
+| `service` | The monitoring loop that the `power-hat` service runs. |
 
-Environment variables (the service reads them from `/etc/default/ups-hat`):
+Environment variables (the service reads them from `/etc/default/power-hat`):
 
 | Variable | Default | Meaning |
 |---|---|---|
-| `UPS_HAT_CELLS_PARALLEL` | `1` | 1 = DUAL pack (2 cells), 2 = QUAD pack (4 cells). |
-| `UPS_HAT_CELL_MAH` | `3000` | Rated capacity of one cell. |
-| `UPS_HAT_LOW_SOC` | `5` | The service shuts the Pi down at this state of charge (%). |
-| `UPS_HAT_STATE` | `/var/lib/ups-hat/state.json` | Learned battery data. |
+| `POWER_HAT_CELLS_PARALLEL` | `1` | 1 = DUAL pack (2 cells), 2 = QUAD pack (4 cells). |
+| `POWER_HAT_CELL_MAH` | `3000` | Rated capacity of one cell. |
+| `POWER_HAT_LOW_SOC` | `5` | The service shuts the Pi down at this state of charge (%). |
+| `POWER_HAT_STATE` | `/var/lib/power-hat/state.json` | Learned battery data. |
 """
 
 import sys
 import json
 import time
 
-DEFAULT_STATE = "/var/lib/ups-hat/state.json"
+DEFAULT_STATE = "/var/lib/power-hat/state.json"
 
-SETTINGS = "etc/default/ups-hat"
-UNIT = "etc/systemd/system/ups-hat.service"
-HOOK = "usr/lib/systemd/system-shutdown/ups-hat-shutdown"
-RUN_DIR = "/run/ups-hat"
-LOWBATT_FLAG = "/run/ups-lowbatt"
+SETTINGS = "etc/default/power-hat"
+UNIT = "etc/systemd/system/power-hat.service"
+HOOK = "usr/lib/systemd/system-shutdown/power-hat-shutdown"
+RUN_DIR = "/run/power-hat"
+LOWBATT_FLAG = "/run/power-hat-lowbatt"
 
-_SETTINGS_TEXT = """# PinGoblin 2S Battery Power HAT+ settings, read by the ups-hat service and its shutdown hook.
-# After editing: sudo systemctl restart ups-hat
+_SETTINGS_TEXT = """# PinGoblin 2S Battery Power HAT+ settings, read by the power-hat service and its shutdown hook.
+# After editing: sudo systemctl restart power-hat
 
 # 1 = DUAL pack (2 cells), 2 = QUAD pack (4 cells)
-UPS_HAT_CELLS_PARALLEL={parallel}
+POWER_HAT_CELLS_PARALLEL={parallel}
 
 # Rated capacity of one cell (mAh)
-UPS_HAT_CELL_MAH={mah}
+POWER_HAT_CELL_MAH={mah}
 
 # Shut the Pi down at this state of charge (%)
-UPS_HAT_LOW_SOC={soc}
+POWER_HAT_LOW_SOC={soc}
 """
 
 _UNIT_TEXT = """[Unit]
@@ -57,7 +57,7 @@ After=local-fs.target
 [Service]
 Type=simple
 EnvironmentFile=-/{settings}
-ExecStart={python} -m ups_hat.cli service
+ExecStart={python} -m power_hat.cli service
 Restart=always
 RestartSec=5
 
@@ -66,7 +66,7 @@ WantedBy=multi-user.target
 """
 
 _HOOK_TEXT = """#!/bin/sh
-# PinGoblin 2S Battery Power HAT+ shutdown hook, installed by 'ups-hat install'.
+# PinGoblin 2S Battery Power HAT+ shutdown hook, installed by 'power-hat install'.
 # systemd runs it as the very last step of a shutdown, with the action as $1.
 # poweroff/halt: no adapter -> ship mode (board off); adapter and a low-battery
 # shutdown -> power-cycle so the Pi starts again on mains. Never acts on reboot.
@@ -74,9 +74,9 @@ case "$1" in
   poweroff|halt)
     if [ -r /{settings} ]; then set -a; . /{settings}; set +a; fi
     if [ -e {flag} ]; then
-      {python} -m ups_hat.cli poweroff low
+      {python} -m power_hat.cli poweroff low
     else
-      {python} -m ups_hat.cli poweroff
+      {python} -m power_hat.cli poweroff
     fi
     ;;
 esac
@@ -84,16 +84,16 @@ exit 0
 """
 
 
-def _ups(args):
-    from . import UPS
+def _hat(args):
+    from . import Power
     import os
-    state = os.environ.get("UPS_HAT_STATE", DEFAULT_STATE)
+    state = os.environ.get("POWER_HAT_STATE", DEFAULT_STATE)
     try:
         os.makedirs(os.path.dirname(state), exist_ok=True)
     except OSError:
         state = None
-    return UPS(cells_parallel=int(os.environ.get("UPS_HAT_CELLS_PARALLEL", "1")),
-                  cell_capacity_mah=float(os.environ.get("UPS_HAT_CELL_MAH", "3000")),
+    return Power(cells_parallel=int(os.environ.get("POWER_HAT_CELLS_PARALLEL", "1")),
+                  cell_capacity_mah=float(os.environ.get("POWER_HAT_CELL_MAH", "3000")),
                   state_file=state)
 
 
@@ -130,7 +130,7 @@ def _install(argv, root="/", systemctl=None):
     if systemctl is None:
         systemctl = _systemctl
     if root == "/" and hasattr(os, "geteuid") and os.geteuid() != 0:
-        print("Run it with sudo: sudo ups-hat install")
+        print("Run it with sudo: sudo power-hat install")
         return 1
     settings = os.path.join(root, SETTINGS)
     old = _read_settings(settings)
@@ -138,14 +138,14 @@ def _install(argv, root="/", systemctl=None):
     if pack not in (None, "dual", "quad"):
         print("--pack must be dual (2 cells) or quad (4 cells), not %r" % pack)
         return 2
-    parallel = {"dual": "1", "quad": "2"}.get(pack, old.get("UPS_HAT_CELLS_PARALLEL", "1"))
-    mah = _option(argv, "--cell-mah", old.get("UPS_HAT_CELL_MAH", "3000"))
+    parallel = {"dual": "1", "quad": "2"}.get(pack, old.get("POWER_HAT_CELLS_PARALLEL", "1"))
+    mah = _option(argv, "--cell-mah", old.get("POWER_HAT_CELL_MAH", "3000"))
     try:
         mah = str(int(float(mah)))
     except ValueError:
         print("--cell-mah must be a number, for example 3000, not %r" % mah)
         return 2
-    soc = old.get("UPS_HAT_LOW_SOC", "5")
+    soc = old.get("POWER_HAT_LOW_SOC", "5")
     python = sys.executable or "/usr/bin/python3"
     files = ((settings, _SETTINGS_TEXT.format(parallel=parallel, mah=mah, soc=soc), 0o644),
              (os.path.join(root, UNIT), _UNIT_TEXT.format(settings=SETTINGS, python=python), 0o644),
@@ -159,11 +159,11 @@ def _install(argv, root="/", systemctl=None):
     if root == "/" and not os.path.exists("/dev/i2c-1"):
         print("Note: I2C is not enabled yet. Run sudo raspi-config (Interface Options, I2C), then reboot.")
     systemctl("daemon-reload")
-    systemctl("enable", "ups-hat")
-    systemctl("restart", "ups-hat")
-    print("ups-hat service installed and started for a %s pack, %s mAh cells."
+    systemctl("enable", "power-hat")
+    systemctl("restart", "power-hat")
+    print("power-hat service installed and started for a %s pack, %s mAh cells."
           % ("QUAD" if parallel == "2" else "DUAL", mah))
-    print("Check it with: systemctl status ups-hat")
+    print("Check it with: systemctl status power-hat")
     return 0
 
 
@@ -173,9 +173,9 @@ def _uninstall(root="/", systemctl=None):
     if systemctl is None:
         systemctl = _systemctl
     if root == "/" and hasattr(os, "geteuid") and os.geteuid() != 0:
-        print("Run it with sudo: sudo ups-hat uninstall")
+        print("Run it with sudo: sudo power-hat uninstall")
         return 1
-    systemctl("disable", "--now", "ups-hat")
+    systemctl("disable", "--now", "power-hat")
     for rel in (UNIT, HOOK, SETTINGS):
         path = os.path.join(root, rel)
         try:
@@ -184,25 +184,25 @@ def _uninstall(root="/", systemctl=None):
         except FileNotFoundError:
             pass
     systemctl("daemon-reload")
-    print("ups-hat service removed. To remove the library too: sudo pip uninstall --break-system-packages ups-hat")
+    print("power-hat service removed. To remove the library too: sudo pip uninstall --break-system-packages power-hat")
     return 0
 
 
-def _service_ups():
-    from . import UPS
+def _service_hat():
+    from . import Power
     import os
-    state = os.environ.get("UPS_HAT_STATE", DEFAULT_STATE)
+    state = os.environ.get("POWER_HAT_STATE", DEFAULT_STATE)
     try:
         os.makedirs(os.path.dirname(state), exist_ok=True)
     except OSError:
         state = None
-    return UPS(cells_parallel=int(os.environ.get("UPS_HAT_CELLS_PARALLEL", "1")),
-               cell_capacity_mah=float(os.environ.get("UPS_HAT_CELL_MAH", "3000")),
-               low_battery_soc=float(os.environ.get("UPS_HAT_LOW_SOC", "5")),
+    return Power(cells_parallel=int(os.environ.get("POWER_HAT_CELLS_PARALLEL", "1")),
+               cell_capacity_mah=float(os.environ.get("POWER_HAT_CELL_MAH", "3000")),
+               low_battery_soc=float(os.environ.get("POWER_HAT_LOW_SOC", "5")),
                state_file=state)
 
 
-def _service(ups, run_dir=RUN_DIR, flag=LOWBATT_FLAG, polls=None, period=2.0, poweroff=None):
+def _service(hat, run_dir=RUN_DIR, flag=LOWBATT_FLAG, polls=None, period=2.0, poweroff=None):
     """The monitoring loop: log faults, write status.json, shut down at low battery."""
     import os
     import signal
@@ -213,24 +213,24 @@ def _service(ups, run_dir=RUN_DIR, flag=LOWBATT_FLAG, polls=None, period=2.0, po
     def log(msg):
         print(msg, flush=True)
 
-    ups.on_fault(lambda f: log("FAULT %s" % f))
-    ups.on_clear(lambda f: log("CLEARED %s" % f.code))
+    hat.on_fault(lambda f: log("FAULT %s" % f))
+    hat.on_clear(lambda f: log("CLEARED %s" % f.code))
 
     def stop(signum, frame):
-        ups.save_state(clean=True)          # systemd stops the service during every shutdown
-        log("ups-hat service stopped")
+        hat.save_state(clean=True)          # systemd stops the service during every shutdown
+        log("power-hat service stopped")
         sys.exit(0)
 
     try:
         signal.signal(signal.SIGTERM, stop)
     except ValueError:                      # not in the main thread (tests)
         pass
-    log("ups-hat service started")
+    log("power-hat service started")
     shutting_down = False
     on_battery = None
     n = 0
     while polls is None or n < polls:
-        s = ups.poll()
+        s = hat.poll()
         if s.charger_ok and s.on_battery != on_battery:
             if s.on_battery:
                 log("Mains lost: running on the battery (%s %% charge)" % ("--" if s.soc is None else "%.0f" % s.soc))
@@ -244,7 +244,7 @@ def _service(ups, run_dir=RUN_DIR, flag=LOWBATT_FLAG, polls=None, period=2.0, po
         if s.should_shutdown and not shutting_down:
             shutting_down = True
             log("Battery low (%.2f V, %s %%): shutting down" % (s.vbat or 0, s.soc))
-            ups.save_state()
+            hat.save_state()
             open(flag, "w").close()
             poweroff()
         n += 1
@@ -275,29 +275,29 @@ def main(argv=None):
     if cmd == "uninstall":
         return _uninstall()
     if cmd == "service":
-        return _service(_service_ups())
-    ups = _ups(argv)
+        return _service(_service_hat())
+    hat = _hat(argv)
     if cmd == "status":
-        ups.poll()
-        print(ups.report())
+        hat.poll()
+        print(hat.report())
     elif cmd == "watch":
         period = float(argv[1]) if len(argv) > 1 else 2.0
-        ups.poll()
+        hat.poll()
         while True:
-            print("\x1b[2J\x1b[H" + ups.report())
+            print("\x1b[2J\x1b[H" + hat.report())
             time.sleep(period)
     elif cmd == "json":
-        ups.poll()
-        print(json.dumps(ups.poll().to_dict(), indent=2, default=str))
+        hat.poll()
+        print(json.dumps(hat.poll().to_dict(), indent=2, default=str))
     elif cmd == "registers":
-        for a, v in sorted(ups.charger.dump().items()):
+        for a, v in sorted(hat.charger.dump().items()):
             print("0x{:02X}: 0x{:02X}".format(a, v))
     elif cmd == "pd":
-        print(json.dumps(ups.pd_config(), indent=2))
-        print("contract:", ups.pd.contract)
+        print(json.dumps(hat.pd_config(), indent=2))
+        print("contract:", hat.pd.contract)
     elif cmd == "poweroff":
         low = len(argv) > 1 and argv[1] == "low"
-        print(ups.power_off(low_battery=low or None))
+        print(hat.power_off(low_battery=low or None))
     else:
         print(__doc__)
         return 2

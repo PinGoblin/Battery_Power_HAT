@@ -2,12 +2,12 @@
 
 ## Polling
 
-Call [`poll()`][ups_hat.board.UPS.poll] every 1–5 s. Each call:
+Call [`poll()`][power_hat.board.Power.poll] every 1–5 s. Each call:
 
 - Reads the charger's measurements, status, faults and latched flags, and the USB-C status and contract.
 - Updates the battery model.
 - Re-applies the charger settings if the charger has reset.
-- Checks every fault rule and returns a [`Snapshot`][ups_hat.board.Snapshot].
+- Checks every fault rule and returns a [`Snapshot`][power_hat.board.Snapshot].
 
 A fault that appears and clears between two polls is still caught from the charger's latched flags. It is reported once, with `transient=True`.
 
@@ -69,7 +69,7 @@ Change the first level with `low_battery_soc` and `low_battery_voltage`.
 Use the chip drivers directly for register access:
 
 ```python
-from ups_hat import BQ25798, STUSB4500, LinuxI2C
+from power_hat import BQ25798, STUSB4500, LinuxI2C
 
 with LinuxI2C(1) as i2c:
     chg = BQ25798(i2c)
@@ -84,4 +84,4 @@ with LinuxI2C(1) as i2c:
 The BQ25798 driver has no way to turn on OTG, ACFET/RBFET or MPPT. OTG would drive voltage back into the USB-C port, which is sink-only.
 
 !!! danger "Settings written through the drivers"
-    The drivers accept any value in the chip's own range, for example a charge voltage up to 18.8 V. A charge voltage or charge current that does not suit the battery pack can over-charge or damage the cells. Use the [`UPS`][ups_hat.board.UPS] methods, which clamp every value to the board's limits, unless you need a register the `UPS` class does not cover.
+    The drivers accept any value in the chip's own range, for example a charge voltage up to 18.8 V. A charge voltage or charge current that does not suit the battery pack can over-charge or damage the cells. Use the [`Power`][power_hat.board.Power] methods, which clamp every value to the board's limits, unless you need a register the `Power` class does not cover.

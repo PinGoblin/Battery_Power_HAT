@@ -1,7 +1,7 @@
 site_name: PinGoblin 2S Battery Power HAT+
 site_description: User manual and Python / MicroPython library for the PinGoblin 2S Battery Power HAT+ for Raspberry Pi
-repo_url: https://github.com/PinGoblin/UPS_HAT
-repo_name: PinGoblin/UPS_HAT
+repo_url: https://github.com/PinGoblin/Battery_Power_HAT
+repo_name: PinGoblin/Battery_Power_HAT
 edit_uri: edit/main/docs/
 copyright: Copyright &copy; 2026 PinGoblin. MIT licence.
 
@@ -86,7 +86,7 @@ nav:
           - Safety and limits: api/guide/safety.md
       - Fault codes: api/faults.md
       - API reference:
-          - UPS and Snapshot: api/reference/ups.md
+          - Power and Snapshot: api/reference/power.md
           - BQ25798 charger: api/reference/bq25798.md
           - STUSB4500 USB-C PD: api/reference/stusb4500.md
           - Battery model: api/reference/battery.md
@@ -137,5 +137,3 @@ plugins:
             filters: ["!^_"]
             heading_level: 2
 
-not_in_nav: |
-  /combiner/index.md

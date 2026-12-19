@@ -1,6 +1,6 @@
 """Shared fixtures for the unittest suite (CPython only).
 
-Every test that builds a [`UPS`][ups_hat.board.UPS] uses `BoardTestCase`, which swaps the
+Every test that builds a [`Power`][power_hat.board.Power] uses `BoardTestCase`, which swaps the
 board module's clock for a simulated one so time-based fault rules can be driven quickly
 and deterministically.
 """
@@ -17,8 +17,8 @@ for p in (ROOT, HERE):
     if p not in sys.path:
         sys.path.insert(0, p)
 
-from ups_hat import board as board_mod  # noqa: E402
-from ups_hat import UPS  # noqa: E402
+from power_hat import board as board_mod  # noqa: E402
+from power_hat import Power  # noqa: E402
 from sim import FakeI2C  # noqa: E402
 
 
@@ -64,7 +64,7 @@ class BoardTestCase(unittest.TestCase):
         self.clock = FakeClock()
         self._real_now = board_mod.now_s
         board_mod.now_s = self.clock
-        self.tmp = tempfile.mkdtemp(prefix="ups_hat_test_")
+        self.tmp = tempfile.mkdtemp(prefix="power_hat_test_")
 
     def tearDown(self):
         board_mod.now_s = self._real_now
@@ -74,7 +74,7 @@ class BoardTestCase(unittest.TestCase):
         return os.path.join(self.tmp, name)
 
     def make(self, bq=True, pd=True, attach=True, **kw):
-        """Build a simulated bus and a UPS on it, adapter connected and charging."""
+        """Build a simulated bus and a Power object on it, adapter connected and charging."""
         bus = FakeI2C(bq=bq, pd=pd)
         if bus.bq:
             mains(bus)
@@ -82,15 +82,15 @@ class BoardTestCase(unittest.TestCase):
             bus.stusb.set_attached()
             bus.stusb.set_contract(2, 3.0)
         kw.setdefault("pi_monitor", False)
-        return bus, UPS(bus, **kw)
+        return bus, Power(bus, **kw)
 
-    def run_for(self, ups, seconds, step=2.0):
+    def run_for(self, hat, seconds, step=2.0):
         """Poll every `step` seconds of simulated time; return the last snapshot."""
         s = None
         end = self.clock.t + seconds
         while self.clock.t < end:
             self.clock.advance(step)
-            s = ups.poll()
+            s = hat.poll()
         return s
 
     def assertFault(self, snapshot, code, msg=None):

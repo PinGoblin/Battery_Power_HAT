@@ -1,12 +1,12 @@
 # Operation
 
-The PinGoblin 2S Battery Power HAT+ has no processor of its own. The Raspberry Pi reads the board over I²C and decides when to shut down, so install the `ups-hat` service for safe shutdowns (see [Installation](installation.md)).
+The PinGoblin 2S Battery Power HAT+ has no processor of its own. The Raspberry Pi reads the board over I²C and decides when to shut down, so install the `power-hat` service for safe shutdowns (see [Installation](installation.md)).
 
 | State | What happens | LEDs |
 | --- | --- | --- |
 | Mains power | The adapter powers the Pi and charges the battery. | PWR on; CHG on while charging |
 | Battery power | The battery powers the Pi with no interruption. | PWR on; CHG off |
-| Low battery | The `ups-hat` service shuts the Pi down at 5 % charge. | PWR on until the shutdown completes |
+| Low battery | The `power-hat` service shuts the Pi down at 5 % charge. | PWR on until the shutdown completes |
 | Off (ship mode) | After a shutdown on battery, the board disconnects the battery. Battery drain: 11 µA. | All off |
 | Hardware cut-off | If no software acts, the output switches off at 5.6 V pack voltage (2.8 V per cell). | PWR off |
 

@@ -17,7 +17,7 @@ These limits apply to the PinGoblin 2S Battery Power HAT+ Ver 1.4 over 0–45 °
 
 | Parameter | Conditions | Min | Typ | Max | Unit |
 | --- | --- | --- | --- | --- | --- |
-| Charge voltage, software setting | `ups-hat` service running (4.10 V per cell) | 8.18 | 8.20 | 8.25 | V |
+| Charge voltage, software setting | `power-hat` service running (4.10 V per cell) | 8.18 | 8.20 | 8.25 | V |
 | Charge voltage, hardware default | Before the service first runs, or after the pack is disconnected | 8.38 | 8.40 | 8.45 | V |
 | Charge current, 2S1P setting | Any input voltage | 1.41 | 1.50 | 1.65 | A |
 | Charge current, 2S2P setting | Any input voltage | 1.87 | 2.00 | 2.16 | A |

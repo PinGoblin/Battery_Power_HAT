@@ -1,5 +1,5 @@
 #!/bin/sh
-# Smallest MicroPython heap (KB) that can import ups_hat and run one UPS poll.
+# Smallest MicroPython heap (KB) that can import power_hat and run one Power.poll().
 #
 #   tools/mp_heap.sh <micropython-binary> <dir>
 #

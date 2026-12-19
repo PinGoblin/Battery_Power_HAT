@@ -26,7 +26,7 @@
 2. When you install the PinGoblin 2S Battery Power HAT+ software, choose this pack:
 
     ```bash
-    sudo ups-hat install --pack quad --cell-mah 3000
+    sudo power-hat install --pack quad --cell-mah 3000
     ```
 
     Change `3000` to the capacity printed on one cell. The PinGoblin 2S Battery Power HAT+ then charges the pack to 8.2 V at 2.0 A.

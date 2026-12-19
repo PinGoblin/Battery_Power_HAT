@@ -1,4 +1,4 @@
-"""ups_hat.bus: exceptions, I2CDevice register helpers, LinuxI2C and open_bus."""
+"""power_hat.bus: exceptions, I2CDevice register helpers, LinuxI2C and open_bus."""
 
 import errno
 import sys
@@ -7,8 +7,8 @@ import unittest
 from unittest import mock
 
 import helpers  # noqa: F401
-from ups_hat import bus as bus_mod
-from ups_hat.bus import (BusError, DeviceNotFound, I2CDevice, LinuxI2C, NotSupported, UPSError,
+from power_hat import bus as bus_mod
+from power_hat.bus import (BusError, DeviceNotFound, I2CDevice, LinuxI2C, NotSupported, PowerError,
                          open_bus)
 
 
@@ -37,14 +37,14 @@ class ExceptionTests(unittest.TestCase):
     def test_hierarchy(self):
         for cls in (DeviceNotFound, BusError, NotSupported):
             with self.subTest(cls=cls.__name__):
-                self.assertTrue(issubclass(cls, UPSError))
-        self.assertTrue(issubclass(UPSError, Exception))
+                self.assertTrue(issubclass(cls, PowerError))
+        self.assertTrue(issubclass(PowerError, Exception))
 
     def test_reexported_from_package(self):
-        import ups_hat
-        for name in ("UPSError", "DeviceNotFound", "BusError", "NotSupported", "LinuxI2C", "I2CDevice", "open_bus"):
+        import power_hat
+        for name in ("PowerError", "DeviceNotFound", "BusError", "NotSupported", "LinuxI2C", "I2CDevice", "open_bus"):
             with self.subTest(name=name):
-                self.assertIs(getattr(ups_hat, name), getattr(bus_mod, name))
+                self.assertIs(getattr(power_hat, name), getattr(bus_mod, name))
 
 
 class I2CDeviceTests(unittest.TestCase):

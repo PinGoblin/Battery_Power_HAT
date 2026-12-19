@@ -1,3 +1,3 @@
 # Command-line tool
 
-::: ups_hat.cli
+::: power_hat.cli

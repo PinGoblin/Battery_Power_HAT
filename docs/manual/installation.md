@@ -28,7 +28,7 @@ Run `sudo raspi-config`, choose **Interface Options → I2C** and select **Yes**
 ```bash
 sudo apt update
 sudo apt install -y git python3-pip
-sudo pip install --break-system-packages git+https://github.com/PinGoblin/UPS_HAT
+sudo pip install --break-system-packages git+https://github.com/PinGoblin/Battery_Power_HAT
 ```
 
 ## 4. Install the service
@@ -38,13 +38,13 @@ The service shuts the Pi down cleanly at 5 % charge, then switches the board off
 === "2 cells (2S1P), such as the PinGoblin Battery Pack DUAL"
 
     ```bash
-    sudo ups-hat install --pack dual --cell-mah 3000
+    sudo power-hat install --pack dual --cell-mah 3000
     ```
 
 === "4 cells (2S2P), such as the PinGoblin Battery Pack QUAD"
 
     ```bash
-    sudo ups-hat install --pack quad --cell-mah 3000
+    sudo power-hat install --pack quad --cell-mah 3000
     ```
 
 For other packs, use `--pack quad` for 4 cells or more.
@@ -62,8 +62,8 @@ sudo reboot
 
 | Command | Expected result |
 | --- | --- |
-| `ups-hat status` | A report with the battery voltage and charge, and `Faults : none` |
-| `systemctl status ups-hat` | `active (running)` |
+| `power-hat status` | A report with the battery voltage and charge, and `Faults : none` |
+| `systemctl status power-hat` | `active (running)` |
 
 If either check fails, see [Troubleshooting](troubleshooting.md).
 
@@ -71,26 +71,26 @@ If either check fails, see [Troubleshooting](troubleshooting.md).
 
 | To | Run |
 | --- | --- |
-| Change the pack type or cell capacity | `sudo ups-hat install --pack quad --cell-mah 3500` |
-| Update the software | `sudo pip install --break-system-packages --force-reinstall --no-deps git+https://github.com/PinGoblin/UPS_HAT`, then `sudo ups-hat install` |
-| Remove the software | `sudo ups-hat uninstall`, then `sudo pip uninstall --break-system-packages ups-hat` |
+| Change the pack type or cell capacity | `sudo power-hat install --pack quad --cell-mah 3500` |
+| Update the software | `sudo pip install --break-system-packages --force-reinstall --no-deps git+https://github.com/PinGoblin/Battery_Power_HAT`, then `sudo power-hat install` |
+| Remove the software | `sudo power-hat uninstall`, then `sudo pip uninstall --break-system-packages power-hat` |
 
 ## Example: Read the board from your own program
 
-Save this as `ups_example.py` and run it with `python3 ups_example.py`:
+Save this as `power_example.py` and run it with `python3 power_example.py`:
 
 ```python
-from ups_hat import UPS, UPSError
+from power_hat import Power, PowerError
 
 try:
-    ups = UPS(cells_parallel=1, cell_capacity_mah=3000)   # cells_parallel=2 for a QUAD pack
-    s = ups.poll()
-except (UPSError, OSError) as e:
+    hat = Power(cells_parallel=1, cell_capacity_mah=3000)   # cells_parallel=2 for a QUAD pack
+    s = hat.poll()
+except (PowerError, OSError) as e:
     raise SystemExit("2S Battery Power HAT+ not available: %s" % e)
 
 print(s.vbat, s.ibat, s.soc, s.on_battery)
 print(s.fault_codes())
-print(ups.report(s))
+print(hat.report(s))
 ```
 
 It prints the battery voltage (V), the battery current (A), the charge (%) and whether the Pi is on battery, then any fault codes and a full report. The [2S Battery Power HAT+ API](../api/index.md) documents every reading, and its [Complete example](../api/guide/example.md) is a full program that logs readings and reacts to power cuts.

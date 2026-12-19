@@ -7,7 +7,7 @@ This manual covers the PinGoblin 2S Battery Power HAT+ Ver 1.4. Any 2S lithium-i
 !!! danger "Before you connect a battery pack"
     Read [Important safety information](safety.md).
 
-![PinGoblin 2S Battery Power HAT+, angled view of the top side](images/ups-hat-3d.png)
+![PinGoblin 2S Battery Power HAT+, angled view of the top side](images/power-hat-3d.png)
 
 *The USB-C input is on the left edge, the 40-pin header pins come through along the top edge, and the yellow XT30 battery connector J3 is on the bottom edge.*
 

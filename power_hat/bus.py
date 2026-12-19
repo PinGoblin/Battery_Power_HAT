@@ -7,49 +7,49 @@ readfrom_mem(addr, reg, nbytes) -> bytes
 writeto_mem(addr, reg, buf)
 ```
 
-On a Raspberry Pi (CPython), [`LinuxI2C`][ups_hat.bus.LinuxI2C] talks to `/dev/i2c-N`
+On a Raspberry Pi (CPython), [`LinuxI2C`][power_hat.bus.LinuxI2C] talks to `/dev/i2c-N`
 directly and needs no extra packages.
 """
 
 from ._compat import to_signed16
 
 
-class UPSError(Exception):
+class PowerError(Exception):
     """Base class for every error raised by this library.
 
     Example:
         ```python
-        from ups_hat import UPSError
+        from power_hat import PowerError
 
         try:
-            ups.ship_mode()
-        except UPSError as e:
+            hat.ship_mode()
+        except PowerError as e:
             print(e)
         ```
     """
 
 
-class DeviceNotFound(UPSError):
+class DeviceNotFound(PowerError):
     """A chip did not answer on the I²C bus, or reported the wrong ID.
 
     Example:
         ```python
-        from ups_hat import DeviceNotFound
+        from power_hat import DeviceNotFound
 
         try:
-            ups.configure()
+            hat.configure()
         except DeviceNotFound as e:
             print(e)
         ```
     """
 
 
-class BusError(UPSError):
+class BusError(PowerError):
     """An I²C transfer failed.
 
     Example:
         ```python
-        from ups_hat import BusError
+        from power_hat import BusError
 
         try:
             print(chg.read_adc())
@@ -59,17 +59,17 @@ class BusError(UPSError):
     """
 
 
-class NotSupported(UPSError):
+class NotSupported(PowerError):
     """The operation is not possible on this board or in this environment.
 
     Raised, for example, by the power-off methods on a board built without the ship FET.
 
     Example:
         ```python
-        from ups_hat import NotSupported
+        from power_hat import NotSupported
 
         try:
-            ups.power_off()
+            hat.power_off()
         except NotSupported as e:
             print(e)
         ```
@@ -93,7 +93,7 @@ class LinuxI2C:
 
     Example:
         ```python
-        from ups_hat import LinuxI2C, BQ25798
+        from power_hat import LinuxI2C, BQ25798
 
         with LinuxI2C(1) as i2c:
             print(BQ25798(i2c).read_adc())
@@ -213,9 +213,9 @@ class LinuxI2C:
 def open_bus(bus=1):
     """Return an I²C object for the current platform.
 
-    On Linux this is a [`LinuxI2C`][ups_hat.bus.LinuxI2C] on `/dev/i2c-<bus>`. On
+    On Linux this is a [`LinuxI2C`][power_hat.bus.LinuxI2C] on `/dev/i2c-<bus>`. On
     MicroPython, create `machine.I2C` yourself (pins differ between boards) and pass it to
-    [`UPS`][ups_hat.board.UPS].
+    [`Power`][power_hat.board.Power].
 
     Args:
         bus: I²C bus number (Linux only).
@@ -229,22 +229,22 @@ def open_bus(bus=1):
 
     Example:
         ```python
-        from ups_hat import open_bus
+        from power_hat import open_bus
 
         i2c = open_bus(1)
         ```
     """
     import sys
     if sys.implementation.name == "micropython":
-        raise NotSupported("UPS() cannot open the I2C bus on MicroPython: pass a machine.I2C object, "
-                           "for example UPS(machine.I2C(0, sda=Pin(4), scl=Pin(5)))")
+        raise NotSupported("Power() cannot open the I2C bus on MicroPython: pass a machine.I2C object, "
+                           "for example Power(machine.I2C(0, sda=Pin(4), scl=Pin(5)))")
     return LinuxI2C(bus)
 
 
 class I2CDevice:
     """Register access helpers for one chip.
 
-    All methods raise [`BusError`][ups_hat.bus.BusError] when a transfer fails.
+    All methods raise [`BusError`][power_hat.bus.BusError] when a transfer fails.
 
     Args:
         i2c: Bus object with `readfrom_mem()` and `writeto_mem()`.
@@ -253,7 +253,7 @@ class I2CDevice:
 
     Example:
         ```python
-        from ups_hat import I2CDevice, LinuxI2C
+        from power_hat import I2CDevice, LinuxI2C
 
         dev = I2CDevice(LinuxI2C(1), 0x6B, "BQ25798")
         print(hex(dev.u8(0x48)))

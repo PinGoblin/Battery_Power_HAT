@@ -2,7 +2,7 @@
 
 Power flows one way: USB-C input → charger → system rail (shared with the battery) → 5.1 V converter → back-feed blocker → Pi header. When the USB-C power is removed, the battery feeds the system rail instead, with no gap in the output.
 
-![PinGoblin 2S Battery Power HAT+ top view with labelled connectors, controls and key components](images/ups-hat-top.png)
+![PinGoblin 2S Battery Power HAT+ top view with labelled connectors, controls and key components](images/power-hat-top.png)
 
 *The 40-pin header J2 is fitted underneath; only its pins show on top.*
 

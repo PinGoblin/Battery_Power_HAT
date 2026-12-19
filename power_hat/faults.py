@@ -1,8 +1,8 @@
-"""Fault codes reported by [`UPS`][ups_hat.board.UPS].
+"""Fault codes reported by [`Power`][power_hat.board.Power].
 
 Each fault has a stable string code (safe to log or match on), a severity, the source it
 came from, a one-line message and advice for the user. The full list is
-[`CATALOGUE`][ups_hat.faults.CATALOGUE]; the [Fault codes](../faults.md) page shows it
+[`CATALOGUE`][power_hat.faults.CATALOGUE]; the [Fault codes](../faults.md) page shows it
 as a table.
 
 | Source | Meaning |
@@ -62,7 +62,7 @@ CATALOGUE = {
     "PD_LOW_CONTRACT": (INFO, "pd", "Adapter offered less than 9 V.", "Use a PD adapter that offers 9 V or 15 V at 3 A."),
     "PD_CAPABILITY_MISMATCH": (WARNING, "pd", "Adapter cannot supply the current requested.", "Use a PD adapter that offers 9 V or 15 V at 3 A."),
     "PD_CONFIG_MISMATCH": (WARNING, "pd", "USB-C controller PDO settings differ from the factory settings.",
-                           "Run ups.restore_pd_defaults(). If the fault returns after a restart, contact PinGoblin support."),
+                           "Run hat.restore_pd_defaults(). If the fault returns after a restart, contact PinGoblin support."),
     # ---- battery, inferred -----------------------------------------------------------
     "BAT_ABSENT": (CRITICAL, "inferred", "No battery detected.",
                    "Connect the pack to J3 with its XT30 lead, switch the pack on and check its cells are fitted. A pack that is switched off, has tripped its protection or temperature cut-off, or has a blown fuse also reads as absent."),
@@ -115,7 +115,7 @@ class Fault:
     """One active or transient fault.
 
     The severity, source, message and advice come from
-    [`CATALOGUE`][ups_hat.faults.CATALOGUE]. An unknown code is treated as a warning with
+    [`CATALOGUE`][power_hat.faults.CATALOGUE]. An unknown code is treated as a warning with
     source `inferred`.
 
     Args:
@@ -136,7 +136,7 @@ class Fault:
 
     Example:
         ```python
-        for fault in ups.poll().faults:
+        for fault in hat.poll().faults:
             print(fault.code, fault.severity_name, fault.advice)
         ```
     """

@@ -7,7 +7,7 @@ Voltages are in volts, currents in amps and temperatures in °C unless the name 
 The PinGoblin 2S Battery Power HAT+ does not use OTG (it would drive VBUS on a sink-only USB-C port), the
 ACFET/RBFET input switches or MPPT, so this driver deliberately offers no way to turn
 them on. The board holds the TS input at normal temperature (60 % of REGN), so
-`ts_ignore` is not used by [`UPS`][ups_hat.board.UPS].
+`ts_ignore` is not used by [`Power`][power_hat.board.Power].
 """
 
 from .bus import I2CDevice, DeviceNotFound
@@ -203,11 +203,11 @@ class ADCReading:
 class BQ25798:
     """Register-level driver for the BQ25798.
 
-    Every setting the board can safely use is a property; [`field()`][ups_hat.bq25798.BQ25798.field]
-    and [`set_field()`][ups_hat.bq25798.BQ25798.set_field] give raw access to anything else.
+    Every setting the board can safely use is a property; [`field()`][power_hat.bq25798.BQ25798.field]
+    and [`set_field()`][power_hat.bq25798.BQ25798.set_field] give raw access to anything else.
     Setters clamp values to the chip's range and round to the nearest step.
 
-    All methods and properties raise [`BusError`][ups_hat.bus.BusError] if a transfer fails.
+    All methods and properties raise [`BusError`][power_hat.bus.BusError] if a transfer fails.
 
     Args:
         i2c: Bus object with `readfrom_mem()` and `writeto_mem()`.
@@ -221,11 +221,11 @@ class BQ25798:
     Danger:
         This driver writes any value within the chip's own range, which can be outside
         the PinGoblin 2S Battery Power HAT+ limits and over-charge the cells. Set the charge voltage and
-        current through [`UPS`][ups_hat.board.UPS] instead.
+        current through [`Power`][power_hat.board.Power] instead.
 
     Example:
         ```python
-        from ups_hat import BQ25798, LinuxI2C
+        from power_hat import BQ25798, LinuxI2C
 
         with LinuxI2C(1) as i2c:
             chg = BQ25798(i2c)
@@ -311,12 +311,12 @@ class BQ25798:
 
         Danger:
             Returns the charge voltage to the chip default of 8.40 V. Call
-            [`UPS.configure()`][ups_hat.board.UPS.configure] straight afterwards.
+            [`Power.configure()`][power_hat.board.Power.configure] straight afterwards.
 
         Example:
             ```python
             chg.reset_registers()
-            ups.configure()                       # put the board settings back
+            hat.configure()                       # put the board settings back
             ```
         """
         self.dev.set_bit(REG_TERM, 6, True)
@@ -801,7 +801,7 @@ class BQ25798:
     @property
     def ship_fet_control(self):
         """`SDRV_CTRL` field: one of the `SDRV_*` codes. Read only; write with
-        [`set_ship_fet_control()`][ups_hat.bq25798.BQ25798.set_ship_fet_control].
+        [`set_ship_fet_control()`][power_hat.bq25798.BQ25798.set_ship_fet_control].
 
         Example:
             ```python
@@ -813,7 +813,7 @@ class BQ25798:
     def set_ship_fet_control(self, mode, delay=False):
         """Write the ship FET control field (`SDRV_CTRL`).
 
-        Needs [`sfet_present`][ups_hat.bq25798.BQ25798.sfet_present] set, otherwise the chip
+        Needs [`sfet_present`][power_hat.bq25798.BQ25798.sfet_present] set, otherwise the chip
         ignores it.
 
         Args:
@@ -826,7 +826,7 @@ class BQ25798:
 
         Example:
             ```python
-            from ups_hat.bq25798 import SDRV_IDLE
+            from power_hat.bq25798 import SDRV_IDLE
 
             chg.set_ship_fet_control(SDRV_IDLE)
             ```

@@ -64,7 +64,7 @@ class Snapshot:
     def worst_severity(self) -> int: ...
     def to_dict(self) -> Dict[str, Any]: ...
 
-class UPS:
+class Power:
     i2c: I2CBus
     cells_parallel: int
     target_charge_voltage: float

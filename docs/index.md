@@ -32,6 +32,6 @@ The PinGoblin 2S Battery Power HAT+ keeps a Raspberry Pi running from a 2-cell l
 
     ---
 
-    The `ups_hat` Python and MicroPython library.
+    The `power_hat` Python and MicroPython library.
 
 </div>

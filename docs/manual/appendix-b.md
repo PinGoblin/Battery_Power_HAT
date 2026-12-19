@@ -15,7 +15,7 @@ The PinGoblin 2S Battery Power HAT+ ratings on one page. Ranges are worst case o
 | Output current limit | 7–10 A | Converter peak switch current 8–11 A |
 | Output turn-on voltage (battery only) | 5.78–6.50 V | 6.14 V typical, pack voltage rising |
 | Output turn-off voltage (battery only) | 5.14–5.95 V | 5.59 V typical (2.8 V per cell), pack voltage falling |
-| Software low-battery shutdown | 5 % charge or 6.2 V under load | Whichever comes first, with the ups-hat service running |
+| Software low-battery shutdown | 5 % charge or 6.2 V under load | Whichever comes first, with the power-hat service running |
 | System voltage on the adapter, pack flat or removed | 7.12–7.32 V | Always above the turn-on voltage, so the Pi starts without a battery |
 | Switchover to battery | No interruption | The 5 V output stays above 4.90 V; checked on every board |
 | Battery | 2S lithium-ion, 6.0–8.4 V | Any 2S lithium-ion pack with its own protection circuit and an XT30 female plug. Officially supported: PinGoblin Battery Pack DUAL and QUAD |

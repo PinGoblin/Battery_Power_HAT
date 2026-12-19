@@ -1,11 +1,11 @@
-"""ups_hat.pimon: Raspberry Pi 5 supply monitoring, with vcgencmd mocked."""
+"""power_hat.pimon: Raspberry Pi 5 supply monitoring, with vcgencmd mocked."""
 
 import subprocess
 import unittest
 from unittest import mock
 
 import helpers  # noqa: F401
-from ups_hat.pimon import THROTTLE_BITS, PiPower
+from power_hat.pimon import THROTTLE_BITS, PiPower
 
 
 def vcgencmd(replies):

@@ -4,7 +4,7 @@ Utilises the `vcgencmd` linux command on a Raspberry Pi to enable Pi specific
 monitoring. This includes Pi-specific faults (PI_UNDERVOLTAGE, 
 PI_UNDERVOLTAGE_OCCURRED, OUTPUT_5V_FAULT, PI_EXTERNAL_SUPPLY) and the Pi's 
 5 V reading in snapshots. If utilised on a non-Raspberry Pi board 
-[`PiPower.available`][ups_hat.pimon.PiPower] will be `False` and every PiPower 
+[`PiPower.available`][power_hat.pimon.PiPower] will be `False` and every PiPower 
 attribute will return `None`. In this case, utilise the on-board monitoring 
 provided by the PinGoblin 2S Battery Power HAT+ itself.
 """
@@ -24,7 +24,7 @@ class PiPower:
 
     Example:
         ```python
-        from ups_hat.pimon import PiPower
+        from power_hat.pimon import PiPower
 
         pi = PiPower()
         if pi.available:

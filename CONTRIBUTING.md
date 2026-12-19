@@ -1,6 +1,6 @@
 # Contributing
 
-These notes are for working on the library. The customer documentation is in `docs/` and is published by CI to <https://pingoblin.github.io/UPS_HAT/>: Edit it there, push, and let CI build the site.
+These notes are for working on the library. The customer documentation is in `docs/` and is published by CI to <https://pingoblin.github.io/Battery_Power_HAT/>: Edit it there, push, and let CI build the site.
 
 ## Testing
 
@@ -53,9 +53,9 @@ Warnings are errors under pytest (`filterwarnings = error` in `pyproject.toml`),
 | `test_battery.py` | The OCV table, coulomb counting, rest correction, capacity learning, resistance tracking and the state file round trip. |
 | `test_bq25798.py` | Every charger setting: round trip, step rounding and clamping; every on/off setting changes exactly one bit; status, fault and flag decoding; ADC decoding; ship-FET control. |
 | `test_stusb4500.py` | PDO and contract decoding, status and events, sink PDO editing, NVM read, write, time-out and encoding. |
-| `test_board.py` | The `UPS` class: missing and returning chips, configuration and repair after a charger reset, power-off decisions, USB-C PD, **every fault rule** (raised after its debounce time and cleared again), callbacks, the state file, I²C errors in the middle of a poll, and the report. |
+| `test_board.py` | The `Power` class: missing and returning chips, configuration and repair after a charger reset, power-off decisions, USB-C PD, **every fault rule** (raised after its debounce time and cleared again), callbacks, the state file, I²C errors in the middle of a poll, and the report. |
 | `test_pimon.py` | Raspberry Pi 5 monitoring with `vcgencmd` mocked: throttle bits, `EXT5V_V`, non-Pi systems and time-outs. |
-| `test_cli.py` | Every `ups-hat` command and its environment variables. |
+| `test_cli.py` | Every `power-hat` command and its environment variables. |
 | `test_packaging.py` | One version everywhere; the MicroPython file list; a matching `.pyi` stub and an API page for every module; no CPython-only imports or syntax in the modules MicroPython installs. |
 | `test_properties.py` | Invariants for any input (Hypothesis): register fields, setting ranges, NVM encoding, the battery model's bounds, and a fuzz test that `poll()` never raises whatever the chips report. |
 | `test_scenarios.py` | Runs each end-to-end scenario in `scenarios.py` as its own test. |
@@ -75,7 +75,7 @@ The coverage report appears in the job summary, and the HTML report is attached 
 
 ### MicroPython RAM figures
 
-The free-RAM figures on the [MicroPython notes](https://pingoblin.github.io/UPS_HAT/api/guide/micropython/) page are measured by the `micropython` CI job on the unix port of MicroPython 1.25 (`tools/mp_mem.py`, `tools/mp_heap.sh`): Import the library, create a `UPS` on the register simulator and poll it twice. The 32-bit build stands in for RP2040, RP2350 and ESP32 boards. The job summary of every pull request shows the latest figures; update the page if they change.
+The free-RAM figures on the [MicroPython notes](https://pingoblin.github.io/Battery_Power_HAT/api/guide/micropython/) page are measured by the `micropython` CI job on the unix port of MicroPython 1.25 (`tools/mp_mem.py`, `tools/mp_heap.sh`): Import the library, create a `Power` on the register simulator and poll it twice. The 32-bit build stands in for RP2040, RP2350 and ESP32 boards. The job summary of every pull request shows the latest figures; update the page if they change.
 
 ### Examples
 
@@ -83,8 +83,8 @@ Every example in `examples/` runs without hardware with `--mock`, using the regi
 
 ## Releases
 
-Set the new version in `pyproject.toml`, `ups_hat/__init__.py` and `micropython/package.json`, check them with `python3 tools/check_packaging.py v1.5.0`, then push a tag such as `v1.5.0`. GitHub builds the `.mpy` files and publishes a release with `ups_hat-mpy-1.5.0.zip` attached.
+Set the new version in `pyproject.toml`, `power_hat/__init__.py` and `micropython/package.json`, check them with `python3 tools/check_packaging.py v2.0.0`, then push a tag such as `v2.0.0`. GitHub builds the `.mpy` files and publishes a release with `power_hat-mpy-2.0.0.zip` attached.
 
 ## Fault codes page
 
-`docs/api/faults.md` is generated from `ups_hat/faults.py`. After changing the catalogue, run `python3 tools/gen_faults_md.py`; `tests/test_faults.py` fails if the page is out of date.
+`docs/api/faults.md` is generated from `power_hat/faults.py`. After changing the catalogue, run `python3 tools/gen_faults_md.py`; `tests/test_faults.py` fails if the page is out of date.

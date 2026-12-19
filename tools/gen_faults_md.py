@@ -1,4 +1,4 @@
-"""Generate docs/api/faults.md from ups_hat.faults.CATALOGUE.
+"""Generate docs/api/faults.md from power_hat.faults.CATALOGUE.
 
     python3 tools/gen_faults_md.py          write docs/api/faults.md
     python3 tools/gen_faults_md.py --check  exit 1 if docs/api/faults.md is out of date
@@ -9,7 +9,7 @@ import sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
 
-from ups_hat.faults import CATALOGUE, SEVERITY_NAMES  # noqa: E402
+from power_hat.faults import CATALOGUE, SEVERITY_NAMES  # noqa: E402
 
 ORDER = {"bus": 0, "charger": 1, "pd": 2, "inferred": 3, "pi": 4}
 PATH = os.path.join(ROOT, "docs", "api", "faults.md")
@@ -20,7 +20,7 @@ def render():
     lines = [
         "# Fault codes",
         "",
-        "Every fault the library reports, with what to do. [`CATALOGUE`][ups_hat.faults.CATALOGUE] holds the same list.",
+        "Every fault the library reports, with what to do. [`CATALOGUE`][power_hat.faults.CATALOGUE] holds the same list.",
         "",
         "| Severity | Meaning |",
         "|---|---|",

@@ -23,11 +23,11 @@ def soc_from_ocv(cell_v):
 
     Returns:
         Percent of a cell that is full at 4.20 V, 0 to 100, interpolated from
-        [`OCV_TABLE`][ups_hat.battery.OCV_TABLE].
+        [`OCV_TABLE`][power_hat.battery.OCV_TABLE].
 
     Example:
         ```python
-        from ups_hat.battery import soc_from_ocv
+        from power_hat.battery import soc_from_ocv
 
         print(soc_from_ocv(3.80))                 # % of a cell at rest
         ```
@@ -46,7 +46,7 @@ def soc_from_ocv(cell_v):
 class BatteryMonitor:
     """State-of-charge, capacity and resistance model for the pack.
 
-    Usable on its own: feed it measurements with [`update()`][ups_hat.battery.BatteryMonitor.update].
+    Usable on its own: feed it measurements with [`update()`][power_hat.battery.BatteryMonitor.update].
 
     Args:
         series: Cells in series (2 on the 2S Battery Power HAT+).
@@ -68,7 +68,7 @@ class BatteryMonitor:
     Example:
         ```python
         import time
-        from ups_hat import BatteryMonitor
+        from power_hat import BatteryMonitor
 
         bm = BatteryMonitor(parallel=1, cell_capacity_mah=3000)
         bm.update(time.monotonic(), vbat=7.6, ibat=-1.2)
@@ -303,7 +303,7 @@ class BatteryMonitor:
                 "discharged_since_full": self._discharged_since_full}
 
     def from_dict(self, d, restore_soc=True):
-        """Restore state saved by [`to_dict()`][ups_hat.battery.BatteryMonitor.to_dict].
+        """Restore state saved by [`to_dict()`][power_hat.battery.BatteryMonitor.to_dict].
 
         Args:
             d: Saved state.

@@ -11,6 +11,6 @@
 | Ship mode | After a shutdown on battery, the board disconnects the battery. Battery drain: 11 µA. |
 | Output current limit | 7–10 A in the 5.1 V converter. |
 | Battery monitoring | Battery voltage and current, input voltage and current, system voltage and charger status, all read by the Pi over I²C. |
-| Safe shutdown | The `ups-hat` service shuts the Pi down at 5 % charge, then switches the board off. It installs from GitHub with pip. |
+| Safe shutdown | The `power-hat` service shuts the Pi down at 5 % charge, then switches the board off. It installs from GitHub with pip. |
 | Back-feed protection | The board's output cannot be driven backwards if a supply is also plugged into the Pi's own USB-C port. |
 | HAT+ ID EEPROM | The Pi identifies the board automatically. |
