@@ -5,7 +5,7 @@
 | Size and chemistry | 18650 lithium-ion, NMC or NCA: 3.6–3.7 V nominal, 4.2 V full |
 | Type | Unprotected, flat or button top, 65 mm long. Protected cells (67–70 mm) may not fit the holders |
 | Discharge rating | 5 A or more continuous. Check the continuous rating, not the peak |
-| Matching | All 2 cells the same make, model, capacity and age, bought together |
+| Matching | Both cells the same make, model, capacity and age, bought together |
 | Source | A reputable maker and supplier: Counterfeit and rewrapped cells often overstate their capacity |
 
 **Recommended cell:** Samsung INR18650-25R or 25RM (2,500 mAh, 20 A continuous, unprotected flat top).

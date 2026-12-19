@@ -66,6 +66,15 @@ nav:
       - Glossary: pack-quad/glossary.md
       - Cell requirements: pack-quad/cells.md
       - Important safety information: pack-quad/safety.md
+  - Pack Combiner User Manual:
+      - combiner/index.md
+      - Installation: combiner/installation.md
+      - Operation: combiner/operation.md
+      - Troubleshooting: combiner/troubleshooting.md
+      - Specifications: combiner/specifications.md
+      - Storage, transport and disposal: combiner/storage.md
+      - Glossary: combiner/glossary.md
+      - Important safety information: combiner/safety.md
   - UPS HAT+ API:
       - api/index.md
       - Guide:
