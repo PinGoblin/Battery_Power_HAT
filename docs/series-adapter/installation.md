@@ -5,9 +5,9 @@
 - 3 packs to SLOT 1, SLOT 2 and SLOT 3 **(Required)**
 - OUT to the device you are powering **(Required)**
 
-**Fewer packs:** 2 packs need 3 leads. With 1 pack, plug the pack straight into the device instead: The combiner adds nothing.
+**Fewer packs:** 2 packs need 3 leads. With 1 pack, plug the pack straight into the device instead: The adapter adds nothing.
 
-![PinGoblin UPS Pack Combiner top view with labelled slot inputs, slot LEDs, fuse holder, power switch and output](images/pack-combiner-top.png)
+![PinGoblin 2S to 6S Battery Pack Series Adapter top view with labelled slot inputs, slot LEDs, fuse holder, power switch and output](images/series-adapter-top.png)
 
 *Each slot has 2 LEDs: The upper LED is red, the lower LED is green.*
 
@@ -22,19 +22,19 @@
 
 ## 2. Connect
 
-1. Switch the combiner OFF.
+1. Switch the adapter OFF.
 2. Connect each pack to a slot with an XT30 male-to-female lead: Female end to the slot, male end to the pack. Any slot works; an unused slot can stay empty.
 3. Connect OUT to the device with an XT30 male-to-female lead: Male end to OUT, female end to the device. Check that the device accepts the full output voltage (up to 25.2 V with 3 packs).
 4. Switch every pack ON. Each slot with a pack shows green.
-5. Switch the combiner ON. The output is live.
+5. Switch the adapter ON. The output is live.
 
 !!! danger "PinGoblin UPS HAT+"
-    **Never connect OUT to the PinGoblin UPS HAT+.** The combiner supplies up to 25.2 V; the PinGoblin UPS HAT+ accepts 8.4 V at most and is destroyed. Label the output lead with its voltage.
+    **Never connect OUT to the PinGoblin UPS HAT+.** The adapter supplies up to 25.2 V; the PinGoblin UPS HAT+ accepts 8.4 V at most and is destroyed. Label the output lead with its voltage.
 
 ## Charging
 
-Charge each pack on its own, on the PinGoblin UPS HAT+ or a 2S charger. Never connect a charger or power supply to the combiner: There is no balancing between packs, and a pack that is OFF blocks the charge.
+Charge each pack on its own, on the PinGoblin UPS HAT+ or a 2S charger. Never connect a charger or power supply to the adapter: There is no balancing between packs, and a pack that is OFF blocks the charge.
 
 ## Other equipment
 
-The combiner powers any equipment that works over the full output range for the number of packs fitted (see [Specifications](specifications.md)), draws 5 A or less continuously, and has its own input below 30 V. With 3 full packs the output is 25.2 V: Equipment rated 24 V nominal is not always rated for this.
+The adapter powers any equipment that works over the full output range for the number of packs fitted (see [Specifications](specifications.md)), draws 5 A or less continuously, and has its own input below 30 V. With 3 full packs the output is 25.2 V: Equipment rated 24 V nominal is not always rated for this.

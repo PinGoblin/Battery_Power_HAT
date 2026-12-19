@@ -66,15 +66,15 @@ nav:
       - Glossary: pack-quad/glossary.md
       - Cell requirements: pack-quad/cells.md
       - Important safety information: pack-quad/safety.md
-  - Pack Combiner User Manual:
-      - combiner/index.md
-      - Installation: combiner/installation.md
-      - Operation: combiner/operation.md
-      - Troubleshooting: combiner/troubleshooting.md
-      - Specifications: combiner/specifications.md
-      - Storage, transport and disposal: combiner/storage.md
-      - Glossary: combiner/glossary.md
-      - Important safety information: combiner/safety.md
+  - 2S to 6S Series Adapter User Manual:
+      - series-adapter/index.md
+      - Installation: series-adapter/installation.md
+      - Operation: series-adapter/operation.md
+      - Troubleshooting: series-adapter/troubleshooting.md
+      - Specifications: series-adapter/specifications.md
+      - Storage, transport and disposal: series-adapter/storage.md
+      - Glossary: series-adapter/glossary.md
+      - Important safety information: series-adapter/safety.md
   - UPS HAT+ API:
       - api/index.md
       - Guide:
@@ -136,3 +136,6 @@ plugins:
             members_order: source
             filters: ["!^_"]
             heading_level: 2
+
+not_in_nav: |
+  /combiner/index.md

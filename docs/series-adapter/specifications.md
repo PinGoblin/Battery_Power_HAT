@@ -11,7 +11,7 @@
 | Fuse | 5 × 20 mm glass, T6.3A (time-lag), 250 V, in a holder with a flip-open lid; user-replaceable |
 | Output switch | Switches the output only; 10 ms soft start |
 | Output clamp | 26 V stand-off, conducts from 28.9 V |
-| Drain from the packs | 2 mA from each pack that is ON, with the combiner's switch ON or OFF |
+| Drain from the packs | 2 mA from each pack that is ON, with the adapter's switch ON or OFF |
 | Inputs | SLOT 1, SLOT 2, SLOT 3: XT30 male, pin 1 −, pin 2 + |
 | Output | OUT: XT30 female, pin 1 −, pin 2 + |
 | Leads | XT30 male-to-female, 18 AWG or heavier (not included) |
@@ -30,7 +30,7 @@
 
 ## Fuse replacement
 
-1. Switch the combiner OFF and disconnect OUT.
+1. Switch the adapter OFF and disconnect OUT.
 2. Flip open the fuse holder lid and lift the fuse out.
 3. Fit a new 5 × 20 mm glass fuse, T6.3A (time-lag), 250 V.
 4. Close the lid until it latches.
