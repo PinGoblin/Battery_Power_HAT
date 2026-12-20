@@ -15,10 +15,12 @@ Every fault the library reports, with what to do. [`CATALOGUE`][power_hat.faults
 | `bus` | A chip did not answer on I²C. |
 | `inferred` | Worked out from measurements over time. Most must hold for 5 s to 2 minutes before they are reported. Confirm an inferred battery fault by measuring the cells before replacing anything. |
 | `pi` | Read from the Raspberry Pi 5 firmware. |
+| `pack` | Read from the battery pack's I²C monitor (pack Ver 1.3 and later). |
 
 | Code | Severity | Source | Meaning | Action |
 |---|---|---|---|---|
 | `BUS_CHARGER_MISSING` | critical | bus | Charger (BQ25798, 0x6B) is not answering on I²C. | Check that I²C is enabled and the HAT is fully seated on the header. If the fault returns, contact PinGoblin support. |
+| `BUS_PACK_MISSING` | warning | bus | Battery pack monitor is not answering on I²C. | Power is unaffected, but the pack's own readings are unavailable. Check the 4-pin lead from the pack's I²C header (GND, VCC, SDA, SCL) and that the pack's address switches match pack_monitor. |
 | `BUS_PD_MISSING` | warning | bus | USB-C controller (STUSB4500, 0x28) is not answering on I²C. | Power is unaffected, but USB PD information is unavailable. Re-seat the HAT on the header. |
 | `CHG_CONVERTER_OCP` | critical | charger | Charger converter over-current. | Remove the Pi and accessories and restart. If the fault returns, contact PinGoblin support. |
 | `CHG_IBAT_OCP` | critical | charger | Battery over-current. | Unplug the pack and check its lead and cells for damage. If the fault returns, contact PinGoblin support. |
@@ -63,5 +65,7 @@ Every fault the library reports, with what to do. [`CATALOGUE`][power_hat.faults
 | `OUTPUT_5V_FAULT` | critical | inferred | 5 V output is low while the battery/adapter rail is healthy. | Remove USB devices and accessories from the Pi. If the fault returns with only the Pi connected, contact PinGoblin support. |
 | `OUTPUT_OVERLOAD` | warning | inferred | Output power is near the 25 W limit. | Reduce the load on the Pi and its USB ports. |
 | `PI_EXTERNAL_SUPPLY` | info | inferred | The Pi appears to be powered from its own USB-C supply. | The 2S Battery Power HAT+ is not carrying the load. Remove the Pi's own supply to get battery backup. |
+| `PACK_LEAD_RESISTANCE_HIGH` | warning | pack | Resistance between the pack and the HAT is high. | Push both XT30 plugs fully home. Replace a lead that is warm, damaged or thinner than 18 AWG. |
+| `PACK_OUTPUT_OPEN` | critical | pack | The pack reports charged cells, but no battery voltage reaches the HAT. | Check the XT30 lead and its plugs at both ends. If they are good, the pack's fuse may have blown: Contact PinGoblin support. |
 | `PI_UNDERVOLTAGE` | warning | pi | The Pi reports under-voltage on its 5 V input. | Remove USB devices from the Pi. If it returns, use a USB-C PD adapter that offers 15 V at 3 A. |
 | `PI_UNDERVOLTAGE_OCCURRED` | info | pi | The Pi has seen under-voltage since boot. | — |

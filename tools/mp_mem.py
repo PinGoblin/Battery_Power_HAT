@@ -2,8 +2,8 @@
 
     micropython tools/mp_mem.py <dir>
 
-<dir> is the folder that holds the power_hat package: "." for the .py source, or
-"build/mpy" for the compiled .mpy files. Prints the bytes still allocated after
+<dir> is the folder that holds the power_hat package: "." for the .py source (with
+pingoblin_battery in battery/), or "build/mpy" for the compiled .mpy files of both. Prints the bytes still allocated after
 the import, and after creating a Power object on the register simulator and polling it.
 Exits with an error (MemoryError) if the heap is too small.
 """
@@ -13,7 +13,10 @@ import sys
 sys.path.insert(0, "tests")
 from sim import FakeI2C   # loaded before the baseline so it is not counted
 
-sys.path.insert(0, sys.argv[1] if len(sys.argv) > 1 else ".")
+_dir = sys.argv[1] if len(sys.argv) > 1 else "."
+sys.path.insert(0, _dir)
+if _dir == ".":
+    sys.path.insert(0, "battery")   # pingoblin_battery source; build/mpy holds both packages
 gc.collect()
 base = gc.mem_alloc()
 

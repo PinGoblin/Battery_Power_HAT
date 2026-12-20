@@ -1,8 +1,10 @@
-from typing import Any, Callable, Dict, List, Optional, Tuple, TypeVar
+from typing import Any, Callable, Dict, List, Optional, Tuple, TypeVar, Union
 
-from .battery import BatteryMonitor
+from pingoblin_battery.bus import I2CBus
+from pingoblin_battery.monitor import BatteryMonitor
+from pingoblin_battery.pack import Pack
+
 from .bq25798 import ADCReading, BQ25798
-from .bus import I2CBus
 from .faults import Fault
 from .pimon import PiPower
 from .stusb4500 import STUSB4500, Contract
@@ -15,6 +17,7 @@ CHARGE_VOLTAGE_RANGE: Tuple[float, float]
 CHARGE_CURRENT_MAX: float
 INPUT_CURRENT_MAX: float
 OUTPUT_POWER_LIMIT: float
+LEAD_RESISTANCE_MAX: float
 CHARGER_EFFICIENCY: float
 OUTPUT_EFFICIENCY: float
 
@@ -55,6 +58,10 @@ class Snapshot:
     contract_voltage: Optional[float]
     contract_current: Optional[float]
     pi: Dict[str, Any]
+    pack_ok: bool
+    pack_voltage: Optional[float]
+    pack_current: Optional[float]
+    lead_resistance: Optional[float]
     faults: List[Fault]
     new_faults: List[Fault]
     cleared_faults: List[Fault]
@@ -79,6 +86,7 @@ class Power:
     pd: Optional[STUSB4500]
     battery: BatteryMonitor
     pi: Optional[PiPower]
+    pack: Optional[Pack]
     def __init__(
         self,
         i2c: Optional[I2CBus] = None,
@@ -94,7 +102,9 @@ class Power:
         protect: bool = True,
         pi_monitor: bool = True,
         bus: int = 1,
+        pack_monitor: Union[None, bool, int, Pack] = None,
     ) -> None: ...
+    def _make_pack(self, pack_monitor: Union[None, bool, int, Pack], cell_capacity_mah: float) -> Optional[Pack]: ...
     def _connect(self) -> None: ...
     def _need_charger(self) -> BQ25798: ...
     def _need_pd(self) -> STUSB4500: ...
@@ -126,6 +136,7 @@ class Power:
     def _check_settings(self, s: Snapshot, t: float, found: List[Any]) -> None: ...
     def _diagnose_charger(self, s: Snapshot, t: float, found: List[Any]) -> None: ...
     def _diagnose_battery(self, s: Snapshot, t: float, found: List[Any]) -> None: ...
+    def _diagnose_pack(self, s: Snapshot, t: float, found: List[Any]) -> None: ...
     def _diagnose_ts(self, s: Snapshot, t: float, found: List[Any]) -> None: ...
     def _diagnose_power(self, s: Snapshot, t: float, found: List[Any]) -> None: ...
     def _diagnose_pd(self, s: Snapshot, t: float, found: List[Any]) -> None: ...

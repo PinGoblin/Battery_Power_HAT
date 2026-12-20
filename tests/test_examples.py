@@ -14,9 +14,9 @@ import helpers
 from helpers import BoardTestCase
 from sim import FakeI2C
 import power_hat
-from power_hat import bus as bus_mod
+from pingoblin_battery import bus as bus_mod
 
-MODULES = ("board", "bq25798", "stusb4500", "battery", "bus", "faults", "pimon")
+MODULES = ("board", "bq25798", "stusb4500", "faults", "pimon")
 BLOCK = re.compile(r"```python\n(.*?)```", re.S)
 
 
@@ -81,10 +81,11 @@ class DocstringExamples(BoardTestCase):
 
     def test_every_docstring_example_runs(self):
         examples = list(docstring_examples())
-        self.assertGreater(len(examples), 150)
+        self.assertGreater(len(examples), 110)
         patches = [mock.patch.object(power_hat, "LinuxI2C", FakeLinuxI2C),
                    mock.patch.object(bus_mod, "LinuxI2C", FakeLinuxI2C),
                    mock.patch.object(power_hat, "open_bus", lambda bus=1: FakeLinuxI2C()),
+                   mock.patch("power_hat.board.open_bus", lambda bus=1: FakeLinuxI2C()),
                    mock.patch("power_hat.board.Power.run", lambda self, *a, **k: None)]
         for p in patches:
             p.start()
@@ -97,7 +98,7 @@ class DocstringExamples(BoardTestCase):
 
 class ExampleScripts(unittest.TestCase):
     def run_example(self, *argv):
-        env = dict(os.environ, PYTHONPATH=helpers.ROOT)
+        env = dict(os.environ, PYTHONPATH=os.pathsep.join([helpers.ROOT, os.path.join(helpers.ROOT, "battery")]))
         return subprocess.run([sys.executable] + list(argv), cwd=helpers.ROOT, env=env,
                               capture_output=True, text=True, timeout=60)
 

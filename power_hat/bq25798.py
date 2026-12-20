@@ -10,8 +10,8 @@ them on. The board holds the TS input at normal temperature (60 % of REGN), so
 `ts_ignore` is not used by [`Power`][power_hat.board.Power].
 """
 
-from .bus import I2CDevice, DeviceNotFound
-from ._compat import const, clamp
+from pingoblin_battery.bus import I2CDevice, DeviceNotFound
+from pingoblin_battery._compat import const, clamp
 
 ADDRESS = const(0x6B)
 
@@ -207,7 +207,7 @@ class BQ25798:
     and [`set_field()`][power_hat.bq25798.BQ25798.set_field] give raw access to anything else.
     Setters clamp values to the chip's range and round to the nearest step.
 
-    All methods and properties raise [`BusError`][power_hat.bus.BusError] if a transfer fails.
+    All methods and properties raise [`BusError`][pingoblin_battery.bus.BusError] if a transfer fails.
 
     Args:
         i2c: Bus object with `readfrom_mem()` and `writeto_mem()`.

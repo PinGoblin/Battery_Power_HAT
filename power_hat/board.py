@@ -9,10 +9,11 @@ import json
 from . import bq25798 as bq
 from .bq25798 import BQ25798
 from .stusb4500 import STUSB4500
-from .battery import BatteryMonitor
+from pingoblin_battery.monitor import BatteryMonitor
 from .faults import Fault, CRITICAL, WARNING, INFO
-from .bus import BusError, DeviceNotFound, NotSupported, PowerError, open_bus
-from ._compat import now_s, wall_time, clamp, sleep_ms
+from pingoblin_battery.bus import BusError, DeviceNotFound, NotSupported, PowerError, open_bus
+from pingoblin_battery._compat import now_s, wall_time, clamp, sleep_ms
+from pingoblin_battery.pack import Pack, find_packs, DEFAULT_ADDRESS
 
 # Factory USB-PD sink configuration (written in the test jig).
 FACTORY_PDOS = ((5.0, 3.0), (9.0, 3.0), (15.0, 3.0))
@@ -28,6 +29,8 @@ INPUT_CURRENT_MAX = 3.0                # USB-C cable/contract limit
 """Highest USB-C input current limit (A)."""
 OUTPUT_POWER_LIMIT = 25.5              # 5.1 V x 5 A
 """5.1 V output rating (W): 5.1 V × 5 A."""
+LEAD_RESISTANCE_MAX = 0.08
+"""Pack-to-HAT resistance (Ω) above which `PACK_LEAD_RESISTANCE_HIGH` is reported: fuse, XT30 lead and plugs."""
 CHARGER_EFFICIENCY = 0.95
 OUTPUT_EFFICIENCY = 0.93
 
@@ -76,6 +79,11 @@ class Snapshot:
         contract_voltage (float | None): Contract voltage (V).
         contract_current (float | None): Contract current (A).
         pi (dict): `{"throttled": {...}, "ext5v": volts}` on a Pi 5, otherwise empty.
+        pack_ok (bool): The pack's I²C monitor answered (only with `pack_monitor` set).
+        pack_voltage (float | None): Cell voltage read by the pack's monitor (V).
+        pack_current (float | None): Current read by the pack's monitor (A); positive = charging.
+        lead_resistance (float | None): Resistance between the pack's cells and the HAT (Ω):
+            the pack fuse, the XT30 lead and its plugs. Measured while 1 A or more flows.
         faults (list[Fault]): Active and transient faults, most severe first.
         new_faults (list[Fault]): Faults that appeared in this poll.
         cleared_faults (list[Fault]): Faults that cleared in this poll.
@@ -121,6 +129,8 @@ class Snapshot:
         self.contract_voltage = None
         self.contract_current = None
         self.pi = {}
+        self.pack_ok = False
+        self.pack_voltage = self.pack_current = self.lead_resistance = None
         self.faults = []
         self.new_faults = []
         self.cleared_faults = []
@@ -173,7 +183,8 @@ class Snapshot:
                 "adapter_present", "power_good", "on_battery", "charging", "charge_state", "charge_state_text",
                 "battery_present", "soc", "remaining_mah", "capacity_mah", "time_to_empty_h", "time_to_full_h",
                 "battery_resistance", "input_power", "battery_power", "output_power", "contract_voltage",
-                "contract_current", "should_shutdown")
+                "contract_current", "should_shutdown", "pack_ok", "pack_voltage", "pack_current",
+                "lead_resistance")
         d = {k: getattr(self, k) for k in keys}
         d["status"] = self.status
         d["charger_faults"] = self.charger_faults
@@ -213,6 +224,10 @@ class Power:
             when it clears.
         pi_monitor: Read the Pi 5 supply state through `vcgencmd` when available.
         bus: Linux I²C bus number, used when `i2c` is `None`.
+        pack_monitor: Also read the pack's own I²C monitor (PinGoblin Battery Pack Ver 1.3
+            and later, with its header wired to the same I²C bus). `None` or `False`: off.
+            `True`: use the first pack found, or 0x41. An address such as `0x41`: that
+            pack. A [`Pack`][pingoblin_battery.pack.Pack]: use it as it is.
 
     Raises:
         ValueError: `cells_parallel` is not 1 or 2.
@@ -223,6 +238,7 @@ class Power:
         pd (STUSB4500 | None): USB-C controller driver, `None` while it is not answering.
         battery (BatteryMonitor): State-of-charge, capacity and resistance model.
         pi (PiPower | None): Pi 5 supply monitor, `None` if unavailable.
+        pack (Pack | None): The pack's I²C monitor, `None` unless `pack_monitor` is set.
 
     Example:
         ```python
@@ -241,7 +257,7 @@ class Power:
     def __init__(self, i2c=None, cells_parallel=1, cell_capacity_mah=3000.0, charge_voltage=8.2,
                  charge_current=None, ship_fet=True, state_file=None, low_battery_soc=5.0,
                  low_battery_voltage=6.2, auto_configure=True, protect=True, pi_monitor=True,
-                 bus=1):
+                 bus=1, pack_monitor=None):
         if cells_parallel not in (1, 2):
             raise ValueError("cells_parallel must be 1 (DUAL pack, 2 cells) or 2 (QUAD pack, 4 cells), "
                              "not %r" % (cells_parallel,))
@@ -263,6 +279,8 @@ class Power:
         self._connect()
 
         self.battery = BatteryMonitor(2, cells_parallel, cell_capacity_mah, self.target_charge_voltage / 2)
+        self.pack = self._make_pack(pack_monitor, cell_capacity_mah)
+        self._lead_r = None
         self.pi = None
         if pi_monitor:
             try:
@@ -299,6 +317,20 @@ class Power:
             self.configure()
 
     # ---- connection ------------------------------------------------------------------
+    def _make_pack(self, pack_monitor, cell_capacity_mah):
+        if pack_monitor is None or pack_monitor is False:
+            return None
+        if isinstance(pack_monitor, Pack):
+            return pack_monitor
+        if pack_monitor is True:
+            found = find_packs(self.i2c)
+            address = found[0] if found else DEFAULT_ADDRESS
+        else:
+            address = int(pack_monitor)
+        return Pack(self.i2c, address, pack="quad" if self.cells_parallel == 2 else "dual",
+                    cell_capacity_mah=cell_capacity_mah, full_cell_voltage=self.target_charge_voltage / 2,
+                    required=False)
+
     def _connect(self):
         try:
             self.charger = BQ25798(self.i2c)
@@ -844,11 +876,22 @@ class Power:
         if not s.pd_ok:
             found.append(("BUS_PD_MISSING", None, False))
 
+        # --- pack monitor (optional) ---
+        if self.pack is not None:
+            try:
+                s.pack_voltage, s.pack_current = self.pack.read()
+                s.pack_ok = True
+            except (BusError, DeviceNotFound):
+                self.pack.ina = None
+            if self._held("BUS_PACK_MISSING", not s.pack_ok, t, 10):
+                found.append(("BUS_PACK_MISSING", {"address": self.pack.address}, False))
+
         if s.charger_ok:
             self._derive(s, t)
             self._check_settings(s, t, found)
             self._diagnose_charger(s, t, found)
             self._diagnose_battery(s, t, found)
+            self._diagnose_pack(s, t, found)
             self._diagnose_ts(s, t, found)
             self._diagnose_power(s, t, found)
         if s.pd_ok:
@@ -949,7 +992,11 @@ class Power:
         if s.adapter_present:
             absent = not s.status.get("VBAT_PRESENT", False) or s.vbat < 2.5
             if self._held("BAT_ABSENT", absent, t, 5):
-                found.append(("BAT_ABSENT", {"vbat": s.vbat}, False))
+                if s.pack_ok and s.pack_voltage >= 5.0:
+                    # The pack's monitor sits before the fuse: its cells reach it but not the HAT.
+                    found.append(("PACK_OUTPUT_OPEN", {"vbat": s.vbat, "pack_voltage": s.pack_voltage}, False))
+                else:
+                    found.append(("BAT_ABSENT", {"vbat": s.vbat}, False))
             wiring = 2.5 <= s.vbat < 4.6
             if self._held("BAT_WIRING_FAULT", wiring, t, 10):
                 found.append(("BAT_WIRING_FAULT", {"vbat": s.vbat}, False))
@@ -1023,6 +1070,22 @@ class Power:
         iv = self._recharge_intervals
         if len(iv) >= 2 and max(iv[-2:]) < 6 * 3600:
             found.append(("BAT_SELF_DISCHARGE", {"hours_between_recharges": min(iv[-2:]) / 3600.0}, False))
+
+    def _diagnose_pack(self, s, t, found):
+        """Pack-to-HAT resistance from the two voltage readings while current flows.
+
+        The pack's monitor reads the cells before the fuse; the charger reads them at the HAT.
+        The difference over the current is the fuse, the XT30 lead and its plugs."""
+        p = self._prev
+        if s.pack_ok and s.battery_present and abs(s.ibat) >= 1.0 and p is not None and p.charger_ok \
+                and p.ibat is not None and abs(s.ibat - p.ibat) < 0.2:
+            r = (s.pack_voltage - s.vbat) / -s.ibat
+            if -0.05 < r < 1.0:
+                self._lead_r = r if self._lead_r is None else 0.8 * self._lead_r + 0.2 * r
+        s.lead_resistance = self._lead_r if self.pack is not None else None
+        high = self._lead_r is not None and self._lead_r > LEAD_RESISTANCE_MAX
+        if self._held("PACK_LEAD_RESISTANCE_HIGH", high, t, 60):
+            found.append(("PACK_LEAD_RESISTANCE_HIGH", {"ohm": self._lead_r}, False))
 
     def _diagnose_ts(self, s, t, found):
         """No battery NTC on the board: R4 10k / R5 15k hold TS at 60 % of REGN (normal temperature).
@@ -1271,6 +1334,12 @@ class Power:
                 L.append("Batt. path R : {:.0f} mOhm".format(s.battery_resistance * 1000))
             L.append("Capacity     : {:.0f} mAh ({})".format(s.capacity_mah,
                      "measured" if self.battery.learned_capacity_mah else "rated"))
+        if s.pack_ok:
+            L.append("Pack monitor : {:.2f} V  {:+.2f} A".format(s.pack_voltage, s.pack_current))
+            if s.lead_resistance is not None:
+                L.append("Pack lead R  : {:.0f} mOhm".format(s.lead_resistance * 1000))
+        elif self.pack is not None:
+            L.append("Pack monitor : not answering at 0x{:02X}".format(self.pack.address))
         if s.pi.get("ext5v") is not None:
             L.append("Pi 5 V input : {:.2f} V".format(s.pi["ext5v"]))
         if s.faults:

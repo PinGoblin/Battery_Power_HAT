@@ -17,6 +17,8 @@
 
     To install a particular release, add its tag: `git+https://github.com/PinGoblin/Battery_Power_HAT@v1.4.0`.
 
+    This also installs the battery library, `pingoblin_battery`, and its `pingoblin-battery` command.
+
 4. Check that the library can see the PinGoblin 2S Battery Power HAT+:
 
     ```sh
@@ -35,7 +37,10 @@ Connect the PinGoblin 2S Battery Power HAT+ header I²C pins to the board: Pin 3
 
         ```sh
         mpremote cp -r power_hat :
+        mpremote cp -r pingoblin_battery :
         ```
+
+        From 2.1.0, `power_hat` needs the `pingoblin_battery` folder from the same zip.
 
     The board loads these files without compiling them, so they need the least RAM.
 
@@ -73,7 +78,7 @@ Raspberry Pi only.
 | `power-hat registers` | Dump the charger registers. |
 | `power-hat pd` | USB-C PD configuration and contract. |
 | `power-hat poweroff [low]` | Shutdown hook: Ship mode, reset or nothing. |
-| `sudo power-hat install [--pack dual\|quad] [--cell-mah N]` | Install and start the service and the shutdown hook: See [Power-off integration](power-off.md). |
+| `sudo power-hat install [--pack dual\|quad] [--cell-mah N] [--pack-monitor off\|auto\|0x41]` | Install and start the service and the shutdown hook: See [Power-off integration](power-off.md). |
 | `sudo power-hat uninstall` | Remove the service, the hook and the settings file. |
 | `power-hat service` | The monitoring loop that the service runs. |
 
@@ -83,3 +88,4 @@ Raspberry Pi only.
 | `POWER_HAT_CELL_MAH` | `3000` | Rated capacity of one cell. |
 | `POWER_HAT_LOW_SOC` | `5` | The service shuts the Pi down at this state of charge (%). |
 | `POWER_HAT_STATE` | `/var/lib/power-hat/state.json` | File for learned battery data. |
+| `POWER_HAT_PACK_MONITOR` | `off` | Read the pack's own I²C monitor (pack Ver 1.3 and later): `off`, `auto` or an address such as `0x41`. |

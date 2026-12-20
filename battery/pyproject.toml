@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pingoblin-battery"
+version = "1.0.0"
+description = "PinGoblin Battery Pack DUAL and QUAD: I2C pack monitor (INA226) and state-of-charge library (CPython and MicroPython)"
+readme = "README.md"
+requires-python = ">=3.7"
+license = {text = "MIT"}
+
+[project.scripts]
+pingoblin-battery = "pingoblin_battery.cli:main"
+
+[tool.setuptools]
+packages = ["pingoblin_battery"]
+
+[tool.setuptools.package-data]
+pingoblin_battery = ["py.typed", "*.pyi"]
