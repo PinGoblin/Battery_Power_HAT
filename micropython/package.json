@@ -2,63 +2,63 @@
   "urls": [
     [
       "pingoblin_battery/__init__.py",
-      "github:PinGoblin/Battery_Power_HAT/battery/pingoblin_battery/__init__.py"
+      "github:PinGoblin/Power_HAT/battery/pingoblin_battery/__init__.py"
     ],
     [
       "pingoblin_battery/_compat.py",
-      "github:PinGoblin/Battery_Power_HAT/battery/pingoblin_battery/_compat.py"
+      "github:PinGoblin/Power_HAT/battery/pingoblin_battery/_compat.py"
     ],
     [
       "pingoblin_battery/bus.py",
-      "github:PinGoblin/Battery_Power_HAT/battery/pingoblin_battery/bus.py"
+      "github:PinGoblin/Power_HAT/battery/pingoblin_battery/bus.py"
     ],
     [
       "pingoblin_battery/ina226.py",
-      "github:PinGoblin/Battery_Power_HAT/battery/pingoblin_battery/ina226.py"
+      "github:PinGoblin/Power_HAT/battery/pingoblin_battery/ina226.py"
     ],
     [
       "pingoblin_battery/monitor.py",
-      "github:PinGoblin/Battery_Power_HAT/battery/pingoblin_battery/monitor.py"
+      "github:PinGoblin/Power_HAT/battery/pingoblin_battery/monitor.py"
     ],
     [
       "pingoblin_battery/pack.py",
-      "github:PinGoblin/Battery_Power_HAT/battery/pingoblin_battery/pack.py"
+      "github:PinGoblin/Power_HAT/battery/pingoblin_battery/pack.py"
     ],
     [
       "pingoblin_battery/packs.py",
-      "github:PinGoblin/Battery_Power_HAT/battery/pingoblin_battery/packs.py"
+      "github:PinGoblin/Power_HAT/battery/pingoblin_battery/packs.py"
     ],
     [
       "power_hat/__init__.py",
-      "github:PinGoblin/Battery_Power_HAT/power_hat/__init__.py"
+      "github:PinGoblin/Power_HAT/power_hat/__init__.py"
     ],
     [
       "power_hat/_compat.py",
-      "github:PinGoblin/Battery_Power_HAT/power_hat/_compat.py"
+      "github:PinGoblin/Power_HAT/power_hat/_compat.py"
     ],
     [
       "power_hat/battery.py",
-      "github:PinGoblin/Battery_Power_HAT/power_hat/battery.py"
+      "github:PinGoblin/Power_HAT/power_hat/battery.py"
     ],
     [
       "power_hat/board.py",
-      "github:PinGoblin/Battery_Power_HAT/power_hat/board.py"
+      "github:PinGoblin/Power_HAT/power_hat/board.py"
     ],
     [
       "power_hat/bq25798.py",
-      "github:PinGoblin/Battery_Power_HAT/power_hat/bq25798.py"
+      "github:PinGoblin/Power_HAT/power_hat/bq25798.py"
     ],
     [
       "power_hat/bus.py",
-      "github:PinGoblin/Battery_Power_HAT/power_hat/bus.py"
+      "github:PinGoblin/Power_HAT/power_hat/bus.py"
     ],
     [
       "power_hat/faults.py",
-      "github:PinGoblin/Battery_Power_HAT/power_hat/faults.py"
+      "github:PinGoblin/Power_HAT/power_hat/faults.py"
     ],
     [
       "power_hat/stusb4500.py",
-      "github:PinGoblin/Battery_Power_HAT/power_hat/stusb4500.py"
+      "github:PinGoblin/Power_HAT/power_hat/stusb4500.py"
     ]
   ],
   "deps": [],

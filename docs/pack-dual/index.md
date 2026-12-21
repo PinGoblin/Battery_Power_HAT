@@ -2,7 +2,7 @@
 
 *This manual covers board version 1.2, marked "Ver 1.2 (2026)"*
 
-The PinGoblin Battery Pack DUAL is a protected 2-cell (2S) lithium-ion battery board for 2 × 18650 cells (2S1P). It powers the PinGoblin 2S Battery Power HAT+ or any equipment that takes a 2S lithium-ion battery on an XT30 connector. Cell protection, balancing, a fuse, a temperature cut-off, a warning light for each cell and an I²C monitor are built in.
+The PinGoblin Battery Pack DUAL is a protected 2-cell (2S) lithium-ion battery board for 2 × 18650 cells (2S1P). It powers the PinGoblin 2S Power HAT+ or any equipment that takes a 2S lithium-ion battery on an XT30 connector. Cell protection, balancing, a fuse, a temperature cut-off, a warning light for each cell and an I²C monitor are built in.
 
 !!! danger "Before you fit cells"
     Read [Important safety information](safety.md).
@@ -18,11 +18,11 @@ The PinGoblin Battery Pack DUAL is a protected 2-cell (2S) lithium-ion battery b
 | Over-current protection | The output switches off at 9–17 A, and within 0.4 ms on a short circuit. 10 A fuse at the cells |
 | Balancing | Cells above 4.20 V are discharged during charging to keep the cells matched |
 | Temperature cut-off | 1 temperature sensor (RT1). The pack switches off at 60 °C and back on below 56 °C |
-| On/off switch | OFF disconnects the output. ON restores it, even while the pack is plugged into the PinGoblin 2S Battery Power HAT+ |
+| On/off switch | OFF disconnects the output. ON restores it, even while the pack is plugged into the PinGoblin 2S Power HAT+ |
 | Output | XT30 female socket on the board (J1), 5 A continuous |
 | Cell fitting | Cells clip into holders: No soldering |
 | Warning lights | A red light (D3 for cell 1, D4 for cell 2) comes on if that cell is fitted backwards |
-| I²C monitor | Reports the pack voltage, current and power over I²C on the 4-pin header J2. Works with any I²C host, with or without the PinGoblin 2S Battery Power HAT+. 4 selectable addresses |
+| I²C monitor | Reports the pack voltage, current and power over I²C on the 4-pin header J2. Works with any I²C host, with or without the PinGoblin 2S Power HAT+. 4 selectable addresses |
 
 ## What's in the box
 

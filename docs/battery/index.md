@@ -2,7 +2,7 @@
 
 The `pingoblin_battery` library reads the I²C monitor on the PinGoblin Battery Pack DUAL and QUAD and works out the pack's state of charge, time to empty and time to full. The same code runs on a Raspberry Pi (Python 3.7 or later) and on MicroPython boards such as the Raspberry Pi Pico and ESP32. It needs no third-party packages.
 
-A pack with a monitor works on its own, with any of these hosts: It does not need the PinGoblin 2S Battery Power HAT+. With the HAT, the [`power_hat`](../api/index.md) library can read the pack's monitor too: See [Using the pack monitor with the HAT](#using-the-pack-monitor-with-the-hat).
+A pack with a monitor works on its own, with any of these hosts: It does not need the PinGoblin 2S Power HAT+. With the HAT, the [`power_hat`](../api/index.md) library can read the pack's monitor too: See [Using the pack monitor with the HAT](#using-the-pack-monitor-with-the-hat).
 
 ## What the monitor measures
 
@@ -31,7 +31,7 @@ The 4-pin header on the pack has 2.54 mm pins. Pin 1 has the square pad.
 !!! warning "VCC sets the I²C voltage"
     The pack's SDA and SCL pull-ups go to VCC. On a Raspberry Pi, connect VCC to 3.3 V (pin 1), never to 5 V: 5 V on SDA and SCL can damage the Pi.
 
-On a Pi fitted with the PinGoblin 2S Battery Power HAT+, use the header pins that come through the top of the HAT. The monitor shares the bus with the HAT's chips (0x28 and 0x6B).
+On a Pi fitted with the PinGoblin 2S Power HAT+, use the header pins that come through the top of the HAT. The monitor shares the bus with the HAT's chips (0x28 and 0x6B).
 
 ## Address
 

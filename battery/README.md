@@ -6,7 +6,7 @@ Python and MicroPython library for the PinGoblin Battery Pack DUAL and QUAD.
 - Works out state of charge, time to empty and time to full, and learns the cells' capacity.
 - Runs on a Raspberry Pi with no extra packages, and on MicroPython boards (Pico, ESP32).
 
-The PinGoblin 2S Battery Power HAT+ library (`power_hat`) is built on this one, and
+The PinGoblin 2S Power HAT+ library (`power_hat`) is built on this one, and
 installing it installs this library too.
 
 ## Install
@@ -14,13 +14,13 @@ installing it installs this library too.
 Raspberry Pi, this library only:
 
 ```sh
-sudo pip install --break-system-packages "git+https://github.com/PinGoblin/Battery_Power_HAT#subdirectory=battery"
+sudo pip install --break-system-packages "git+https://github.com/PinGoblin/Power_HAT#subdirectory=battery"
 ```
 
 MicroPython:
 
 ```sh
-mpremote mip install github:PinGoblin/Battery_Power_HAT/battery/micropython
+mpremote mip install github:PinGoblin/Power_HAT/battery/micropython
 ```
 
 ## Use
@@ -34,4 +34,4 @@ print(pack.poll())
 
 Or from the command line: `pingoblin-battery status`.
 
-Documentation: https://pingoblin.github.io/Battery_Power_HAT/battery/
+Documentation: https://pingoblin.github.io/Power_HAT/battery/

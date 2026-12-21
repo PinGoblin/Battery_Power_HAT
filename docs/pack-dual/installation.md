@@ -1,6 +1,6 @@
 # Installation
 
-**Minimum connections:** 2 matched cells in the holders **(Required)**, and an XT30 male-to-female lead (18 AWG or thicker) from J1 to the PinGoblin 2S Battery Power HAT+ J3, or a 2S charger on J1 **(Required)**.
+**Minimum connections:** 2 matched cells in the holders **(Required)**, and an XT30 male-to-female lead (18 AWG or thicker) from J1 to the PinGoblin 2S Power HAT+ J3, or a 2S charger on J1 **(Required)**.
 
 ![Top view of the pack: the + and − (spring) end of each holder, RT1 between the holders, the warning lights D3 and D4 and the I²C header J2 on the left-hand edge, SW1 and J1 on the right-hand edge](images/pack-dual-top.png)
 
@@ -18,18 +18,18 @@
 
 ![Pack with both cells fitted and the switch ON](images/pack-dual-3d-cells.png)
 
-## 2. Connect it to the PinGoblin 2S Battery Power HAT+
+## 2. Connect it to the PinGoblin 2S Power HAT+
 
 1. Switch the pack OFF.
-2. Plug the male end of an XT30 male-to-female lead (18 AWG or thicker) into J1 on the pack, and the female end into J3 on the PinGoblin 2S Battery Power HAT+. Use a lead with right-angle plugs if height is limited or the boards are stacked. The XT30 is keyed: Each plug fits only one way round. Push each plug fully home.
+2. Plug the male end of an XT30 male-to-female lead (18 AWG or thicker) into J1 on the pack, and the female end into J3 on the PinGoblin 2S Power HAT+. Use a lead with right-angle plugs if height is limited or the boards are stacked. The XT30 is keyed: Each plug fits only one way round. Push each plug fully home.
 3. Switch the pack ON.
-4. When you install the PinGoblin 2S Battery Power HAT+ software, choose this pack:
+4. When you install the PinGoblin 2S Power HAT+ software, choose this pack:
 
     ```bash
     sudo power-hat install --pack dual --cell-mah 3000
     ```
 
-    Change `3000` to the capacity printed on one cell. The PinGoblin 2S Battery Power HAT+ then charges the pack to 8.2 V at 1.5 A.
+    Change `3000` to the capacity printed on one cell. The PinGoblin 2S Power HAT+ then charges the pack to 8.2 V at 1.5 A.
 
 5. Charge the pack fully before first use.
 
@@ -43,7 +43,7 @@ To read the pack's voltage, current and power from a Raspberry Pi or a microcont
 
 The pack powers any equipment that works from 5.6–8.4 V, draws 5 A or less continuously, and needs no battery temperature or data wire. Connect it with a lead that has an XT30 male plug at the pack end, 18 AWG or heavier, wired red to +.
 
-To charge it without the PinGoblin 2S Battery Power HAT+, use a 2S lithium-ion CC/CV charger set to 8.2–8.4 V and 2 A or less, with the pack switched ON. Do not use a LiFePO4, lead-acid or NiMH charger. No balance connector is needed.
+To charge it without the PinGoblin 2S Power HAT+, use a 2S lithium-ion CC/CV charger set to 8.2–8.4 V and 2 A or less, with the pack switched ON. Do not use a LiFePO4, lead-acid or NiMH charger. No balance connector is needed.
 
 ## Replacing cells
 

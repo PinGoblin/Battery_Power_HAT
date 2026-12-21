@@ -457,7 +457,7 @@ class STUSB4500:
             ValueError: `sectors` is not five 8-byte sectors.
 
         Danger:
-            The NVM has limited write endurance, and the PinGoblin 2S Battery Power HAT+ leaves the factory
+            The NVM has limited write endurance, and the PinGoblin 2S Power HAT+ leaves the factory
             programmed. Use [`Power.restore_pd_defaults()`][power_hat.board.Power.restore_pd_defaults]
             without `write_nvm` to correct the settings until the next power cycle.
 

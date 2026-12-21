@@ -1,6 +1,6 @@
 # Complete example: Power logger
 
-`examples/power_logger.py` is a complete application built on the library. Use it as the starting point for your own project. It does everything a program that depends on the PinGoblin 2S Battery Power HAT+ needs:
+`examples/power_logger.py` is a complete application built on the library. Use it as the starting point for your own project. It does everything a program that depends on the PinGoblin 2S Power HAT+ needs:
 
 | Part | Description |
 |---|---|
@@ -14,8 +14,8 @@
 From a copy of the repository:
 
 ```sh
-git clone https://github.com/PinGoblin/Battery_Power_HAT
-cd Battery_Power_HAT
+git clone https://github.com/PinGoblin/Power_HAT
+cd Power_HAT
 PYTHONPATH=. python3 examples/power_logger.py --mock
 ```
 
@@ -44,7 +44,7 @@ The logger replaces the `power-hat` service: Two programs that both shut the Pi 
 3. Download the logger and run it once to check it:
 
     ```sh
-    curl -O https://raw.githubusercontent.com/PinGoblin/Battery_Power_HAT/main/examples/power_logger.py
+    curl -O https://raw.githubusercontent.com/PinGoblin/Power_HAT/main/examples/power_logger.py
     sudo python3 power_logger.py --pack dual --cell-mah 3000 --no-shutdown
     ```
 
@@ -54,7 +54,7 @@ The logger replaces the `power-hat` service: Two programs that both shut the Pi 
 
     ```ini
     [Unit]
-    Description=PinGoblin 2S Battery Power HAT+ power logger
+    Description=PinGoblin 2S Power HAT+ power logger
     After=local-fs.target
 
     [Service]

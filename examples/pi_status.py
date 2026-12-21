@@ -1,4 +1,4 @@
-"""Print the PinGoblin 2S Battery Power HAT+ status once (Raspberry Pi).
+"""Print the PinGoblin 2S Power HAT+ status once (Raspberry Pi).
 
     python3 pi_status.py           read the board
     python3 pi_status.py --mock    run without hardware (from a copy of the repository)
@@ -26,7 +26,7 @@ def main(argv=None):
         print("I²C error: %s" % e, file=sys.stderr)
         return 1
     except PowerError as e:
-        print("2S Battery Power HAT+ error: %s" % e, file=sys.stderr)
+        print("2S Power HAT+ error: %s" % e, file=sys.stderr)
         return 1
 
     print(hat.report(s))

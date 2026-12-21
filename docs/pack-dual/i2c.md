@@ -1,6 +1,6 @@
 # I²C monitor
 
-The pack measures its own voltage, current and power, and reports them over I²C on the 4-pin header J2. Any I²C host can read it: a Raspberry Pi, with or without the PinGoblin 2S Battery Power HAT+, or a microcontroller such as a Raspberry Pi Pico or ESP32. The monitor is optional: The pack works without it.
+The pack measures its own voltage, current and power, and reports them over I²C on the 4-pin header J2. Any I²C host can read it: a Raspberry Pi, with or without the PinGoblin 2S Power HAT+, or a microcontroller such as a Raspberry Pi Pico or ESP32. The monitor is optional: The pack works without it.
 
 | Reading | Range | Notes |
 | --- | --- | --- |
@@ -29,7 +29,7 @@ Use a 4-way female jumper lead. The monitor takes its power from VCC (3.3–5 V,
 !!! warning "VCC sets the I²C voltage"
     The pack's SDA and SCL pull-ups go to VCC. On a Raspberry Pi, connect VCC to 3.3 V (pin 1), never to 5 V: 5 V on SDA and SCL can damage the Pi.
 
-On a Raspberry Pi fitted with the PinGoblin 2S Battery Power HAT+, use the header pins that come through the top of the HAT, and install the HAT software with `--pack-monitor auto` (see [Using the pack monitor with the HAT](../battery/index.md#using-the-pack-monitor-with-the-hat)).
+On a Raspberry Pi fitted with the PinGoblin 2S Power HAT+, use the header pins that come through the top of the HAT, and install the HAT software with `--pack-monitor auto` (see [Using the pack monitor with the HAT](../battery/index.md#using-the-pack-monitor-with-the-hat)).
 
 ## Address
 

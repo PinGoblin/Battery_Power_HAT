@@ -29,7 +29,7 @@ import gc; gc.collect(); print(gc.mem_free())
 
 Figures are for MicroPython 1.25. Your own program and drivers such as Wi-Fi need RAM on top of these.
 
-- **Use the `.mpy` files.** The board does not need to compile them, which saves 40 KB. Get them from the [latest release](https://github.com/PinGoblin/Battery_Power_HAT/releases/latest): See [Installation](install.md).
+- **Use the `.mpy` files.** The board does not need to compile them, which saves 40 KB. Get them from the [latest release](https://github.com/PinGoblin/Power_HAT/releases/latest): See [Installation](install.md).
 - **To save more RAM**, freeze the package into the firmware. The library's code then runs from flash and only its working data uses RAM.
 - Docstrings cost no RAM: MicroPython discards them when it compiles the code.
 
@@ -46,7 +46,7 @@ i2c = I2C(0, sda=Pin(4), scl=Pin(5), freq=400000)
 try:
     hat = Power(i2c, cells_parallel=1, cell_capacity_mah=3000, pi_monitor=False)
 except PowerError as e:
-    print("2S Battery Power HAT+ not available:", e)
+    print("2S Power HAT+ not available:", e)
     raise SystemExit(1)
 
 led = Pin("LED", Pin.OUT)

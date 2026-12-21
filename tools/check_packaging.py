@@ -18,7 +18,7 @@ import re
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-REPO = "github:PinGoblin/Battery_Power_HAT/"
+REPO = "github:PinGoblin/Power_HAT/"
 PI_ONLY = {"cli.py", "pimon.py"}
 BATTERY_LINUX_ONLY = {"cli.py"}
 
