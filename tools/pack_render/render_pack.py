@@ -33,7 +33,7 @@ def has(n, word): return any(c == word or (isinstance(c, list) and c and c[0] ==
 # ------------------------------------------------------------------ colours
 MASK = (24, 92, 52); MASK_CU = (40, 122, 70); ENIG = (214, 178, 92); SILK = (240, 240, 236); FR4 = (196, 182, 132)
 BLACK = (28, 28, 30); FLOOR = (44, 44, 48); TAN = (196, 160, 104); SILVER = (190, 192, 196); TIN = (205, 205, 208)
-YELLOW = (236, 186, 40); GOLD = (222, 184, 90); MARK = (112, 112, 118); FUSE = (226, 222, 210)
+YELLOW = (236, 186, 40); HEATPAD = (232, 206, 96); GOLD = (222, 184, 90); MARK = (112, 112, 118); FUSE = (226, 222, 210)
 FONT = "/usr/share/fonts/opentype/inter/Inter-SemiBold.otf"
 if not os.path.exists(FONT):
     FONT = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
@@ -449,6 +449,11 @@ def part_boxes(bd, side, sw_pos='OFF'):
                     out.append((ref, pd['x'] - 0.32, pd['y'] - 0.32, pd['x'] + 0.32, pd['y'] + 0.32, 2.5, 8.5, GOLD, 'pin'))
         elif p in ('U', 'Q'):
             out.append((ref, x0, y0, x1, y1, 0, 1.5 if 'SOIC' in fp['node'][1] else 0.9, BLACK, 'ic'))
+    # hand-fitted heat pads (t-Global TG-A3500, yellow silicone): one strip lengthwise in every slot between holders
+    hb = sorted([fab_bbox(bd, f) for f in bd.fps if f['ref'].startswith('BT') and f['side'] == side and fab_bbox(bd, f)], key=lambda q: q[1])
+    for i, (a_, b_) in enumerate(zip(hb, hb[1:])):
+        if 0 < b_[1] - a_[3] < 6:
+            out.append((f'PAD{i + 1}', max(a_[0], b_[0]) + 1.0, a_[3] + 0.05, min(a_[2], b_[2]) - 1.0, b_[1] - 0.05, 0.5, 10.0, HEATPAD, 'body'))
     return out
 
 def pin1_map(bd):

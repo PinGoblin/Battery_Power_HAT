@@ -11,7 +11,7 @@
 | Continuous rating | The current a cell can supply without a break, as opposed to its short peak rating |
 | Cut-off | The pack switching itself off to protect the cells |
 | Fuse (F1) | A 10 A fuse in the positive path at the cells, on the underside; it opens on a fault the protection cannot clear |
-| Heat pad | The soft, heat-conducting strip between the holders that carries the cells' heat to RT1 |
+| Heat pad | Fitted between the cells |
 | I²C | A 2-wire data bus (SDA and SCL) used by the pack's monitor to report its readings to a Raspberry Pi or microcontroller |
 | I²C address | The number a host uses to reach one chip on the bus. Set by the switches SW2: 0x41 as supplied |
 | I²C monitor | The chip (an INA226) that measures the pack voltage and current, read through the header J2 |

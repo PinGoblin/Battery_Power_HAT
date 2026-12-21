@@ -39,6 +39,7 @@ QUAD_TOP = [
     ((96.5, 98.5), 'RT1  Temperature sensor', 'left', 92.6),
     ((52.85, 105.99), 'J2  I²C monitor header', 'left', 104.6),
     ((58.6, 110.67), 'BT3  Cell 1 pair', 'left', 110.67),
+    ((75.0, 122.71), 'Heat pads', 'left', 122.4),
     ((58.6, 134.75), 'BT1  Cell 1 pair', 'left', 134.0),
     ((55.35, 138.65), 'D3  Cell 1 pair warning light', 'left', 139.6),
     ((53.5, 143.5), 'Mounting hole (×4)', 'left', 145.2),

@@ -34,7 +34,8 @@
 | SW1 | ON connects the output and runs the temperature monitor; OFF disconnects the output. ON and OFF are marked beside the switch |
 | J1 | Output, XT30 female connector |
 | F1 | 10 A fuse, on the underside, not user-serviceable |
-| RT1 and RT2 | Temperature sensors, under the heat pads between the cells |
+| RT1 and RT2 | Temperature sensors between the cells |
+| Heat pads | Fitted between the cells |
 | Q1, Q2 | Protection switches: They disconnect the output when a cut-off operates |
 | D3, D4 | Red warning lights for the cell 1 pair (BT1, BT3) and the cell 2 pair (BT2, BT4): On when a cell in that pair is fitted backwards |
 | J2 | I²C monitor header: 1 GND, 2 VCC, 3 SDA, 4 SCL. The pinout is printed beside it. See [I²C monitor](i2c.md) |

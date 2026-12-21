@@ -10,11 +10,10 @@
 
 1. Switch the pack OFF and disconnect the lead.
 2. Check every cell (see [Cell requirements](cells.md)): Between 3.0 V and 4.2 V. The two cells must be within 0.1 V of each other.
-3. Check that the heat pad is in place in the slot between the two holders, over the temperature sensor RT1.
-4. Fit cell 1 in BT1: Put the − end against the spring, push it in, and press the + end down into the holder, matching the + mark.
-5. Fit cell 2 in BT2 the same way. BT2 faces the other way.
+3. Fit cell 1 in BT1: Put the − end against the spring, push it in, and press the + end down into the holder, matching the + mark.
+4. Fit cell 2 in BT2 the same way. BT2 faces the other way.
     If a red warning light comes on as you fit a cell (D3 for BT1, D4 for BT2), that cell is backwards: Take it out at once and fit it the right way round.
-6. Switch the pack ON. Measure the output on the underside test points, TP5 (P+) to TP4 (P−): 6.0–8.4 V. If it reads 0 V, see [Troubleshooting](troubleshooting.md).
+5. Switch the pack ON. Measure the output on the underside test points, TP5 (P+) to TP4 (P−): 6.0–8.4 V. If it reads 0 V, see [Troubleshooting](troubleshooting.md).
 
 ![Pack with both cells fitted and the switch ON](images/pack-dual-3d-cells.png)
 
