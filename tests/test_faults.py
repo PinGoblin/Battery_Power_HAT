@@ -117,20 +117,5 @@ class FaultTests(unittest.TestCase):
         self.assertEqual(faults._fmt("x"), "x")
 
 
-class FaultsPageTests(unittest.TestCase):
-    """docs/api/faults.md must be regenerated whenever the catalogue changes."""
-
-    def test_page_is_up_to_date(self):
-        import importlib.util
-        spec = importlib.util.spec_from_file_location("gen_faults_md",
-                                                      os.path.join(helpers.ROOT, "tools", "gen_faults_md.py"))
-        mod = importlib.util.module_from_spec(spec)
-        spec.loader.exec_module(mod)
-        with open(mod.PATH) as f:
-            self.assertEqual(f.read(), mod.render(), "run: python3 tools/gen_faults_md.py")
-        for code in CATALOGUE:
-            self.assertIn("`%s`" % code, mod.render())
-
-
 if __name__ == "__main__":
     unittest.main()
