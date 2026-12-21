@@ -33,7 +33,7 @@ def has(n, word): return any(c == word or (isinstance(c, list) and c and c[0] ==
 # ------------------------------------------------------------------ colours
 MASK = (24, 92, 52); MASK_CU = (40, 122, 70); ENIG = (214, 178, 92); SILK = (240, 240, 236); FR4 = (196, 182, 132)
 BLACK = (28, 28, 30); FLOOR = (44, 44, 48); TAN = (196, 160, 104); SILVER = (190, 192, 196); TIN = (205, 205, 208)
-YELLOW = (236, 186, 40); GOLD = (222, 184, 90); MARK = (112, 112, 118); FUSE = (226, 222, 210)
+YELLOW = (236, 186, 40); HEATPAD = (232, 206, 96); GOLD = (222, 184, 90); MARK = (112, 112, 118); FUSE = (226, 222, 210)
 FONT = "/usr/share/fonts/opentype/inter/Inter-SemiBold.otf"
 if not os.path.exists(FONT):
     FONT = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
@@ -434,6 +434,12 @@ def part_boxes(bd, side, sw_pos='OFF'):
             else: out.append((ref, cx - 0.75, cy + off - 0.8, cx + 0.75, cy + off + 0.8, 3.5, 5.0, (40, 40, 42), 'knob'))
         elif p == 'R' or p == 'RT':
             cap = 0.32 * Lg / 2; body(cap, 0.45, BLACK); ends(cap, 0.5)
+            if p == 'RT':   # hand-fitted heat pad (t-Global TG-A3500, yellow silicone) standing on the NTC in the slot
+                cx, cy = (x0 + x1) / 2, (y0 + y1) / 2
+                hb = [fab_bbox(bd, f) for f in bd.fps if f['ref'].startswith('BT') and f['side'] == side]
+                above = max([q[3] for q in hb if q and q[3] <= cy] or [cy - 1.5])
+                below = min([q[1] for q in hb if q and q[1] >= cy] or [cy + 1.5])
+                out.append((ref + '_PAD', cx - 1.8, above + 0.05, cx + 1.8, below - 0.05, 0.5, 10.0, HEATPAD, 'body'))
         elif p == 'C':
             cap = 0.25 * Lg / 2; body(cap, 0.8, TAN); ends(cap, 0.8)
         elif p == 'F':

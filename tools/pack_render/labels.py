@@ -7,7 +7,7 @@ OUT = sys.argv[1] if len(sys.argv) > 1 else '.'
 DUAL_TOP = [
     ((55.45, 58.59), 'D4  Cell 2 warning light', 'left', 56.6),
     ((58.6, 62.41), 'BT2  Cell 2 holder', 'left', 62.6),
-    ((96.5, 74.5), 'RT1  Temperature sensor', 'left', 68.8),
+    ((96.5, 74.5), 'RT1  Heat pad over temperature sensor', 'left', 68.8),
     ((52.85, 81.99), 'J2  I²C monitor header', 'left', 80.6),
     ((58.6, 86.41), 'BT1  Cell 1 holder', 'left', 86.6),
     ((55.35, 90.31), 'D3  Cell 1 warning light', 'left', 92.4),
@@ -34,9 +34,9 @@ DUAL_BOT = [
 QUAD_TOP = [
     ((55.45, 58.59), 'D4  Cell 2 pair warning light', 'left', 56.6),
     ((58.6, 62.50), 'BT4  Cell 2 pair', 'left', 62.8),
-    ((96.53, 74.5), 'RT2  Temperature sensor', 'left', 74.5),
+    ((96.53, 74.5), 'RT2  Heat pad over temperature sensor', 'left', 74.5),
     ((58.6, 86.58), 'BT2  Cell 2 pair', 'left', 86.58),
-    ((96.5, 98.5), 'RT1  Temperature sensor', 'left', 92.6),
+    ((96.5, 98.5), 'RT1  Heat pad over temperature sensor', 'left', 92.6),
     ((52.85, 105.99), 'J2  I²C monitor header', 'left', 104.6),
     ((58.6, 110.67), 'BT3  Cell 1 pair', 'left', 110.67),
     ((58.6, 134.75), 'BT1  Cell 1 pair', 'left', 134.0),
