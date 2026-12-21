@@ -114,7 +114,7 @@ CATALOGUE = {
     "OUTPUT_5V_FAULT": (CRITICAL, "inferred", "5 V output is low while the battery/adapter rail is healthy.",
                         "Remove USB devices and accessories from the Pi. If the fault returns with only the Pi connected, contact PinGoblin support."),
     "PI_EXTERNAL_SUPPLY": (INFO, "inferred", "The Pi appears to be powered from its own USB-C supply.",
-                           "The 2S Battery Power HAT+ is not carrying the load. Remove the Pi's own supply to get battery backup."),
+                           "The 2S Power HAT+ is not carrying the load. Remove the Pi's own supply to get battery backup."),
 }
 """Every fault code: `{code: (severity, source, message, advice)}`. See [Fault codes](../faults.md)."""
 

@@ -10,7 +10,7 @@
 
 **Recommended cell:** Samsung INR18650-25R or 25RM (2,500 mAh, 20 A continuous, unprotected flat top).
 
-**Lower-rated cells:** The two cells in each pair share the current. Cells rated 2.6 A or more support the full 5 A output of the PinGoblin 2S Battery Power HAT+.
+**Lower-rated cells:** The two cells in each pair share the current. Cells rated 2.6 A or more support the full 5 A output of the PinGoblin 2S Power HAT+.
 
 !!! danger "Wrong cells"
     **Do not use LiFePO4 (3.2 V), lithium-titanate, primary, NiMH or alkaline cells in 18650 size.** The protection thresholds are set for lithium-ion NMC or NCA cells.

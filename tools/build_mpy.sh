@@ -38,7 +38,7 @@ These files load on MicroPython firmware that uses the same .mpy version
 power_hat needs pingoblin_battery. For a battery pack on its own, copy only
 pingoblin_battery.
 
-Documentation: https://pingoblin.github.io/Battery_Power_HAT/
+Documentation: https://pingoblin.github.io/Power_HAT/
 EOT
 cp LICENSE build/mpy/LICENSE
 (cd build/mpy && python3 -m zipfile -c "$ROOT/dist/power_hat-mpy-$VERSION.zip" power_hat pingoblin_battery README.txt LICENSE)

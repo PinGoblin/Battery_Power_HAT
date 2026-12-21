@@ -69,4 +69,4 @@ Without the adapter, the full 25.5 W (5 A) is available down to the software shu
 | Low (3.3 V per cell) | 6.6 V | 25.5 W | 4.2 A |
 | Software shutdown (3.1 V per cell) | 6.2 V | 25.5 W | 4.5 A |
 
-See [Battery Requirements](batery.md) for more information.
+See [Battery Requirements](battery.md) for more information.

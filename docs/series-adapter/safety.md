@@ -4,7 +4,7 @@ The adapter connects up to 3 lithium-ion packs. Handle it with the same care as 
 
 ## Actions that cause damage
 
-- **Never connect OUT to the PinGoblin 2S Battery Power HAT+: It accepts 8.4 V at most and is destroyed by the adapter's output.**
+- **Never connect OUT to the PinGoblin 2S Power HAT+: It accepts 8.4 V at most and is destroyed by the adapter's output.**
 - **Never connect a charger or power supply to the adapter: Charge each pack on its own.**
 - **Do not mix PinGoblin Battery Pack DUAL and QUAD packs in one adapter.**
 - **Do not connect anything other than PinGoblin Battery Pack DUAL or QUAD packs to the slots.**

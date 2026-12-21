@@ -10,7 +10,7 @@ The libraries are tested without hardware. `tests/sim.py` simulates the BQ25798 
 
 | Folder | Contents |
 |---|---|
-| `power_hat/`, `tests/`, `micropython/` | The PinGoblin 2S Battery Power HAT+ library (`power-hat`) |
+| `power_hat/`, `tests/`, `micropython/` | The PinGoblin 2S Power HAT+ library (`power-hat`) |
 | `battery/` | The battery library (`pingoblin-battery`): its own `pyproject.toml`, `pingoblin_battery/`, `tests/`, `micropython/` and stub allowlist |
 
 `battery/` is self-contained: Its code and tests never import `power_hat`, so it can move to its own repository unchanged. The root `pyproject.toml` packages a copy of it with `power_hat` (from `battery/pingoblin_battery`), so one install from a tag gets matching versions of both. After a split, replace that with a normal dependency on `pingoblin-battery`, and point `micropython/package.json` at the new repository.
@@ -28,7 +28,7 @@ The libraries are tested without hardware. `tests/sim.py` simulates the BQ25798 
 
 Include:
 
-- The product and board version, printed on the board (for example PinGoblin 2S Battery Power HAT+, Ver 1.4).
+- The product and board version, printed on the board (for example PinGoblin 2S Power HAT+, Ver 1.4).
 - The host: Raspberry Pi model and OS version, or MicroPython board and firmware version.
 - The library version: `python3 -c "import power_hat; print(power_hat.__version__)"`.
 - The battery pack and cell type.
@@ -79,7 +79,7 @@ The same modules run on CPython 3.7 or later and on MicroPython 1.20 or later.
 ### Errors
 
 - Never pass an error silently. Raise a specific exception from `power_hat.bus` (`PowerError` or a subclass) or a standard exception such as `ValueError`.
-- The message states the cause and the action to take. Example: `"BQ25798 charger not answering at 0x6B: check that the PinGoblin 2S Battery Power HAT+ is seated on the header and I2C is enabled"`.
+- The message states the cause and the action to take. Example: `"BQ25798 charger not answering at 0x6B: check that the PinGoblin 2S Power HAT+ is seated on the header and I2C is enabled"`.
 - Raise an error once per event. When the cause clears, the next call works without a reset call.
 - Refuse invalid configuration in code, with a message that gives the valid values.
 
@@ -115,7 +115,7 @@ The documentation in `docs/` is the source of truth for the user manuals and the
 
     | Product | Name |
     |---|---|
-    | HAT | PinGoblin 2S Battery Power HAT+ |
+    | HAT | PinGoblin 2S Power HAT+ |
     | Battery packs | PinGoblin Battery Pack DUAL, PinGoblin Battery Pack QUAD |
     | Series adapter | PinGoblin 2S to 6S Battery Pack Series Adapter |
 
@@ -186,7 +186,7 @@ For an HTML coverage report: `python -m coverage html`, then open `htmlcov/index
 
 ### MicroPython RAM figures
 
-The free-RAM figures on the [MicroPython notes](https://pingoblin.github.io/Battery_Power_HAT/api/guide/micropython/) page are measured by the `micropython` CI job on the unix port of MicroPython 1.25 (`tools/mp_mem.py`, `tools/mp_heap.sh`): Import the library, create a `Power` on the register simulator and poll it twice. The 32-bit build stands in for RP2040, RP2350 and ESP32 boards. The job summary of every pull request shows the latest figures; update the page if they change.
+The free-RAM figures on the [MicroPython notes](https://pingoblin.github.io/Power_HAT/api/guide/micropython/) page are measured by the `micropython` CI job on the unix port of MicroPython 1.25 (`tools/mp_mem.py`, `tools/mp_heap.sh`): Import the library, create a `Power` on the register simulator and poll it twice. The 32-bit build stands in for RP2040, RP2350 and ESP32 boards. The job summary of every pull request shows the latest figures; update the page if they change.
 
 ### Examples
 

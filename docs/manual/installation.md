@@ -28,7 +28,7 @@ Run `sudo raspi-config`, choose **Interface Options → I2C** and select **Yes**
 ```bash
 sudo apt update
 sudo apt install -y git python3-pip
-sudo pip install --break-system-packages git+https://github.com/PinGoblin/Battery_Power_HAT
+sudo pip install --break-system-packages git+https://github.com/PinGoblin/Power_HAT
 ```
 
 ## 4. Install the service
@@ -72,7 +72,7 @@ See [Troubleshooting](troubleshooting.md) if either check fails.
 | Task | Command |
 | --- | --- |
 | Change the pack type or cell capacity | `sudo power-hat install --pack quad --cell-mah 3500` |
-| Update the software | `sudo pip install --break-system-packages --force-reinstall --no-deps git+https://github.com/PinGoblin/Battery_Power_HAT`, then `sudo power-hat install` |
+| Update the software | `sudo pip install --break-system-packages --force-reinstall --no-deps git+https://github.com/PinGoblin/Power_HAT`, then `sudo power-hat install` |
 | Remove the software | `sudo power-hat uninstall`, then `sudo pip uninstall --break-system-packages power-hat` |
 
 ## Example program
@@ -86,11 +86,11 @@ try:
     hat = Power(cells_parallel=1, cell_capacity_mah=3000)   # cells_parallel=2 for a QUAD pack
     s = hat.poll()
 except (PowerError, OSError) as e:
-    raise SystemExit("2S Battery Power HAT+ not available: %s" % e)
+    raise SystemExit("2S Power HAT+ not available: %s" % e)
 
 print(s.vbat, s.ibat, s.soc, s.on_battery)
 print(s.fault_codes())
 print(hat.report(s))
 ```
 
-This example program displays the battery voltage (V), battery current (A), charge (%), power source, fault codes and provides a full report. See the [2S Battery Power HAT+ API](../api/index.md), and the [Complete example](../api/guide/example.md) for more information.
+This example program displays the battery voltage (V), battery current (A), charge (%), power source, fault codes and provides a full report. See the [2S Power HAT+ API](../api/index.md), and the [Complete example](../api/guide/example.md) for more information.

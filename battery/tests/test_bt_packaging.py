@@ -61,7 +61,7 @@ class VersionTests(unittest.TestCase):
         expected = {"pingoblin_battery/%s.py" % m for m in MODULES if m not in LINUX_ONLY}
         self.assertEqual(listed, expected)
         for dest, src in pkg["urls"]:
-            self.assertEqual(src, "github:PinGoblin/Battery_Power_HAT/battery/" + dest)
+            self.assertEqual(src, "github:PinGoblin/Power_HAT/battery/" + dest)
 
 
 class TypingTests(unittest.TestCase):

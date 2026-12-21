@@ -1,7 +1,7 @@
 # Board overview
 
 
-![PinGoblin 2S Battery Power HAT+ top view with labelled connectors, controls and key components](images/power-hat-top.png)
+![PinGoblin 2S Power HAT+ top view with labelled connectors, controls and key components](images/power-hat-top.png)
 
 *The Power HAT+ may sit above or below the Raspberry Pi. The middle standoff rows allow for smaller form factors such as the Raspberry Pi Zero 2 W.*
 

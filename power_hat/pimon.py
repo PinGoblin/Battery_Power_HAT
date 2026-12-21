@@ -6,7 +6,7 @@ PI_UNDERVOLTAGE_OCCURRED, OUTPUT_5V_FAULT, PI_EXTERNAL_SUPPLY) and the Pi's
 5 V reading in snapshots. If utilised on a non-Raspberry Pi board 
 [`PiPower.available`][power_hat.pimon.PiPower] will be `False` and every PiPower 
 attribute will return `None`. In this case, utilise the on-board monitoring 
-provided by the PinGoblin 2S Battery Power HAT+ itself.
+provided by the PinGoblin 2S Power HAT+ itself.
 """
 
 THROTTLE_BITS = (

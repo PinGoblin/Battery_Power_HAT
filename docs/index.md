@@ -28,7 +28,7 @@ The PinGoblin 2S Power HAT+ can supply power to any Raspberry Pi from either a U
 
     The PinGoblin 2S to 6S Battery Pack Series Adapter: Up to 3 packs in series, up to 25.2 V.
 
--   **[2S Battery Power HAT+ API](api/index.md)**
+-   **[2S Power HAT+ API](api/index.md)**
 
     ---
 

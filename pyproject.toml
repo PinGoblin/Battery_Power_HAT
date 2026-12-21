@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "power-hat"
 version = "2.1.0"
-description = "2S Battery Power HAT+ for Raspberry Pi: charger, USB-C PD and battery monitoring library (CPython and MicroPython). Includes pingoblin-battery."
+description = "2S Power HAT+ for Raspberry Pi: charger, USB-C PD and battery monitoring library (CPython and MicroPython). Includes pingoblin-battery."
 readme = "README.md"
 requires-python = ">=3.7"
 license = {text = "MIT"}

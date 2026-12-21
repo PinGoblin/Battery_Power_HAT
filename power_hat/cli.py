@@ -38,7 +38,7 @@ HOOK = "usr/lib/systemd/system-shutdown/power-hat-shutdown"
 RUN_DIR = "/run/power-hat"
 LOWBATT_FLAG = "/run/power-hat-lowbatt"
 
-_SETTINGS_TEXT = """# PinGoblin 2S Battery Power HAT+ settings, read by the power-hat service and its shutdown hook.
+_SETTINGS_TEXT = """# PinGoblin 2S Power HAT+ settings, read by the power-hat service and its shutdown hook.
 # After editing: sudo systemctl restart power-hat
 
 # 1 = DUAL pack (2 cells), 2 = QUAD pack (4 cells)
@@ -55,7 +55,7 @@ POWER_HAT_PACK_MONITOR={monitor}
 """
 
 _UNIT_TEXT = """[Unit]
-Description=PinGoblin 2S Battery Power HAT+ monitor
+Description=PinGoblin 2S Power HAT+ monitor
 After=local-fs.target
 
 [Service]
@@ -70,7 +70,7 @@ WantedBy=multi-user.target
 """
 
 _HOOK_TEXT = """#!/bin/sh
-# PinGoblin 2S Battery Power HAT+ shutdown hook, installed by 'power-hat install'.
+# PinGoblin 2S Power HAT+ shutdown hook, installed by 'power-hat install'.
 # systemd runs it as the very last step of a shutdown, with the action as $1.
 # poweroff/halt: no adapter -> ship mode (board off); adapter and a low-battery
 # shutdown -> power-cycle so the Pi starts again on mains. Never acts on reboot.

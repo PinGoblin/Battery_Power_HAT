@@ -1,4 +1,4 @@
-"""This module exposes a high-level interface to the PinGoblin 2S Battery Power HAT+.
+"""This module exposes a high-level interface to the PinGoblin 2S Power HAT+.
 
 [`Power`][power_hat.board.Power] is the class most programs use. Each
 [`poll()`][power_hat.board.Power.poll] returns a [`Snapshot`][power_hat.board.Snapshot].
@@ -196,7 +196,7 @@ class Snapshot:
 
 
 class Power:
-    """The 2S Battery Power HAT+.
+    """The 2S Power HAT+.
 
     Creating the object connects to both chips and, with `auto_configure`, applies the
     charger settings. Call [`poll()`][power_hat.board.Power.poll] every 1–5 s.
@@ -354,7 +354,7 @@ class Power:
             self._connect()
         if self.pd is None:
             raise DeviceNotFound("STUSB4500 USB-C controller not answering at 0x28: check that the PinGoblin "
-                                 "2S Battery Power HAT+ is seated on the header and I2C is enabled")
+                                 "2S Power HAT+ is seated on the header and I2C is enabled")
         return self.pd
 
     # ---- configuration ---------------------------------------------------------------

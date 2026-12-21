@@ -147,7 +147,7 @@ class Pack:
         pack: `"dual"`, `"quad"` or a [`PackSpec`][pingoblin_battery.packs.PackSpec].
         cell_capacity_mah: Rated capacity of one cell (mAh).
         full_cell_voltage: Cell voltage your charger stops at, which counts as 100 % (V):
-            4.10 for the PinGoblin 2S Battery Power HAT+ at its default 8.2 V.
+            4.10 for the PinGoblin 2S Power HAT+ at its default 8.2 V.
         shunt_ohm: Shunt resistance (Ω): 5 mΩ on the packs.
         averaging: Samples the INA226 averages per reading.
         low_battery_soc: While discharging, `should_shutdown` becomes true at or below this

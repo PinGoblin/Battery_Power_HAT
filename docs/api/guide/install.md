@@ -12,14 +12,14 @@
 3. Install the library:
 
     ```sh
-    sudo pip install --break-system-packages git+https://github.com/PinGoblin/Battery_Power_HAT
+    sudo pip install --break-system-packages git+https://github.com/PinGoblin/Power_HAT
     ```
 
-    To install a particular release, add its tag: `git+https://github.com/PinGoblin/Battery_Power_HAT@v1.4.0`.
+    To install a particular release, add its tag: `git+https://github.com/PinGoblin/Power_HAT@v1.4.0`.
 
     This also installs the battery library, `pingoblin_battery`, and its `pingoblin-battery` command.
 
-4. Check that the library can see the PinGoblin 2S Battery Power HAT+:
+4. Check that the library can see the PinGoblin 2S Power HAT+:
 
     ```sh
     power-hat status
@@ -27,11 +27,11 @@
 
 ## MicroPython
 
-Connect the PinGoblin 2S Battery Power HAT+ header I²C pins to the board: Pin 3 (SDA), pin 5 (SCL) and pin 6 (GND).
+Connect the PinGoblin 2S Power HAT+ header I²C pins to the board: Pin 3 (SDA), pin 5 (SCL) and pin 6 (GND).
 
 === "Precompiled files (recommended)"
 
-    1. Download `power_hat-mpy-<version>.zip` from the [latest release](https://github.com/PinGoblin/Battery_Power_HAT/releases/latest) and unzip it.
+    1. Download `power_hat-mpy-<version>.zip` from the [latest release](https://github.com/PinGoblin/Power_HAT/releases/latest) and unzip it.
     2. Check that the `.mpy` version in `README.txt` in the zip matches your MicroPython firmware.
     3. Copy the folder to the board:
 
@@ -49,8 +49,8 @@ Connect the PinGoblin 2S Battery Power HAT+ header I²C pins to the board: Pin 3
     Install the `.py` files from GitHub into `/lib` on the board:
 
     ```sh
-    mpremote mip install github:PinGoblin/Battery_Power_HAT/micropython            # latest
-    mpremote mip install github:PinGoblin/Battery_Power_HAT/micropython@v1.4.0     # a release
+    mpremote mip install github:PinGoblin/Power_HAT/micropython            # latest
+    mpremote mip install github:PinGoblin/Power_HAT/micropython@v1.4.0     # a release
     ```
 
     The board compiles these files when you import them, which needs more RAM: See [MicroPython notes](micropython.md).

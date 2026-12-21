@@ -10,7 +10,7 @@
 
 **Recommended cell:** Samsung INR18650-25R or 25RM (2,500 mAh, 20 A continuous, unprotected flat top).
 
-**Lower-rated cells:** Cells rated below 5 A limit the output current. With 2.6 A cells, the 2S Battery Power HAT+ supplies up to 2.7 A at 5.1 V: Enough for a Raspberry Pi 5 without high-power USB devices. For USB drives or an SSD, use 5 A cells or the PinGoblin Battery Pack QUAD.
+**Lower-rated cells:** Cells rated below 5 A limit the output current. With 2.6 A cells, the 2S Power HAT+ supplies up to 2.7 A at 5.1 V: Enough for a Raspberry Pi 5 without high-power USB devices. For USB drives or an SSD, use 5 A cells or the PinGoblin Battery Pack QUAD.
 
 !!! danger "Wrong cells"
     **Do not use LiFePO4 (3.2 V), lithium-titanate, primary, NiMH or alkaline cells in 18650 size.** The protection thresholds are set for lithium-ion NMC or NCA cells.

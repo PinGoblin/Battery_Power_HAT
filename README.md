@@ -1,11 +1,11 @@
-# power_hat: PinGoblin 2S Battery Power HAT+ library for Python and MicroPython
+# power_hat: PinGoblin 2S Power HAT+ library for Python and MicroPython
 
-`power_hat` reads and controls everything the PinGoblin 2S Battery Power HAT+ can measure, control or report. The same code runs on a Raspberry Pi (Python 3.7 or later) and on MicroPython boards. It needs no third-party packages.
+`power_hat` reads and controls everything the PinGoblin 2S Power HAT+ can measure, control or report. The same code runs on a Raspberry Pi (Python 3.7 or later) and on MicroPython boards. It needs no third-party packages.
 
-**Documentation:** <https://pingoblin.github.io/Battery_Power_HAT/>
+**Documentation:** <https://pingoblin.github.io/Power_HAT/>
 
-- **2S Battery Power HAT+ User Manual** (`docs/manual/`): Setting up and using the board and the battery pack.
-- **2S Battery Power HAT+ API** (`docs/api/`): Installation, concepts, power-off integration, fault codes and the full API reference.
+- **2S Power HAT+ User Manual** (`docs/manual/`): Setting up and using the board and the battery pack.
+- **2S Power HAT+ API** (`docs/api/`): Installation, concepts, power-off integration, fault codes and the full API reference.
 - **Battery Pack API** (`docs/battery/`): The `pingoblin_battery` library for the PinGoblin Battery Pack DUAL and QUAD I²C monitor (pack Ver 1.3 and later). It lives in `battery/` and is installed with `power_hat`; see [battery/README.md](battery/README.md) to install it on its own.
 
 The files in `docs/` are the master copy of both. CI builds and publishes the site on every push to `main`.
@@ -18,7 +18,7 @@ The files in `docs/` are the master copy of both. CI builds and publishes the si
 2. Install the library and check that it can see the board:
 
     ```sh
-    sudo pip install --break-system-packages git+https://github.com/PinGoblin/Battery_Power_HAT
+    sudo pip install --break-system-packages git+https://github.com/PinGoblin/Power_HAT
     power-hat status
     ```
 
@@ -30,13 +30,13 @@ The files in `docs/` are the master copy of both. CI builds and publishes the si
 
 ### MicroPython
 
-Download `power_hat-mpy-<version>.zip` from the [latest release](https://github.com/PinGoblin/Battery_Power_HAT/releases/latest), unzip it and copy the folder to the board:
+Download `power_hat-mpy-<version>.zip` from the [latest release](https://github.com/PinGoblin/Power_HAT/releases/latest), unzip it and copy the folder to the board:
 
 ```sh
 mpremote cp -r power_hat :
 ```
 
-See [Installation](https://pingoblin.github.io/Battery_Power_HAT/api/guide/install/) for the full steps.
+See [Installation](https://pingoblin.github.io/Power_HAT/api/guide/install/) for the full steps.
 
 ## Quick start
 
@@ -47,7 +47,7 @@ try:
     hat = Power(cells_parallel=1, cell_capacity_mah=3000)   # Raspberry Pi
     s = hat.poll()
 except (PowerError, OSError) as e:
-    raise SystemExit("2S Battery Power HAT+ not available: %s" % e)
+    raise SystemExit("2S Power HAT+ not available: %s" % e)
 
 print(s.vbat, s.ibat, s.soc, s.on_battery)
 print(s.fault_codes())
