@@ -12,16 +12,21 @@
 | Cell over-charge / over-discharge cut-off | 4.25 V / 2.80 V per cell |
 | Over-current cut-off | 9–17 A discharge; 10 A charge; short circuit off within 0.4 ms |
 | Fuse | 10 A, fast-acting, at the cells; soldered, not user-serviceable |
+| Resettable fuses | F2 (cell 1 pair) and F3 (cell 2 pair): 5 A hold, 10 A trip, 16 V. They limit the current from a backwards cell and reset by themselves |
 | Balancing | On above 4.20 V per cell, off below 4.19 V; 35 mA |
 | Temperature cut-off | Off at 58.7–62.1 °C (60.4 °C typical); on again at 54.2–57.2 °C (55.7 °C typical) |
-| Self-drain | Switch ON: 0.56 mA. Switch OFF: 0.3 mA |
+| Self-drain | Switch ON: 0.57 mA. Switch OFF: 0.3 mA |
+| Warning lights | D3 (cell 1 pair) and D4 (cell 2 pair), red: On when a cell in that pair is fitted backwards |
+| I²C monitor | Pack voltage 0–36 V (1.25 mV steps), current ±16 A (0.5 mA steps) and power. Measured at the cells, before the fuse |
+| I²C header (J2) | 4-pin, 2.54 mm, vertical: 1 GND, 2 VCC, 3 SDA, 4 SCL. VCC 3.3–5 V from the host, under 1 mA; 10 kΩ pull-ups to VCC |
+| I²C address | 0x41 as supplied; 0x40, 0x44 or 0x45 set by the switches SW2 on the underside |
 | Operating and charging temperature | 0–45 °C; no cold-charging limit |
 | Storage temperature | −20 °C to 45 °C up to a month; 10–25 °C long term |
 | Size | 90 × 97 mm board; height 21 mm with cells fitted; 4 × M2.5 mounting holes |
 
 ## Board layout
 
-![Top view of the pack with the holders, RT1, RT2, SW1, J1, Q1/Q2 and the mounting holes labelled](images/pack-quad-top.png)
+![Top view of the pack with the holders, RT1, RT2, D3, D4, J2, SW1, J1, Q1/Q2 and the mounting holes labelled](images/pack-quad-top.png)
 
 | Item | Description |
 | --- | --- |
@@ -31,12 +36,16 @@
 | F1 | 10 A fuse, on the underside, not user-serviceable |
 | RT1 and RT2 | Temperature sensors, under the heat pads between the cells |
 | Q1, Q2 | Protection switches: They disconnect the output when a cut-off operates |
+| D3, D4 | Red warning lights for the cell 1 pair (BT1, BT3) and the cell 2 pair (BT2, BT4): On when a cell in that pair is fitted backwards |
+| J2 | I²C monitor header: 1 GND, 2 VCC, 3 SDA, 4 SCL. The pinout is printed beside it. See [I²C monitor](i2c.md) |
+| F2, F3 | Resettable fuses for the cell 1 pair and the cell 2 pair, on the underside |
+| SW2 | I²C address switches, on the underside. See [Address](i2c.md#address) |
 
 ## Test points
 
 The test points are gold pads on the underside of the board.
 
-![Underside of the pack with test points TP1–TP5, the fuse F1 and the manual QR code labelled](images/pack-quad-bottom.png)
+![Underside of the pack with test points TP1–TP5, the fuses F1, F2 and F3, the I²C address switches SW2 and the manual QR code labelled](images/pack-quad-bottom.png)
 
 | Test points | Reading |
 | --- | --- |

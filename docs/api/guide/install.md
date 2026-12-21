@@ -88,4 +88,4 @@ Raspberry Pi only.
 | `POWER_HAT_CELL_MAH` | `3000` | Rated capacity of one cell. |
 | `POWER_HAT_LOW_SOC` | `5` | The service shuts the Pi down at this state of charge (%). |
 | `POWER_HAT_STATE` | `/var/lib/power-hat/state.json` | File for learned battery data. |
-| `POWER_HAT_PACK_MONITOR` | `off` | Read the pack's own I²C monitor (pack Ver 1.3 and later): `off`, `auto` or an address such as `0x41`. |
+| `POWER_HAT_PACK_MONITOR` | `off` | Read the pack's own I²C monitor: `off`, `auto` or an address such as `0x41`. |

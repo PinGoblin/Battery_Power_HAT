@@ -1,11 +1,8 @@
 # PinGoblin Battery Pack Library
 
-The `pingoblin_battery` library reads the I²C monitor on the PinGoblin Battery Pack DUAL and QUAD (Ver 1.3 and later) and works out the pack's state of charge, time to empty and time to full. The same code runs on a Raspberry Pi (Python 3.7 or later) and on MicroPython boards such as the Raspberry Pi Pico and ESP32. It needs no third-party packages.
+The `pingoblin_battery` library reads the I²C monitor on the PinGoblin Battery Pack DUAL and QUAD and works out the pack's state of charge, time to empty and time to full. The same code runs on a Raspberry Pi (Python 3.7 or later) and on MicroPython boards such as the Raspberry Pi Pico and ESP32. It needs no third-party packages.
 
 A pack with a monitor works on its own, with any of these hosts: It does not need the PinGoblin 2S Power HAT+. With the HAT, the [`power_hat`](../api/index.md) library can read the pack's monitor too: See [Using the pack monitor with the HAT](#using-the-pack-monitor-with-the-hat).
-
-!!! note "Pack version"
-    The monitor is on packs marked Ver 1.3 or later on the underside. Earlier packs have no I²C connection.
 
 ## What the monitor measures
 

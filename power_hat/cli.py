@@ -22,7 +22,7 @@ Environment variables (the service reads them from `/etc/default/power-hat`):
 | `POWER_HAT_CELLS_PARALLEL` | `1` | 1 = DUAL pack (2 cells), 2 = QUAD pack (4 cells). |
 | `POWER_HAT_CELL_MAH` | `3000` | Rated capacity of one cell. |
 | `POWER_HAT_LOW_SOC` | `5` | The service shuts the Pi down at this state of charge (%). |
-| `POWER_HAT_PACK_MONITOR` | `off` | Read the pack's own I²C monitor (pack Ver 1.3 and later): `off`, `auto` or an address such as `0x41`. |
+| `POWER_HAT_PACK_MONITOR` | `off` | Read the pack's own I²C monitor: `off`, `auto` or an address such as `0x41`. |
 | `POWER_HAT_STATE` | `/var/lib/power-hat/state.json` | Learned battery data. |
 """
 
@@ -50,7 +50,7 @@ POWER_HAT_CELL_MAH={mah}
 # Shut the Pi down at this state of charge (%)
 POWER_HAT_LOW_SOC={soc}
 
-# Read the pack's own I2C monitor (pack Ver 1.3 and later): off, auto or an address such as 0x41
+# Read the pack's own I2C monitor: off, auto or an address such as 0x41
 POWER_HAT_PACK_MONITOR={monitor}
 """
 

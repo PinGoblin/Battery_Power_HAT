@@ -15,7 +15,7 @@ Every fault the library reports, with what to do. [`CATALOGUE`][power_hat.faults
 | `bus` | A chip did not answer on I²C. |
 | `inferred` | Worked out from measurements over time. Most must hold for 5 s to 2 minutes before they are reported. Confirm an inferred battery fault by measuring the cells before replacing anything. |
 | `pi` | Read from the Raspberry Pi 5 firmware. |
-| `pack` | Read from the battery pack's I²C monitor (pack Ver 1.3 and later). |
+| `pack` | Read from the battery pack's I²C monitor. |
 
 | Code | Severity | Source | Meaning | Action |
 |---|---|---|---|---|

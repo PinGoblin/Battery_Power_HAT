@@ -224,8 +224,8 @@ class Power:
             when it clears.
         pi_monitor: Read the Pi 5 supply state through `vcgencmd` when available.
         bus: Linux I²C bus number, used when `i2c` is `None`.
-        pack_monitor: Also read the pack's own I²C monitor (PinGoblin Battery Pack Ver 1.3
-            and later, with its header wired to the same I²C bus). `None` or `False`: off.
+        pack_monitor: Also read the pack's own I²C monitor (PinGoblin Battery Pack DUAL
+            or QUAD, with its header wired to the same I²C bus). `None` or `False`: off.
             `True`: use the first pack found, or 0x41. An address such as `0x41`: that
             pack. A [`Pack`][pingoblin_battery.pack.Pack]: use it as it is.
 

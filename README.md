@@ -6,7 +6,7 @@
 
 - **2S Power HAT+ User Manual** (`docs/manual/`): Setting up and using the board and the battery pack.
 - **2S Power HAT+ API** (`docs/api/`): Installation, concepts, power-off integration, fault codes and the full API reference.
-- **Battery Pack API** (`docs/battery/`): The `pingoblin_battery` library for the PinGoblin Battery Pack DUAL and QUAD I²C monitor (pack Ver 1.3 and later). It lives in `battery/` and is installed with `power_hat`; see [battery/README.md](battery/README.md) to install it on its own.
+- **Battery Pack API** (`docs/battery/`): The `pingoblin_battery` library for the PinGoblin Battery Pack DUAL and QUAD I²C monitor. It lives in `battery/` and is installed with `power_hat`; see [battery/README.md](battery/README.md) to install it on its own.
 
 The files in `docs/` are the master copy of both. CI builds and publishes the site on every push to `main`.
 

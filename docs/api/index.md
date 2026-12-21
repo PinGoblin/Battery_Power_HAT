@@ -9,7 +9,7 @@ The library talks to two chips on the PinGoblin 2S Power HAT+ I²C bus:
 | BQ25798 | Charger, power path, measurements, ship mode | 0x6B |
 | STUSB4500 | USB-C PD controller | 0x28 |
 
-The 5.1 V output stage has no I²C connection, and nor do battery packs before Ver 1.3. The library works out their state from the charger's measurements and reports their faults with the source `inferred`. A PinGoblin Battery Pack DUAL or QUAD from Ver 1.3 has its own I²C monitor: Pass `pack_monitor=True` to read it as well (see [Battery Pack API](../battery/index.md#using-the-pack-monitor-with-the-hat)).
+The 5.1 V output stage has no I²C connection, and nor do batteries other than the PinGoblin packs. The library works out their state from the charger's measurements and reports their faults with the source `inferred`. The PinGoblin Battery Pack DUAL and QUAD have their own I²C monitor: Pass `pack_monitor=True` to read it as well (see [Battery Pack API](../battery/index.md#using-the-pack-monitor-with-the-hat)).
 
 The battery model, the I²C layer and the exception classes come from the battery library, [`pingoblin_battery`](../battery/index.md), which is installed with this one.
 
