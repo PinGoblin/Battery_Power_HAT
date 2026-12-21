@@ -1,11 +1,11 @@
-"""PinGoblin UPS Pack renders straight from the KiCad PCB (no Gerbers needed).
+"""PinGoblin Battery Pack DUAL / QUAD renders straight from the KiCad PCB (no Gerbers needed).
 
 python3 render_pack.py board.kicad_pcb out_prefix
   -> <prefix>-top.png      populated top view, labelled (what the customer sees)
      <prefix>-bottom.png   bottom view (board flipped), labelled test points
      <prefix>-3d.png       angled view, empty holders (packs ship without cells)
 
-Style matches gen/hat_render (UPS HAT+ manual images).
+Style matches gen/hat_render (2S Battery Power HAT+ manual images).
 """
 import math, sys, os, re
 import numpy as np
