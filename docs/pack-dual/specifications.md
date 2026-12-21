@@ -33,7 +33,8 @@
 | Cell holders BT1 and BT2 | Hold the cells. The + end of each holder is marked, and the − end has the spring. The holders face opposite ways |
 | SW1 | ON connects the output and runs the temperature monitor; OFF disconnects the output. ON and OFF are marked beside the switch |
 | J1 | XT30 female output socket. Keyed: The plug fits only one way round |
-| RT1 | Temperature sensor, under the heat pad between the holders |
+| RT1 | Temperature sensor between the cells |
+| Heat pad | Fitted between the cells |
 | Q1, Q2 | Protection switches: They disconnect the output when a cut-off operates |
 | D3, D4 | Red warning lights for cell 1 (BT1) and cell 2 (BT2): On when that cell is fitted backwards |
 | J2 | I²C monitor header: 1 GND, 2 VCC, 3 SDA, 4 SCL. The pinout is printed beside it. See [I²C monitor](i2c.md) |

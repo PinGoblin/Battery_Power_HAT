@@ -10,11 +10,10 @@
 
 1. Switch the pack OFF and disconnect it.
 2. Check every cell (see [Cell requirements](cells.md)): Between 3.0 V and 4.2 V. Cells in the same pair (BT1 and BT3, BT2 and BT4) must be within 0.1 V of each other.
-3. Check that each heat pad stands on its temperature sensor between the holders.
-4. Fit cell 1 in BT1, then its partner in BT3, matching the + marks.
-5. Fit cell 2 in BT2, then its partner in BT4. BT2 and BT4 face the other way.
+3. Fit cell 1 in BT1, then its partner in BT3, matching the + marks.
+4. Fit cell 2 in BT2, then its partner in BT4. BT2 and BT4 face the other way.
     The cells can go in in any order. If a red warning light comes on as you fit a cell (D3 for the cell 1 pair, D4 for the cell 2 pair), a cell in that pair is backwards: Take it out at once and fit it the right way round. The pair's resettable fuse protects the board and the cells meanwhile, and resets by itself within a few minutes.
-6. Switch the pack ON. Measure the output on the underside test points, TP5 (P+) to TP4 (P−): 6.0–8.4 V. If it reads 0 V, see [Troubleshooting](troubleshooting.md).
+5. Switch the pack ON. Measure the output on the underside test points, TP5 (P+) to TP4 (P−): 6.0–8.4 V. If it reads 0 V, see [Troubleshooting](troubleshooting.md).
 
 ![Pack with all four cells fitted and the switch ON](images/pack-quad-3d-cells.png)
 

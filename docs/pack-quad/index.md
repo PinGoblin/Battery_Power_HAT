@@ -25,7 +25,7 @@ The PinGoblin Battery Pack QUAD is a protected 2-cell (2S) lithium-ion battery b
 
 | Item | Included |
 | --- | --- |
-| PinGoblin Battery Pack QUAD board, with cell holders and heat pad fitted | ✓ |
+| PinGoblin Battery Pack QUAD board, with cell holders and heat pads fitted | ✓ |
 | XT30 male-to-female lead (18 AWG or thicker), to connect the pack to the PinGoblin 2S Power HAT+ J3 | ✗ |
 | 18650 cells (see [Cell requirements](cells.md)) | ✗ |
 | 4-way jumper lead for the I²C monitor | ✗ |
