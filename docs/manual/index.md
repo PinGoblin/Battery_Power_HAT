@@ -3,6 +3,7 @@
 *This manual covers board version 1.4*
 
 The PinGoblin 2S Power HAT+
+
 - Provides power (5.1 V up to 5 A) to a Raspberry Pi from a protected 2-cell (2S) lithium-ion battery pack or by USB-C
 - Charges the pack from a USB-C adapter
 - Seamlessly switches between USB-C and the battery supply
