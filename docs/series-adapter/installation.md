@@ -14,7 +14,7 @@
 ## 1. Prepare the packs
 
 1. Use packs of one type only: All PinGoblin Battery Pack DUAL, or all PinGoblin Battery Pack QUAD.
-2. Charge every pack fully on the PinGoblin 2S Battery Power HAT+ or a 2S charger.
+2. Charge every pack fully on the PinGoblin 2S Power HAT+ or a 2S charger.
 3. Switch every pack OFF.
 
 !!! danger "Mixed packs"
@@ -28,12 +28,12 @@
 4. Switch every pack ON. Each slot with a pack shows green.
 5. Switch the adapter ON. The output is live.
 
-!!! danger "PinGoblin 2S Battery Power HAT+"
-    **Never connect OUT to the PinGoblin 2S Battery Power HAT+.** The adapter supplies up to 25.2 V. The PinGoblin 2S Battery Power HAT+ accepts 8.4 V at most. Label the output lead with its voltage.
+!!! danger "PinGoblin 2S Power HAT+"
+    **Never connect OUT to the PinGoblin 2S Power HAT+.** The adapter supplies up to 25.2 V. The PinGoblin 2S Power HAT+ accepts 8.4 V at most. Label the output lead with its voltage.
 
 ## Charging
 
-Charge each pack separately on the PinGoblin 2S Battery Power HAT+ or a 2S charger. Never connect a charger or power supply to the adapter.
+Charge each pack separately on the PinGoblin 2S Power HAT+ or a 2S charger. Never connect a charger or power supply to the adapter.
 
 ## Other equipment
 

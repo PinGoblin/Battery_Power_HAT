@@ -4,10 +4,10 @@
     **[`ship_mode()`][power_hat.board.Power.ship_mode], [`shutdown_mode()`][power_hat.board.Power.shutdown_mode] and [`system_reset()`][power_hat.board.Power.system_reset] cut power to the Pi immediately, or after 10 s with `delay=True`.** A Pi that is still running can corrupt its SD card or SSD. Call them only after the Pi has shut down, as the [shutdown hook](power-off.md) does.
 
 !!! danger "USB-C controller NVM"
-    **`restore_pd_defaults(write_nvm=True)` and `STUSB4500.write_nvm()` reprogram the USB-C controller's NVM, which has limited write endurance.** The PinGoblin 2S Battery Power HAT+ leaves the factory programmed. Use `restore_pd_defaults()` without `write_nvm` to correct the settings until the next power cycle, and contact PinGoblin support if `PD_CONFIG_MISMATCH` returns after a restart.
+    **`restore_pd_defaults(write_nvm=True)` and `STUSB4500.write_nvm()` reprogram the USB-C controller's NVM, which has limited write endurance.** The PinGoblin 2S Power HAT+ leaves the factory programmed. Use `restore_pd_defaults()` without `write_nvm` to correct the settings until the next power cycle, and contact PinGoblin support if `PD_CONFIG_MISMATCH` returns after a restart.
 
 !!! danger "Driver-level settings"
-    **The `BQ25798` driver accepts values outside the PinGoblin 2S Battery Power HAT+ limits, and can over-charge the cells.** Set the charge voltage and charge current through the `Power` class, which keeps them within the limits below.
+    **The `BQ25798` driver accepts values outside the PinGoblin 2S Power HAT+ limits, and can over-charge the cells.** Set the charge voltage and charge current through the `Power` class, which keeps them within the limits below.
 
 ## Limits
 

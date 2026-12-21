@@ -1,4 +1,4 @@
-"""2S Battery Power HAT+ for Raspberry Pi: Python and MicroPython library.
+"""2S Power HAT+ for Raspberry Pi: Python and MicroPython library.
 
 The package re-exports everything most programs need, so `from power_hat import Power`
 is enough for normal use. The battery model, the I²C layer and the exception classes come

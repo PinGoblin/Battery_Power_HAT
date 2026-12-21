@@ -1,6 +1,6 @@
-"""PinGoblin 2S Battery Power HAT+ power logger: a complete example application (Raspberry Pi).
+"""PinGoblin 2S Power HAT+ power logger: a complete example application (Raspberry Pi).
 
-Uses the power_hat library for everything a project that depends on the PinGoblin 2S Battery Power HAT+
+Uses the power_hat library for everything a project that depends on the PinGoblin 2S Power HAT+
 needs:
 
 - Opens the board and reports a clear message if I2C or the board is missing.
@@ -35,7 +35,7 @@ def say(msg):
 
 
 def main(argv=None):
-    ap = argparse.ArgumentParser(description="PinGoblin 2S Battery Power HAT+ power logger")
+    ap = argparse.ArgumentParser(description="PinGoblin 2S Power HAT+ power logger")
     ap.add_argument("--pack", choices=["dual", "quad"], default="dual", help="Battery pack type (default dual)")
     ap.add_argument("--cell-mah", type=float, default=3000, help="rated capacity of one cell (default 3000)")
     ap.add_argument("--interval", type=float, default=10, help="seconds between CSV rows (default 10)")
@@ -51,7 +51,7 @@ def main(argv=None):
         try:
             from mock_board import mock_i2c, mock_power_cut
         except ImportError:
-            say("--mock needs examples/mock_board.py and tests/sim.py: run it from a copy of the Battery_Power_HAT repository")
+            say("--mock needs examples/mock_board.py and tests/sim.py: run it from a copy of the Power_HAT repository")
             return 2
         i2c = mock_i2c()
         folder = tempfile.mkdtemp(prefix="power-logger-")
@@ -73,7 +73,7 @@ def main(argv=None):
         say("I2C error: %s" % e)
         return 1
     except PowerError as e:
-        say("2S Battery Power HAT+ error: %s" % e)
+        say("2S Power HAT+ error: %s" % e)
         return 1
 
     # 2. React to faults as they appear and clear ----------------------------------------------
@@ -105,7 +105,7 @@ def main(argv=None):
                 mock_power_cut(i2c, n)
             s = hat.poll()
             if not s.charger_ok:
-                say("The board is not answering: check that the 2S Battery Power HAT+ is seated on the header")
+                say("The board is not answering: check that the 2S Power HAT+ is seated on the header")
             elif s.on_battery != on_battery:
                 if s.on_battery:
                     say("Mains lost: running on the pack (%s %% charge, %s h left)"

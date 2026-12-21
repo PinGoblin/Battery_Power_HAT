@@ -1,6 +1,6 @@
 # Installation
 
-The PinGoblin 2S Battery Power HAT+ library installs this library too. Install it on its own only for a pack without the HAT.
+The PinGoblin 2S Power HAT+ library installs this library too. Install it on its own only for a pack without the HAT.
 
 ## Raspberry Pi
 
@@ -14,7 +14,7 @@ The PinGoblin 2S Battery Power HAT+ library installs this library too. Install i
 3. Install the library:
 
     ```sh
-    sudo pip install --break-system-packages "git+https://github.com/PinGoblin/Battery_Power_HAT#subdirectory=battery"
+    sudo pip install --break-system-packages "git+https://github.com/PinGoblin/Power_HAT#subdirectory=battery"
     ```
 
 4. Check that the library can see the pack:
@@ -24,13 +24,13 @@ The PinGoblin 2S Battery Power HAT+ library installs this library too. Install i
     pingoblin-battery status --pack dual --cell-mah 3000
     ```
 
-Install either this library or the PinGoblin 2S Battery Power HAT+ library (`power-hat`), not both: `power-hat` already includes it.
+Install either this library or the PinGoblin 2S Power HAT+ library (`power-hat`), not both: `power-hat` already includes it.
 
 ## MicroPython
 
 === "Precompiled files (recommended)"
 
-    1. Download `pingoblin_battery-mpy-<version>.zip` from the [latest release](https://github.com/PinGoblin/Battery_Power_HAT/releases/latest) and unzip it.
+    1. Download `pingoblin_battery-mpy-<version>.zip` from the [latest release](https://github.com/PinGoblin/Power_HAT/releases/latest) and unzip it.
     2. Check that the `.mpy` version in `README.txt` in the zip matches your MicroPython firmware.
     3. Copy the folder to the board:
 
@@ -41,7 +41,7 @@ Install either this library or the PinGoblin 2S Battery Power HAT+ library (`pow
 === "Source files"
 
     ```sh
-    mpremote mip install github:PinGoblin/Battery_Power_HAT/battery/micropython
+    mpremote mip install github:PinGoblin/Power_HAT/battery/micropython
     ```
 
 ## Command-line tool

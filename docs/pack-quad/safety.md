@@ -14,7 +14,7 @@ Lithium-ion cells store a lot of energy. The pack's protection reduces the risks
 ## Use
 
 - Switch the pack OFF before fitting or removing cells, before connecting it, and for storage and transport.
-- Charge only with the PinGoblin 2S Battery Power HAT+ or a 2S lithium-ion charger (see [Installation](installation.md#other-equipment)), on a non-flammable surface, away from anything that can burn.
+- Charge only with the PinGoblin 2S Power HAT+ or a 2S lithium-ion charger (see [Installation](installation.md#other-equipment)), on a non-flammable surface, away from anything that can burn.
 - Do not cover the pack or seal it in a box without ventilation. Keep it out of direct sun and hot cars.
 - The pack is a bare board: Fit it inside an enclosure that keeps out metal objects and liquids.
 - Keep the pack away from children and pets. Do not open, crush, puncture or burn cells.

@@ -61,8 +61,8 @@ The Power Hat+ provides back-feed protection on the 5 V header pins. A Raspberry
 
 | Parameter | Conditions | Min | Typ | Max | Unit |
 | --- | --- | --- | --- | --- | --- |
-| PinGoblin 2S Battery Power HAT+ in ship mode (board off) | 8 V pack, Pi off |  | 11 | 20 | µA |
-| PinGoblin 2S Battery Power HAT+ running, no load | Output on, Pi disconnected, includes the 5 V LED |  | 3 |  | mA |
+| PinGoblin 2S Power HAT+ in ship mode (board off) | 8 V pack, Pi off |  | 11 | 20 | µA |
+| PinGoblin 2S Power HAT+ running, no load | Output on, Pi disconnected, includes the 5 V LED |  | 3 |  | mA |
 
 These figures are the Power HAT+'s drain only. Battery packs will have their own drain. Please refer to the documentation supplied with your battery pack.
 

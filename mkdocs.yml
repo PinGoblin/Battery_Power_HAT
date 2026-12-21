@@ -1,7 +1,7 @@
-site_name: PinGoblin 2S Battery Power HAT+
-site_description: User manuals and Python / MicroPython libraries for the PinGoblin 2S Battery Power HAT+ and the PinGoblin Battery Pack DUAL and QUAD for Raspberry Pi
-repo_url: https://github.com/PinGoblin/Battery_Power_HAT
-repo_name: PinGoblin/Battery_Power_HAT
+site_name: PinGoblin 2S Power HAT+
+site_description: User manuals and Python / MicroPython libraries for the PinGoblin 2S Power HAT+ and the PinGoblin Battery Pack DUAL and QUAD for Raspberry Pi
+repo_url: https://github.com/PinGoblin/Power_HAT
+repo_name: PinGoblin/Power_HAT
 edit_uri: edit/main/docs/
 copyright: Copyright &copy; 2026 PinGoblin. MIT licence.
 
@@ -28,7 +28,7 @@ theme:
 
 nav:
   - Home: index.md
-  - 2S Battery Power HAT+ User Manual:
+  - 2S Power HAT+ User Manual:
       - manual/index.md
       - Installation: manual/installation.md
       - Operation: manual/operation.md
@@ -42,7 +42,7 @@ nav:
       - Board overview: manual/board-overview.md
       - Shipping, storage and disposal: manual/shipping-storage.md
       - "Appendix A: Electrical characteristics": manual/appendix-a.md
-      - "Appendix B: 2S Battery Power HAT+ technical information": manual/appendix-b.md
+      - "Appendix B: 2S Power HAT+ technical information": manual/appendix-b.md
       - Glossary: manual/glossary.md
       - Battery requirements: manual/battery.md
       - Important safety information: manual/safety.md
@@ -75,7 +75,7 @@ nav:
       - Storage, transport and disposal: series-adapter/storage.md
       - Glossary: series-adapter/glossary.md
       - Important safety information: series-adapter/safety.md
-  - 2S Battery Power HAT+ API:
+  - 2S Power HAT+ API:
       - api/index.md
       - Guide:
           - Installation: api/guide/install.md

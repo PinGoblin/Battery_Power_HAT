@@ -70,7 +70,7 @@ class VersionTests(unittest.TestCase):
         with open(os.path.join(helpers.ROOT, "micropython", "package.json")) as f:
             pkg = json.load(f)
         self.assertEqual(pkg["deps"], [])
-        repo = "github:PinGoblin/Battery_Power_HAT/"
+        repo = "github:PinGoblin/Power_HAT/"
         for dest, src in pkg["urls"]:
             with self.subTest(dest=dest):
                 self.assertTrue(src.startswith(repo))

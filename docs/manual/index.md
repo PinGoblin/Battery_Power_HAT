@@ -15,7 +15,7 @@ Read more about our PinGoblin Battery Packs here: [PinGoblin Dual (2S1P) Battery
 !!! danger "Before you connect a battery pack"
     Read [Important safety information](safety.md).
 
-![PinGoblin 2S Battery Power HAT+, angled view of the top side](images/power-hat-3d.png)
+![PinGoblin 2S Power HAT+, angled view of the top side](images/power-hat-3d.png)
 
 *The PinGoblin Power HAT+ with USB-C Power Delivery input, Male XT30 connector to battery packs, and 40-pin Raspberry Pi header.*
 
@@ -33,7 +33,7 @@ Read more about our PinGoblin Battery Packs here: [PinGoblin Dual (2S1P) Battery
 - [Board overview](board-overview.md)
 - [Shipping, storage and disposal](shipping-storage.md)
 - [Appendix A: Electrical characteristics](appendix-a.md)
-- [Appendix B: PinGoblin 2S Battery Power HAT+ technical information](appendix-b.md)
+- [Appendix B: PinGoblin 2S Power HAT+ technical information](appendix-b.md)
 - [Glossary](glossary.md)
 - [Battery requirements](battery.md)
 - [Important safety information](safety.md)
