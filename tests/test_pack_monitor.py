@@ -1,4 +1,4 @@
-"""Power with the pack's own I²C monitor (PinGoblin Battery Pack Ver 1.3 and later)."""
+"""Power with the pack's own I²C monitor (PinGoblin Battery Pack DUAL and QUAD)."""
 
 import json
 import unittest

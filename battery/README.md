@@ -2,7 +2,7 @@
 
 Python and MicroPython library for the PinGoblin Battery Pack DUAL and QUAD.
 
-- Reads the pack's I²C monitor (pack Ver 1.3 and later): cell voltage, current and power.
+- Reads the pack's I²C monitor: cell voltage, current and power.
 - Works out state of charge, time to empty and time to full, and learns the cells' capacity.
 - Runs on a Raspberry Pi with no extra packages, and on MicroPython boards (Pico, ESP32).
 

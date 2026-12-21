@@ -2,7 +2,7 @@
 
 **Minimum connections:** 2 matched cells in the holders **(Required)**, and an XT30 male-to-female lead (18 AWG or thicker) from J1 to the PinGoblin 2S Battery Power HAT+ J3, or a 2S charger on J1 **(Required)**.
 
-![Top view of the pack: the + and − (spring) end of each holder, RT1 between the holders, SW1 and J1 on the right-hand edge](images/pack-dual-top.png)
+![Top view of the pack: the + and − (spring) end of each holder, RT1 between the holders, the warning lights D3 and D4 and the I²C header J2 on the left-hand edge, SW1 and J1 on the right-hand edge](images/pack-dual-top.png)
 
 *The holders face opposite ways: In BT2 (top) the + end is on the right; in BT1 (bottom) it is on the left. The − end of each holder has the spring.*
 
@@ -13,6 +13,7 @@
 3. Check that the heat pad is in place in the slot between the two holders, over the temperature sensor RT1.
 4. Fit cell 1 in BT1: Put the − end against the spring, push it in, and press the + end down into the holder, matching the + mark.
 5. Fit cell 2 in BT2 the same way. BT2 faces the other way.
+    If a red warning light comes on as you fit a cell (D3 for BT1, D4 for BT2), that cell is backwards: Take it out at once and fit it the right way round.
 6. Switch the pack ON. Measure the output on the underside test points, TP5 (P+) to TP4 (P−): 6.0–8.4 V. If it reads 0 V, see [Troubleshooting](troubleshooting.md).
 
 ![Pack with both cells fitted and the switch ON](images/pack-dual-3d-cells.png)
@@ -33,6 +34,10 @@
 5. Charge the pack fully before first use.
 
 To unplug the lead, pull on the plug, not the wire.
+
+## 3. Connect the I²C monitor (optional)
+
+To read the pack's voltage, current and power from a Raspberry Pi or a microcontroller, connect J2 to the host's I²C pins. See [I²C monitor](i2c.md).
 
 ## Other equipment
 

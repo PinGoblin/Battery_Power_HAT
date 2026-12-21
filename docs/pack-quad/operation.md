@@ -10,6 +10,23 @@
 
 Switching ON restores the output immediately.
 
+## Warning lights
+
+Each cell pair has a red warning light on the left-hand edge of the board: D3 for the cell 1 pair (BT1 and BT3) and D4 for the cell 2 pair (BT2 and BT4). "RED = Cell Backwards" is printed beside them.
+
+| Light | Meaning | Action |
+| --- | --- | --- |
+| Off | Normal | – |
+| Red | A cell in that pair is fitted backwards | Switch OFF, check both cells in the pair, take out the backwards one and fit it the right way round |
+
+The lights work whether the switch is ON or OFF.
+
+A backwards cell in a pair is connected straight across its partner. The pair's resettable fuse (F2 or F3) limits the current within seconds. The cells may get warm. Once the cell is out, the fuse cools and resets by itself within a few minutes: Nothing needs replacing.
+
+## I²C monitor
+
+The pack reports its voltage, current and power over I²C on J2. See [I²C monitor](i2c.md).
+
 ## Automatic cut-offs
 
 The pack switches off automatically in these cases. None of them damages the pack.

@@ -1,6 +1,6 @@
 """PinGoblin Battery Pack DUAL and QUAD: Python and MicroPython library.
 
-Reads a pack's I²C monitor (pack Ver 1.3 and later) and models its state of charge. The
+Reads a pack's I²C monitor and models its state of charge. The
 same library supplies the battery model and I²C layer used by the PinGoblin 2S Battery
 Power HAT+ library, `power_hat`.
 

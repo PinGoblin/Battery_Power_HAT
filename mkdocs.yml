@@ -50,6 +50,7 @@ nav:
       - pack-dual/index.md
       - Installation: pack-dual/installation.md
       - Operation: pack-dual/operation.md
+      - I²C monitor: pack-dual/i2c.md
       - Troubleshooting: pack-dual/troubleshooting.md
       - Specifications: pack-dual/specifications.md
       - Storage, transport and disposal: pack-dual/storage.md
@@ -60,6 +61,7 @@ nav:
       - pack-quad/index.md
       - Installation: pack-quad/installation.md
       - Operation: pack-quad/operation.md
+      - I²C monitor: pack-quad/i2c.md
       - Troubleshooting: pack-quad/troubleshooting.md
       - Specifications: pack-quad/specifications.md
       - Storage, transport and disposal: pack-quad/storage.md

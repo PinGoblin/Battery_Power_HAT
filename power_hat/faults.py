@@ -12,7 +12,7 @@ as a table.
 | `bus` | An I²C device did not answer. |
 | `inferred` | Worked out from measurements over time: a strong hint, not proof. |
 | `pi` | Read from the Raspberry Pi 5 firmware (`vcgencmd`). |
-| `pack` | Read from the battery pack's I²C monitor (pack Ver 1.3 and later, with `pack_monitor` set). |
+| `pack` | Read from the battery pack's I²C monitor (with `pack_monitor` set). |
 """
 
 INFO = 0

@@ -38,6 +38,6 @@ The PinGoblin 2S Power HAT+ can supply power to any Raspberry Pi from either a U
 
     ---
 
-    The `pingoblin_battery` library for the PinGoblin Battery Pack DUAL and QUAD I²C monitor (Ver 1.3 and later).
+    The `pingoblin_battery` library for the PinGoblin Battery Pack DUAL and QUAD I²C monitor.
 
 </div>

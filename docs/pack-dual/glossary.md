@@ -12,6 +12,9 @@
 | Cut-off | The pack switching itself off to protect the cells |
 | Fuse (F1) | A 10 A fuse in the positive path at the cells, on the underside; it opens on a fault the protection cannot clear |
 | Heat pad | The soft, heat-conducting strip between the holders that carries the cells' heat to RT1 |
+| I²C | A 2-wire data bus (SDA and SCL) used by the pack's monitor to report its readings to a Raspberry Pi or microcontroller |
+| I²C address | The number a host uses to reach one chip on the bus. Set by the switches SW2: 0x41 as supplied |
+| I²C monitor | The chip (an INA226) that measures the pack voltage and current, read through the header J2 |
 | LiFePO4 | Lithium iron phosphate: A 3.2 V cell chemistry that this pack does not support |
 | mAh, Ah | Capacity: The charge a cell or pack holds |
 | NMC, NCA | Lithium-ion cell chemistries, 3.6–3.7 V nominal, 4.2 V full, that this pack supports |
@@ -20,5 +23,6 @@
 | PinGoblin 2S Battery Power HAT+ | The Raspberry Pi battery backup board this pack is designed for |
 | Protected cell | A cell with its own protection circuit in its wrap. This pack needs unprotected cells, because it provides the protection |
 | Short circuit | A direct connection between + and −; the pack switches off within 0.4 ms |
+| Warning light | The red lights D3 and D4: Each comes on if its cell is fitted backwards |
 | Wh | Energy: Capacity (Ah) × voltage (V) |
 | XT30 | The keyed 2-pin battery connector: The female socket J1 on the pack and the male J3 on the PinGoblin 2S Battery Power HAT+, joined by a male-to-female lead |

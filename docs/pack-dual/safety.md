@@ -4,11 +4,12 @@ Lithium-ion cells store a lot of energy. The pack's protection reduces the risks
 
 ## Actions that cause damage
 
-- **Do not fit a cell the wrong way round: It can damage the board and the cell.**
+- **Do not leave a cell in backwards: If a red warning light (D3 or D4) comes on, switch OFF and take that cell out at once.**
 - **Do not short the cells, the test points, the J1 socket or the lead's XT30 contacts.**
 - **Do not charge below 0 °C or above 45 °C: The pack does not block cold charging, and charging a frozen cell damages it permanently.**
 - **Do not fit damaged, dented, swollen or leaking cells, or cells with torn wraps.**
 - **Do not bridge or replace the fuse: It is soldered to the board and is not user-serviceable. Contact PinGoblin support.**
+- **Do not connect J2 pin 2 (VCC) to 5 V on a Raspberry Pi: It sets the I²C voltage, and 5 V can damage the Pi.**
 - **Do not lever the cell holders or pull them off the board: They are bonded and soldered in place.**
 
 ## Use

@@ -1,6 +1,6 @@
 """This module reads a PinGoblin Battery Pack DUAL or QUAD over I²C.
 
-Packs from Ver 1.3 have an INA226 monitor on a 4-pin header (GND, VCC, SDA, SCL). It
+The packs have an INA226 monitor on a 4-pin header (GND, VCC, SDA, SCL). It
 measures the cell voltage and the pack current; [`Pack`][pingoblin_battery.pack.Pack] turns
 those into state of charge, time to empty and time to full with a
 [`BatteryMonitor`][pingoblin_battery.monitor.BatteryMonitor].

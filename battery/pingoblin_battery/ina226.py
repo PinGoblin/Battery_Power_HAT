@@ -1,6 +1,6 @@
 """This module drives the TI INA226 current and voltage monitor.
 
-The PinGoblin Battery Pack DUAL and QUAD (Ver 1.3 and later) carry an INA226 with a
+The PinGoblin Battery Pack DUAL and QUAD carry an INA226 with a
 5 mΩ shunt on the cell side of the fuse. Most programs use
 [`Pack`][pingoblin_battery.pack.Pack], which wraps this driver.
 """

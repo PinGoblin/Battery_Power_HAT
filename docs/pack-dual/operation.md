@@ -12,6 +12,21 @@ SW1 is the slide switch on the right-hand edge, next to J1. ON and OFF are marke
 
 Switching ON restores the output immediately. After a temperature cut-off, the pack recovers automatically.
 
+## Warning lights
+
+Each cell has a red warning light on the left-hand edge of the board: D3 for cell 1 (BT1) and D4 for cell 2 (BT2). "RED = Cell Backwards" is printed beside them.
+
+| Light | Meaning | Action |
+| --- | --- | --- |
+| Off | Normal | – |
+| Red | That cell is fitted backwards | Switch OFF, take the cell out at once and fit it the right way round |
+
+The lights work whether the switch is ON or OFF. A backwards cell keeps the pack's output off.
+
+## I²C monitor
+
+The pack reports its voltage, current and power over I²C on J2. See [I²C monitor](i2c.md).
+
 ## Automatic cut-offs
 
 The pack switches off automatically in these cases. None of them damages the pack.
