@@ -1,6 +1,6 @@
-# Appendix B: PinGoblin 2S Battery Power HAT+ technical information
+# Appendix B: PinGoblin 2S Power HAT+ technical information
 
-Ratings of the PinGoblin 2S Battery Power HAT+. Ranges are worst case over component tolerances. Typical values are in the notes. [Appendix A](appendix-a.md) gives the full electrical characteristics and their conditions.
+Specifications for the PinGoblin 2S Power HAT+. Ranges are worst case over component tolerances. Typical values are in the notes. [Appendix A](appendix-a.md) gives the full electrical characteristics and their conditions.
 
 | Parameter | Value or range | Notes |
 | --- | --- | --- |

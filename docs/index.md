@@ -1,14 +1,14 @@
-# PinGoblin 2S Battery Power HAT+
+# PinGoblin 2S Power HAT+
 
-The PinGoblin 2S Battery Power HAT+ powers a Raspberry Pi from a 2-cell (2S) lithium-ion battery pack and charges the pack from a USB-C adapter. This site contains the documentation for the board, the battery packs, the series adapter and the software.
+The PinGoblin 2S Power HAT+ powers a Raspberry Pi from a 2-cell (2S) lithium-ion battery pack and charges the pack from a USB-C adapter. This site contains the documentation for the board, the battery packs, the series adapter and the software.
 
 <div class="grid cards" markdown>
 
--   **[2S Battery Power HAT+ User Manual](manual/index.md)**
+-   **[2S Power HAT+ User Manual](manual/index.md)**
 
     ---
 
-    Installing and using the PinGoblin 2S Battery Power HAT+.
+    Installing and using the PinGoblin 2S Power HAT+.
 
 -   **[Dual Battery Pack User Manual](pack-dual/index.md)**
 

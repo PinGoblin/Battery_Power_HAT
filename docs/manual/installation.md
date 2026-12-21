@@ -2,7 +2,7 @@
 
 You need Raspberry Pi OS Bookworm or later, an internet connection, and a USB-C PD adapter that offers 9 V or 15 V at 3 A (see [Power sources](power-sources.md)).
 
-**Minimum connections:** The PinGoblin 2S Battery Power HAT+ on the Pi's 40-pin header, a battery pack on J3 (PinGoblin Battery Pack: through an XT30 male-to-female lead, 18 AWG or thicker), and the USB-C adapter in J1.
+**Minimum connections:** The PinGoblin 2S Power HAT+ on the Pi's 40-pin header, a battery pack on J3 (PinGoblin Battery Pack: through an XT30 male-to-female lead, 18 AWG or thicker), and the USB-C adapter in J1.
 
 | Connection | Status |
 | --- | --- |
@@ -65,7 +65,7 @@ sudo reboot
 | `power-hat status` | A report with the battery voltage and charge, and `Faults : none` |
 | `systemctl status power-hat` | `active (running)` |
 
-If either check fails, see [Troubleshooting](troubleshooting.md).
+See [Troubleshooting](troubleshooting.md) if either check fails.
 
 ## Changing, updating and removing the software
 
@@ -93,4 +93,4 @@ print(s.fault_codes())
 print(hat.report(s))
 ```
 
-The program prints the battery voltage (V), battery current (A), charge (%), the power source, the fault codes and a full report. See the [2S Battery Power HAT+ API](../api/index.md) for every reading, and the [Complete example](../api/guide/example.md) for a program that logs readings and responds to power loss.
+This example program displays the battery voltage (V), battery current (A), charge (%), power source, fault codes and provides a full report. See the [2S Battery Power HAT+ API](../api/index.md), and the [Complete example](../api/guide/example.md) for more information.

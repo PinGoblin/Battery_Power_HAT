@@ -2,10 +2,10 @@
 
 Lithium-ion battery packs store a lot of energy. Misuse can cause fire, burns or explosion. Read and follow these instructions, and the safety information that came with your battery pack.
 
-## Actions that cause damage
+## Actions that may cause damage or destroy the Power HAT+
 
-- **Do not connect a LiFePO4 (3.2 V per cell) pack: The board over-charges it.**
-- **Do not connect a pack wired backwards: The board has no reverse-polarity protection, and the pack damages it.**
+- **Do not connect a LiFePO4 (3.2 V per cell) pack: Only use Lithium-ion cells. The Power HAT+ will overcharge LiFePO4 cells.**
+- **Do not connect a pack wired backwards: This will destroy the Power HAT+.**
 - **Do not connect a pack without its own protection circuit: The board has no cell protection.**
 - **Do not short the XT30 contacts on the board or the pack.**
 - **Do not charge below 0 °C or above 45 °C: Charging a cold lithium-ion cell permanently damages it.**
@@ -14,7 +14,7 @@ Lithium-ion battery packs store a lot of energy. Misuse can cause fire, burns or
 ## Battery pack
 
 - Use only 2S lithium-ion packs that meet [Battery requirements](battery.md). Never use a pack that is swollen, dented, leaking or hot.
-- The board does not measure the battery temperature. Charge only between 0 °C and 45 °C. Keep the pack out of direct sunlight and away from heat sources, including the board.
+- Normal use is between 0 °C and 45 °C. Keep the pack out of direct sunlight and away from heat sources, including the board.
 - Do not leave a charging pack near flammable materials.
 
 ## Board
@@ -28,7 +28,7 @@ Lithium-ion battery packs store a lot of energy. Misuse can cause fire, burns or
 
 ## Intended use
 
-The PinGoblin 2S Battery Power HAT+ is a power accessory for a Raspberry Pi in indoor, non-critical applications. Do not use it in medical, life-support or safety-critical equipment.
+The PinGoblin 2S Power HAT+ is a power accessory for a Raspberry Pi in indoor, non-critical applications. Do not use it in medical, life-support or safety-critical equipment.
 
 ## In an emergency
 

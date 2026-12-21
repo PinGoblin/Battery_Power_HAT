@@ -21,10 +21,6 @@ The Raspberry Pi monitors and controls the board over I²C. Install the `power-h
 !!! danger "Unplugging the pack"
     **Do not unplug the pack from J3 while the Pi runs on battery.** The Pi loses power at once, which can corrupt its SD card or SSD. With the adapter connected, unplugging the pack is safe.
 
-## Pack protection cut-off
-
-If the pack's protection switches the pack off, for example after a deep discharge, connect the adapter. The pack switches on again when it accepts charge. Without the adapter, the Pi loses power without a clean shutdown.
-
 ## Temperature limits
 
 | Condition | Min | Max | Notes |
@@ -47,4 +43,4 @@ The shutdown hook (installed with the service) runs at the end of every power-of
 | No adapter | Ship mode: The board switches off. |
 | Adapter connected, low-battery shutdown | Power-cycles the Pi, so it starts again on mains. |
 | Adapter connected, normal shutdown | Nothing: The Pi halts and the board stays on. |
-| Reboot | Nothing. |
+| RPI reboot | No change to power. Services restart automatically if installed. |

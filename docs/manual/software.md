@@ -1,6 +1,6 @@
 # Software
 
-The `power_hat` library and the `power-hat` service run on the Raspberry Pi. See [Installation](installation.md) to install them, and the [2S Battery Power HAT+ API](../api/index.md) for the library reference.
+The `power_hat` library and the `power-hat` service run on the Raspberry Pi. See [Installation](installation.md) to install them, and the [2S Power HAT+ API](../api/index.md) for the library reference.
 
 ## Service functions
 

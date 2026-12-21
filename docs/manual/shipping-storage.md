@@ -1,8 +1,6 @@
 # Shipping, storage and disposal
 
-## As supplied
-
-The board ships without a battery, in an anti-static bag. It is not dangerous goods and can be sent by standard post or air freight.
+Refer to [What's In The Box](in-the-box.md) for shipping box contents.
 
 ## Shipping with a battery pack
 

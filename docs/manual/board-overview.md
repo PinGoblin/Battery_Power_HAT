@@ -3,7 +3,7 @@
 
 ![PinGoblin 2S Battery Power HAT+ top view with labelled connectors, controls and key components](images/power-hat-top.png)
 
-*The 40-pin header J2 is fitted underneath; only its pins show on top.*
+*The Power HAT+ may sit above or below the Raspberry Pi. The middle standoff rows allow for smaller form factors such as the Raspberry Pi Zero 2 W.*
 
 ## Connectors, controls and indicators
 
@@ -18,6 +18,4 @@
 | VBUS, PMID, SYS, BAT, 5V1, GND, EE_WP | Test pads | For service measurements only. |
 
 !!! danger "Battery packs on J3"
-    **The board has no reverse-polarity protection. A pack wired backwards damages it.** Check that the pack and any lead are wired + to pad 2 before connecting. With the PinGoblin Battery Pack, use an XT30 lead wired red to + at both ends.
-
-To unplug the pack, pull on the XT30 plug, not the wires.
+    **Ensure third-party battery packs match the polarity of the Male XT30 connector (J3): Reversed battery packs will destroy the Power HAT+.**

@@ -1,6 +1,6 @@
 # Appendix A: Electrical characteristics
 
-These limits apply to the PinGoblin 2S Battery Power HAT+ Ver 1.4 over 0–45 °C ambient, unless the Conditions column says otherwise. Typical values are at 25 °C with an 8.0 V pack. Minimum and maximum values combine the component datasheet limits with the board's 1 % resistor values.
+These limits apply to the PinGoblin 2S Power HAT+ Ver 1.4 under normal operating conditions (0–45 °C ambient) unless otherwise stated. Typical values were measured at 25 °C with a PinGoblin Quad Battery Pack at 8.0 V.
 
 ## A.1 USB-C input
 
@@ -37,7 +37,7 @@ Charge current is reduced automatically when the input current limit is reached,
 | Pack voltage range | 2S lithium-ion | 6.0 | 7.2 | 8.4 | V |
 | Battery current at full output | 5 A output, 6.0 V pack |  | 4.7 |  | A |
 
-The board has no cell protection: The pack must have its own protection circuit.
+The Power Hat+ does not provide battery cell protection: Use protected battery packs such as the PinGoblin Dual / Quad Battery Pack.
 
 ## A.4 5 V output (header pins 2 and 4)
 
@@ -55,7 +55,7 @@ The board has no cell protection: The pack must have its own protection circuit.
 | Converter switching frequency | Fixed, set by a 100 kΩ RT resistor | 400 | 480 | 560 | kHz |
 | Converter thermal shutdown | Converter die temperature, 10 °C hysteresis | 160 |  | 175 | °C |
 
-The output switch-on and switch-off limits include the converter's enable-threshold tolerance and the 1 % divider resistors. On the adapter the charger holds the system rail at 7.12 V or more, even with the pack flat or removed, so the output always starts. Current cannot flow back into the board from the header 5 V pins, so a Raspberry Pi running from its own supply cannot back-feed the board's 5 V output.
+The Power Hat+ provides back-feed protection on the 5 V header pins. A Raspberry Pi running from its own supply cannot back-feed into the Power Hat+ via the 5 V output pin.
 
 ## A.5 Battery drain
 
@@ -64,7 +64,7 @@ The output switch-on and switch-off limits include the converter's enable-thresh
 | PinGoblin 2S Battery Power HAT+ in ship mode (board off) | 8 V pack, Pi off |  | 11 | 20 | µA |
 | PinGoblin 2S Battery Power HAT+ running, no load | Output on, Pi disconnected, includes the 5 V LED |  | 3 |  | mA |
 
-These figures are the board's drain only. The pack's own drain is in its documentation.
+These figures are the Power HAT+'s drain only. Battery packs will have their own drain. Please refer to the documentation supplied with your battery pack.
 
 ## A.6 Interfaces and environment
 

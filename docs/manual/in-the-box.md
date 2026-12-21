@@ -2,7 +2,7 @@
 
 | Item | Included |
 | --- | --- |
-| PinGoblin 2S Battery Power HAT+ board, with the 40-pin stacking header fitted | ✓ |
+| PinGoblin 2S Power HAT+ board, with the 40-pin stacking header fitted | ✓ |
 | Quick-start card, with a link to this manual and the software | ✓ |
 | Battery pack: PinGoblin Battery Pack DUAL or QUAD, or another pack that meets [Battery requirements](battery.md) | ✗ |
 | XT30 male-to-female lead (18 AWG or thicker), to connect a PinGoblin Battery Pack to J3 | ✗ |

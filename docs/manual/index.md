@@ -1,15 +1,22 @@
-# PinGoblin 2S Battery Power HAT+ User Manual
+# PinGoblin 2S Power HAT+ User Manual
 
-The PinGoblin 2S Battery Power HAT+ powers a Raspberry Pi from a 2-cell (2S) lithium-ion battery pack, charges the pack from a USB-C adapter, and switches between the adapter and the pack without interrupting the output. It supplies the Pi through the 40-pin header at 5.1 V, up to 5 A.
+*This manual covers board version 1.4*
 
-This manual covers board version 1.4. Any 2S lithium-ion pack with its own protection circuit and an XT30 female connector can be used. The PinGoblin Battery Pack is officially supported and has its own manuals: [DUAL](../pack-dual/index.md) and [QUAD](../pack-quad/index.md).
+The PinGoblin 2S Power HAT+
+- Provides power (5.1 V up to 5 A) to a Raspberry Pi from a protected 2-cell (2S) lithium-ion battery pack or by USB-C
+- Charges the pack from a USB-C adapter
+- Seamlessly switches between USB-C and the battery supply
+- Provides a standard Rasberry Pi 40-pin header
+- Any protected 2S lithium-ion pack with a female XT30 connector can be used (PinGoblin DUAL or QUAD Battery Packs are recommended)
+
+Read more about our PinGoblin Battery Packs here: [PinGoblin Dual (2S1P) Battery Pack](../pack-dual/index.md) and [PinGoblin Quad (2S2P) Battery Pack](../pack-quad/index.md).
 
 !!! danger "Before you connect a battery pack"
     Read [Important safety information](safety.md).
 
 ![PinGoblin 2S Battery Power HAT+, angled view of the top side](images/power-hat-3d.png)
 
-*The USB-C input is on the left edge, the 40-pin header pins come through along the top edge, and the yellow XT30 battery connector J3 is on the bottom edge.*
+*The PinGoblin Power HAT+ with USB-C Power Delivery input, Male XT30 connector to battery packs, and 40-pin Raspberry Pi header.*
 
 ## Contents
 

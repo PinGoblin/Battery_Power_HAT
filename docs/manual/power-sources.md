@@ -2,7 +2,7 @@
 
 **Use a USB-C PD adapter that offers 9 V or 15 V at 3 A (27 W or more).** A 15 V, 3 A (45 W) adapter runs the Pi at its full 5 A and charges the pack at the same time. The official Raspberry Pi 27 W USB-C power supply runs the board at 9 V, 3 A.
 
-The output is 5.1 V from every source. The source sets the maximum power available to the Pi.
+The Power HAT+ output will always be 5.1 V regardless of the USB-C adapter used. The source sets the maximum power available to the Pi.
 
 ## Adapter power
 

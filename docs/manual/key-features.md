@@ -4,7 +4,7 @@
 | --- | --- |
 | Output | 5.1 V, 5 A continuous, through the 40-pin header. |
 | USB-C input | USB Power Delivery: 5 V, 9 V or 15 V, up to 3 A (45 W). |
-| Switchover | The battery takes over without interruption when the input power is removed. |
+| Switchover | Seamless switchover. The battery takes over without interruption when the input power is removed. |
 | Battery | Any 2S lithium-ion pack with its own protection circuit and an XT30 female plug, connected to J3. Officially supported: PinGoblin Battery Pack DUAL and QUAD. |
 | Charging | To 8.2 V (4.1 V per cell) with the software installed. Charge current 1.5 A or 2.0 A, set for the pack. Built-in charge safety timer and temperature regulation. |
 | Low-battery cut-off | The output switches off at 2.8 V per cell, with or without the software running. |
