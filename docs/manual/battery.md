@@ -1,6 +1,6 @@
 # Battery requirements
 
-The board accepts any 2S lithium-ion pack that meets these requirements. The PinGoblin Battery Pack is the officially supported and recommended pack for use with the Power HAT+. See the [PinGoblin Battery Pack DUAL](../pack-dual/index.md) and [PinGoblin Battery Pack QUAD](../pack-quad/index.md) manuals for choosing and fitting cells.
+The PinGoblin Battery Pack is the officially supported and recommended pack for use with the Power HAT+, however, the Power HAT+ will accept any 2S lithium-ion pack that meets the below requirements. See the [PinGoblin Battery Pack DUAL](../pack-dual/index.md) and [PinGoblin Battery Pack QUAD](../pack-quad/index.md) manuals for choosing and fitting cells.
 
 | Requirement | Detail |
 | --- | --- |

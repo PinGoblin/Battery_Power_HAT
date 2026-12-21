@@ -1,15 +1,15 @@
 # PinGoblin Battery Pack DUAL User Manual
 
-The PinGoblin Battery Pack DUAL is a protected 2-cell (2S) lithium-ion battery board for 2 × 18650 cells (2S1P). It powers the PinGoblin 2S Battery Power HAT+ or any equipment that takes a 2S lithium-ion battery on an XT30 connector. Cell protection, balancing, a fuse and a temperature cut-off are built in.
+*This manual covers board version 1.2, marked "Ver 1.2 (2026)"*
 
-This manual covers board version 1.2, marked "Ver 1.2 (2026)" on the underside.
+The PinGoblin Battery Pack DUAL is a protected 2-cell (2S) lithium-ion battery board for 2 × 18650 cells (2S1P). It powers the PinGoblin 2S Battery Power HAT+ or any equipment that takes a 2S lithium-ion battery on an XT30 connector. Cell protection, balancing, a fuse and a temperature cut-off are built in.
 
 !!! danger "Before you fit cells"
     Read [Important safety information](safety.md).
 
 ![PinGoblin Battery Pack DUAL, angled view with the cell holders empty](images/pack-dual-3d.png)
 
-*The two cell holders face opposite ways. The on/off switch SW1 and the yellow XT30 output socket J1 are on the right-hand edge.*
+*The PinGoblin Dual (2S1P) Protected Battery Pack.*
 
 | Feature | Detail |
 | --- | --- |

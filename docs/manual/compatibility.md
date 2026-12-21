@@ -8,7 +8,7 @@ The PinGoblin 2S Power HAT+ fits any Raspberry Pi with the standard 40-pin heade
 | Raspberry Pi 4 Model B | ✓ | Full output up to 5A. Older firmware may not read the HAT+ ID; this does not affect operation. |
 | Raspberry Pi 3 Model B / B+ | ✓ | Full output up to 5A. Older firmware may not read the HAT+ ID; this does not affect operation. |
 | Raspberry Pi Zero 2 W / Zero W | ✓ | Full output up to 5A. Fit the Zero above the Power HAT+ using the top/middle standoff rows. |
-| Raspberry Pi 400 / 500, Compute Modules | ✗ | Full output up to 5A. As the RPI400/500 does not have a standard 40-pin HAT header  manually connect 5.1V, SDA, SCL and GND between the RPI400/500 and the Power HAT+. |
+| Raspberry Pi 400 / 500, Compute Modules | ✓ | Full output up to 5A. As the RPI400/500 does not have a standard 40-pin HAT header  manually connect 5.1V, SDA, SCL and GND between the RPI400/500 and the Power HAT+. |
 
 **Operating system:** Raspberry Pi OS Bookworm or later.
 
