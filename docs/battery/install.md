@@ -1,6 +1,6 @@
 # Installation
 
-The PinGoblin 2S Power HAT+ library installs this library too. Install it on its own only for a pack without the HAT.
+The PinGoblin 2S Power HAT+ library installs this library. Install this library when a PinGoblin Dual or Quad Battery Pack is being used without the HAT.
 
 ## Raspberry Pi
 

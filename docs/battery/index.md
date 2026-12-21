@@ -1,8 +1,8 @@
 # PinGoblin Battery Pack Library
 
-The `pingoblin_battery` library reads the I²C monitor on the PinGoblin Battery Pack DUAL and QUAD and works out the pack's state of charge, time to empty and time to full. The same code runs on a Raspberry Pi (Python 3.7 or later) and on MicroPython boards such as the Raspberry Pi Pico and ESP32. It needs no third-party packages.
+The `pingoblin_battery` library reads the I²C monitor on the PinGoblin Battery Pack DUAL and QUAD and works out the pack's state of charge, time to empty and time to full charge. The code runs on a Raspberry Pi (Python 3.7 or later) and on MicroPython boards such as the Raspberry Pi Pico and ESP32.
 
-A pack with a monitor works on its own, with any of these hosts: It does not need the PinGoblin 2S Power HAT+. With the HAT, the [`power_hat`](../api/index.md) library can read the pack's monitor too: See [Using the pack monitor with the HAT](#using-the-pack-monitor-with-the-hat).
+When a PinGoblin Dual or Quad Battery Pack is paired with the PinGoblin Power HAT+, the [`power_hat`](../api/index.md) library can read the pack's monitoring: See [Using the pack monitor with the HAT+](#using-the-pack-monitor-with-the-hat).
 
 ## What the monitor measures
 
@@ -43,8 +43,6 @@ Two switches on the underside of the pack set the address. Up to four packs can 
 | ON | OFF | 0x40 |
 | OFF | ON | 0x45 |
 | ON | ON | 0x44 |
-
-Some other chips use these addresses: 0x40 (Si7021, HTU21D, PCA9685) and 0x44/0x45 (SHT3x, SHT4x). The library checks the chip's ID, so it never mistakes such a chip for a pack, but two chips at one address cannot work: Set the pack to a free address.
 
 !!! note "Packs in series"
     Packs connected in series through the PinGoblin 2S to 6S Battery Pack Series Adapter cannot share an I²C bus, because each pack's ground is at a different voltage. Read packs one at a time, or only when they are not connected in series.

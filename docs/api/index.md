@@ -1,15 +1,15 @@
 # PinGoblin 2S Power HAT+ Library
 
-The `power_hat` library reads and controls everything the PinGoblin 2S Power HAT+ can measure, control or report. The same code runs on a Raspberry Pi (Python 3.7 or later) and on MicroPython boards such as the Raspberry Pi Pico and ESP32. It needs no third-party packages.
+The `power_hat` Python library controls the PinGoblin Power HAT+. This library works both on a Raspberry Pi (Python 3.7 or later) and on MicroPython boards such as the Raspberry Pi Pico and ESP32. It needs no third-party packages.
 
-The library talks to two chips on the PinGoblin 2S Power HAT+ I²C bus:
+The library communicates with two chips on the PinGoblin 2S Power HAT+ I²C bus:
 
 | Chip | Function | Address |
 |---|---|---|
 | BQ25798 | Charger, power path, measurements, ship mode | 0x6B |
 | STUSB4500 | USB-C PD controller | 0x28 |
 
-The 5.1 V output stage has no I²C connection, and nor do batteries other than the PinGoblin packs. The library works out their state from the charger's measurements and reports their faults with the source `inferred`. The PinGoblin Battery Pack DUAL and QUAD have their own I²C monitor: Pass `pack_monitor=True` to read it as well (see [Battery Pack API](../battery/index.md#using-the-pack-monitor-with-the-hat)).
+Some readings (such as the 5.1 output stage, or a connected battery pack without an I2C connection) are inferred from the charger's measurements. Faults arising from inferred data are reported with a `inferred` flag. The PinGoblin Battery Pack DUAL and QUAD have their own I²C monitor: Pass `pack_monitor=True` to read it as well (see [Battery Pack API](../battery/index.md#using-the-pack-monitor-with-the-hat)).
 
 The battery model, the I²C layer and the exception classes come from the battery library, [`pingoblin_battery`](../battery/index.md), which is installed with this one.
 

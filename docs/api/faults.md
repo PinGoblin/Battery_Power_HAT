@@ -1,7 +1,5 @@
 # Fault codes
 
-Every fault the library reports, with what to do. [`CATALOGUE`][power_hat.faults.CATALOGUE] holds the same list.
-
 | Severity | Meaning |
 |---|---|
 | `critical` | Act now. |

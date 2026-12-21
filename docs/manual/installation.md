@@ -44,7 +44,7 @@ The service shuts the Pi down at 5 % charge, then switches the board off. Replac
 === "4 cells (2S2P), such as the PinGoblin Battery Pack QUAD"
 
     ```bash
-    sudo power-hat install --pack quad --cell-mah 3000
+    sudo power-hat install --pack quad --cell-mah 6000
     ```
 
 For other packs, use `--pack quad` for 4 cells or more.

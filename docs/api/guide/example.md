@@ -1,6 +1,6 @@
 # Complete example: Power logger
 
-`examples/power_logger.py` is a complete application built on the library. Use it as the starting point for your own project. It does everything a program that depends on the PinGoblin 2S Power HAT+ needs:
+`examples/power_logger.py` is a complete application built with the library. This code does the following actions and can be adapted for your own needs:
 
 | Part | Description |
 |---|---|
