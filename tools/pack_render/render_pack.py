@@ -434,12 +434,6 @@ def part_boxes(bd, side, sw_pos='OFF'):
             else: out.append((ref, cx - 0.75, cy + off - 0.8, cx + 0.75, cy + off + 0.8, 3.5, 5.0, (40, 40, 42), 'knob'))
         elif p == 'R' or p == 'RT':
             cap = 0.32 * Lg / 2; body(cap, 0.45, BLACK); ends(cap, 0.5)
-            if p == 'RT':   # hand-fitted heat pad (t-Global TG-A3500, yellow silicone) standing on the NTC in the slot
-                cx, cy = (x0 + x1) / 2, (y0 + y1) / 2
-                hb = [fab_bbox(bd, f) for f in bd.fps if f['ref'].startswith('BT') and f['side'] == side]
-                above = max([q[3] for q in hb if q and q[3] <= cy] or [cy - 1.5])
-                below = min([q[1] for q in hb if q and q[1] >= cy] or [cy + 1.5])
-                out.append((ref + '_PAD', cx - 1.8, above + 0.05, cx + 1.8, below - 0.05, 0.5, 10.0, HEATPAD, 'body'))
         elif p == 'C':
             cap = 0.25 * Lg / 2; body(cap, 0.8, TAN); ends(cap, 0.8)
         elif p == 'F':
@@ -455,6 +449,11 @@ def part_boxes(bd, side, sw_pos='OFF'):
                     out.append((ref, pd['x'] - 0.32, pd['y'] - 0.32, pd['x'] + 0.32, pd['y'] + 0.32, 2.5, 8.5, GOLD, 'pin'))
         elif p in ('U', 'Q'):
             out.append((ref, x0, y0, x1, y1, 0, 1.5 if 'SOIC' in fp['node'][1] else 0.9, BLACK, 'ic'))
+    # hand-fitted heat pads (t-Global TG-A3500, yellow silicone): one strip lengthwise in every slot between holders
+    hb = sorted([fab_bbox(bd, f) for f in bd.fps if f['ref'].startswith('BT') and f['side'] == side and fab_bbox(bd, f)], key=lambda q: q[1])
+    for i, (a_, b_) in enumerate(zip(hb, hb[1:])):
+        if 0 < b_[1] - a_[3] < 6:
+            out.append((f'PAD{i + 1}', max(a_[0], b_[0]) + 1.0, a_[3] + 0.05, min(a_[2], b_[2]) - 1.0, b_[1] - 0.05, 0.5, 10.0, HEATPAD, 'body'))
     return out
 
 def pin1_map(bd):
