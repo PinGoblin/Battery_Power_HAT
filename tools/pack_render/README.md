@@ -11,4 +11,4 @@ python3 labels.py out          # writes out/pack-{dual,quad}-{top,bottom,3d,3d-c
 
 Needs Python 3 with Pillow and NumPy. The label text and leader positions are in `labels.py`; move a label there if its leader crosses silkscreen after a layout change.
 
-The QUAD images in this commit come from the planned Ver 1.2 layout (QUAD hand edits applied to a copy). Re-run once the QUAD board file is updated.
+The images in the docs come from the Ver 1.2 (Rev B) board files of 21 Dec 2026.
