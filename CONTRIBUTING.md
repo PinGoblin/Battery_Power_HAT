@@ -86,7 +86,7 @@ The same modules run on CPython 3.7 or later and on MicroPython 1.20 or later.
 ### Faults
 
 - Add a new fault to the catalogue in `power_hat/faults.py`, with its severity, source, meaning and action.
-- Regenerate the fault code page with `python3 tools/gen_faults_md.py`. The tests fail if `docs/api/faults.md` is out of date.
+- `docs/api/faults.md` is edited by hand. `python3 tools/gen_faults_md.py` can draft a fresh table from the catalogue if you want one; nothing checks it.
 - Add a test that raises the fault and a test that clears it.
 
 ### Examples
