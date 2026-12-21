@@ -9,7 +9,7 @@ import helpers
 from power_hat import faults
 from power_hat.faults import CATALOGUE, CRITICAL, INFO, SEVERITY_NAMES, WARNING, Fault
 
-SOURCES = {"charger", "pd", "bus", "inferred", "pi"}
+SOURCES = {"charger", "pd", "bus", "inferred", "pi", "pack"}
 
 
 def _source(name):
@@ -37,7 +37,7 @@ class CatalogueTests(unittest.TestCase):
                     self.assertTrue(adv, "warnings and critical faults need advice")
 
     def test_prefix_matches_source(self):
-        prefixes = {"BUS_": {"bus"}, "CHG_": {"charger"}, "PD_": {"pd"}, "PI_": {"pi", "inferred"}}
+        prefixes = {"BUS_": {"bus"}, "CHG_": {"charger"}, "PD_": {"pd"}, "PI_": {"pi", "inferred"}, "PACK_": {"pack"}}
         for code, (_, src, _, _) in CATALOGUE.items():
             for prefix, allowed in prefixes.items():
                 if code.startswith(prefix):

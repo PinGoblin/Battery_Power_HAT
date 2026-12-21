@@ -12,6 +12,7 @@ as a table.
 | `bus` | An I²C device did not answer. |
 | `inferred` | Worked out from measurements over time: a strong hint, not proof. |
 | `pi` | Read from the Raspberry Pi 5 firmware (`vcgencmd`). |
+| `pack` | Read from the battery pack's I²C monitor (pack Ver 1.3 and later, with `pack_monitor` set). |
 """
 
 INFO = 0
@@ -29,6 +30,9 @@ CATALOGUE = {
                             "Check that I²C is enabled and the HAT is fully seated on the header. If the fault returns, contact PinGoblin support."),
     "BUS_PD_MISSING": (WARNING, "bus", "USB-C controller (STUSB4500, 0x28) is not answering on I²C.",
                        "Power is unaffected, but USB PD information is unavailable. Re-seat the HAT on the header."),
+    "BUS_PACK_MISSING": (WARNING, "bus", "Battery pack monitor is not answering on I²C.",
+                         "Power is unaffected, but the pack's own readings are unavailable. Check the 4-pin lead from the pack's I²C header "
+                         "(GND, VCC, SDA, SCL) and that the pack's address switches match pack_monitor."),
     # ---- charger, measured -----------------------------------------------------------
     "CHG_VBUS_OVP": (CRITICAL, "charger", "USB-C input over-voltage.", "Unplug the adapter: It is faulty or not USB-C PD compliant."),
     "CHG_VAC_OVP": (CRITICAL, "charger", "Input (VAC) over-voltage.", "Unplug the adapter: It is faulty or not USB-C PD compliant."),
@@ -64,6 +68,10 @@ CATALOGUE = {
     "PD_CONFIG_MISMATCH": (WARNING, "pd", "USB-C controller PDO settings differ from the factory settings.",
                            "Run hat.restore_pd_defaults(). If the fault returns after a restart, contact PinGoblin support."),
     # ---- battery, inferred -----------------------------------------------------------
+    "PACK_OUTPUT_OPEN": (CRITICAL, "pack", "The pack reports charged cells, but no battery voltage reaches the HAT.",
+                         "Check the XT30 lead and its plugs at both ends. If they are good, the pack's fuse may have blown: Contact PinGoblin support."),
+    "PACK_LEAD_RESISTANCE_HIGH": (WARNING, "pack", "Resistance between the pack and the HAT is high.",
+                                  "Push both XT30 plugs fully home. Replace a lead that is warm, damaged or thinner than 18 AWG."),
     "BAT_ABSENT": (CRITICAL, "inferred", "No battery detected.",
                    "Connect the pack to J3 with its XT30 lead, switch the pack on and check its cells are fitted. A pack that is switched off, has tripped its protection or temperature cut-off, or has a blown fuse also reads as absent."),
     "BAT_WIRING_FAULT": (CRITICAL, "inferred", "Battery reads like a single cell or a reversed cell.",

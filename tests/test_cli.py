@@ -88,14 +88,26 @@ class FactoryTests(unittest.TestCase):
                 mock.patch("os.makedirs") as mk, mock.patch("power_hat.Power") as Power:
             cli._hat([])
         mk.assert_called_once_with("/var/lib/power-hat", exist_ok=True)
-        Power.assert_called_once_with(cells_parallel=1, cell_capacity_mah=3000.0, state_file=cli.DEFAULT_STATE)
+        Power.assert_called_once_with(cells_parallel=1, cell_capacity_mah=3000.0, state_file=cli.DEFAULT_STATE,
+                                      pack_monitor=None)
 
     def test_environment(self):
-        env = {"POWER_HAT_CELLS_PARALLEL": "2", "POWER_HAT_CELL_MAH": "3500", "POWER_HAT_STATE": "/tmp/x/s.json"}
+        env = {"POWER_HAT_CELLS_PARALLEL": "2", "POWER_HAT_CELL_MAH": "3500", "POWER_HAT_STATE": "/tmp/x/s.json",
+               "POWER_HAT_PACK_MONITOR": "0x45"}
         with mock.patch.dict(os.environ, env, clear=True), \
                 mock.patch("os.makedirs"), mock.patch("power_hat.Power") as Power:
             cli._hat([])
-        Power.assert_called_once_with(cells_parallel=2, cell_capacity_mah=3500.0, state_file="/tmp/x/s.json")
+        Power.assert_called_once_with(cells_parallel=2, cell_capacity_mah=3500.0, state_file="/tmp/x/s.json",
+                                      pack_monitor=0x45)
+
+    def test_pack_monitor_values(self):
+        for text, value in (("off", None), ("", None), (None, None), ("auto", True), ("ON", True),
+                            ("0x41", 0x41), ("68", 68)):
+            with self.subTest(text=text):
+                self.assertEqual(cli._pack_monitor(text), value)
+        for text in ("0x07", "0x78", "maybe"):
+            with self.subTest(text=text), self.assertRaises(ValueError):
+                cli._pack_monitor(text)
 
     def test_unwritable_state_dir_disables_state(self):
         with mock.patch.dict(os.environ, {}, clear=True), \
@@ -157,9 +169,18 @@ class ServiceInstallTests(unittest.TestCase):
         self.install("--pack", "dual")
         self.assertIn("POWER_HAT_CELLS_PARALLEL=1", self.read(cli.SETTINGS))
 
+    def test_install_pack_monitor(self):
+        self.install()
+        self.assertIn("POWER_HAT_PACK_MONITOR=off", self.read(cli.SETTINGS))
+        self.install("--pack-monitor", "0x45")
+        self.assertIn("POWER_HAT_PACK_MONITOR=0x45", self.read(cli.SETTINGS))
+        self.install("--pack", "quad")
+        self.assertIn("POWER_HAT_PACK_MONITOR=0x45", self.read(cli.SETTINGS))   # kept
+
     def test_install_rejects_bad_options(self):
         self.assertEqual(self.install("--pack", "triple"), 2)
         self.assertEqual(self.install("--cell-mah", "lots"), 2)
+        self.assertEqual(self.install("--pack-monitor", "sometimes"), 2)
         self.assertEqual(self.calls, [])
 
     def test_install_needs_root(self):
@@ -254,7 +275,7 @@ class ServiceLoopTests(BoardTestCase):
                 mock.patch("power_hat.Power") as Power:
             cli._service_hat()
         Power.assert_called_once_with(cells_parallel=2, cell_capacity_mah=3500.0, low_battery_soc=8.0,
-                                    state_file="/tmp/x/s.json")
+                                    state_file="/tmp/x/s.json", pack_monitor=None)
 
     def test_main_runs_service(self):
         with mock.patch.object(cli, "_service_hat", return_value="u"), \

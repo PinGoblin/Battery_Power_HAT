@@ -8,8 +8,8 @@ source's list of voltages is only on the bus for about 3 ms during negotiation, 
 contract voltage is best taken from the charger's VBUS ADC.
 """
 
-from .bus import I2CDevice, DeviceNotFound, PowerError
-from ._compat import const, sleep_ms, clamp
+from pingoblin_battery.bus import I2CDevice, DeviceNotFound, PowerError
+from pingoblin_battery._compat import const, sleep_ms, clamp
 
 ADDRESS = const(0x28)
 

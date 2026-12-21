@@ -23,7 +23,7 @@ import helpers
 PKG = os.path.join(helpers.ROOT, "power_hat")
 PI_ONLY = {"cli", "pimon"}
 MODULES = sorted(f[:-3] for f in os.listdir(PKG) if f.endswith(".py"))
-MP_MODULE_IMPORTS = {"sys", "time", "json", "micropython"}   # all exist on MicroPython
+MP_MODULE_IMPORTS = {"sys", "time", "json", "micropython", "pingoblin_battery"}   # all exist on MicroPython
 
 
 def _tree(path):
@@ -70,10 +70,12 @@ class VersionTests(unittest.TestCase):
         with open(os.path.join(helpers.ROOT, "micropython", "package.json")) as f:
             pkg = json.load(f)
         self.assertEqual(pkg["deps"], [])
+        repo = "github:PinGoblin/Battery_Power_HAT/"
         for dest, src in pkg["urls"]:
             with self.subTest(dest=dest):
-                self.assertTrue(src.startswith("github:PinGoblin/Battery_Power_HAT/"))
-                self.assertTrue(os.path.exists(os.path.join(helpers.ROOT, dest)))
+                self.assertTrue(src.startswith(repo))
+                self.assertTrue(src.endswith("/" + dest))
+                self.assertTrue(os.path.exists(os.path.join(helpers.ROOT, src[len(repo):])))
 
 
 class TypingTests(unittest.TestCase):

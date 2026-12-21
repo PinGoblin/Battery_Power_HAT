@@ -4,7 +4,16 @@ Contributions to the `power_hat` library and to the documentation are welcome: b
 
 By contributing, you agree that your contribution is licensed under the [MIT licence](LICENSE).
 
-## Ways to contribute
+The libraries are tested without hardware. `tests/sim.py` simulates the BQ25798 charger and the STUSB4500 USB-C controller at register level, `battery/tests/bt_sim.py` simulates the pack's INA226 monitor, and the tests drive those simulators.
+
+## Repository layout
+
+| Folder | Contents |
+|---|---|
+| `power_hat/`, `tests/`, `micropython/` | The PinGoblin 2S Battery Power HAT+ library (`power-hat`) |
+| `battery/` | The battery library (`pingoblin-battery`): its own `pyproject.toml`, `pingoblin_battery/`, `tests/`, `micropython/` and stub allowlist |
+
+`battery/` is self-contained: Its code and tests never import `power_hat`, so it can move to its own repository unchanged. The root `pyproject.toml` packages a copy of it with `power_hat` (from `battery/pingoblin_battery`), so one install from a tag gets matching versions of both. After a split, replace that with a normal dependency on `pingoblin-battery`, and point `micropython/package.json` at the new repository.
 
 | Contribution | How |
 |---|---|
@@ -134,12 +143,8 @@ mkdocs serve
 ## Checks before a pull request
 
 ```sh
-pip install -r requirements-test.txt mypy
-python -m coverage run -m pytest            # tests, warnings are errors
-python -m coverage report                   # fails below 95 %
-python3 -m mypy.stubtest power_hat --allowlist stubtest_allowlist.txt
-python3 tools/gen_faults_md.py --check      # fault code page is up to date
-python3 tools/check_packaging.py            # versions and MicroPython file list agree
+python -m unittest discover -s tests
+python -m unittest discover -s battery/tests
 ```
 
 ### Commit messages
@@ -150,7 +155,10 @@ python3 tools/check_packaging.py            # versions and MicroPython file list
 
 ## Testing
 
-The library is tested without hardware. `tests/sim.py` simulates the BQ25798 charger and the STUSB4500 USB-C controller at register level, and the tests drive those simulators. Time-based fault rules use a simulated clock (`tests/helpers.py`), so a rule that needs a condition to hold for 2 minutes is tested in milliseconds.
+```sh
+micropython tests/scenarios.py
+(cd battery && micropython tests/bt_scenarios.py)
+```
 
 | Runner | Command | Notes |
 |---|---|---|
@@ -180,7 +188,17 @@ For an HTML coverage report: `python -m coverage html`, then open `htmlcov/index
 
 The free-RAM figures on the [MicroPython notes](https://pingoblin.github.io/Battery_Power_HAT/api/guide/micropython/) page are measured by the `micropython` CI job on the unix port of MicroPython 1.25 (`tools/mp_mem.py`, `tools/mp_heap.sh`): Import the library, create a `Power` on the register simulator and poll it twice. The 32-bit build stands in for RP2040, RP2350 and ESP32 boards. The job summary of every pull request shows the latest figures; update the page if they change.
 
-## Releases (maintainers)
+### Examples
+
+Every example in `examples/` runs without hardware with `--mock`, using the register simulator in `tests/sim.py`. `tests/test_examples.py` runs each one that way.
+
+## Releases
+
+Set the new version in `pyproject.toml`, `power_hat/__init__.py` and `micropython/package.json`, check them with `python3 tools/check_packaging.py v2.1.0`, then push a tag such as `v2.1.0`. GitHub builds the `.mpy` files and publishes a release with `power_hat-mpy-2.1.0.zip` (both packages) and `pingoblin_battery-mpy-<version>.zip` attached.
+
+The battery library has its own version, in `battery/pyproject.toml`, `battery/pingoblin_battery/__init__.py` and `battery/micropython/package.json`; `tools/check_packaging.py` checks that those three agree. Raise it whenever `battery/` changes.
+
+## Fault codes page
 
 1. Set the new version in `pyproject.toml`, `power_hat/__init__.py` and `micropython/package.json`.
 2. Check them: `python3 tools/check_packaging.py v2.1.0`.

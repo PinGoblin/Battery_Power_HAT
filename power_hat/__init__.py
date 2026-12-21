@@ -1,7 +1,8 @@
 """2S Battery Power HAT+ for Raspberry Pi: Python and MicroPython library.
 
 The package re-exports everything most programs need, so `from power_hat import Power`
-is enough for normal use.
+is enough for normal use. The battery model, the I²C layer and the exception classes come
+from the battery library, `pingoblin_battery`, which is installed with this one.
 
 Example: Raspberry Pi
     ```python
@@ -25,9 +26,9 @@ Example: MicroPython
 from .board import Power, Snapshot, FACTORY_PDOS
 from .bq25798 import BQ25798, ADCReading
 from .stusb4500 import STUSB4500, PDO, Contract
-from .battery import BatteryMonitor
+from pingoblin_battery.monitor import BatteryMonitor
 from .faults import Fault, CATALOGUE, INFO, WARNING, CRITICAL
-from .bus import (PowerError, DeviceNotFound, BusError, NotSupported, LinuxI2C,
-                  I2CDevice, open_bus)
+from pingoblin_battery.bus import (PowerError, DeviceNotFound, BusError, NotSupported, LinuxI2C,
+                                   I2CDevice, open_bus)
 
-__version__ = "2.0.0"
+__version__ = "2.1.0"

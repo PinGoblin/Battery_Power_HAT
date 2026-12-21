@@ -36,7 +36,9 @@ jobs:
       - name: Tests under CPython and MicroPython
         run: |
           python3 -m unittest discover -s tests
+          python3 -m unittest discover -s battery/tests
           mp/ports/unix/build-standard/micropython tests/scenarios.py
+          (cd battery && ../mp/ports/unix/build-standard/micropython tests/bt_scenarios.py)
       - name: Compile to .mpy
         run: tools/build_mpy.sh mp/mpy-cross/build/mpy-cross
       - name: Create the GitHub release

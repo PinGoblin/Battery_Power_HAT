@@ -4,33 +4,41 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "power-hat"
-version = "2.0.0"
-description = "2S Battery Power HAT+ for Raspberry Pi: charger, USB-C PD and battery monitoring library (CPython and MicroPython)"
+version = "2.1.0"
+description = "2S Battery Power HAT+ for Raspberry Pi: charger, USB-C PD and battery monitoring library (CPython and MicroPython). Includes pingoblin-battery."
 readme = "README.md"
 requires-python = ">=3.7"
 license = {text = "MIT"}
 
 [project.scripts]
 power-hat = "power_hat.cli:main"
+pingoblin-battery = "pingoblin_battery.cli:main"
 
+# The battery library lives in battery/ with its own pyproject.toml, so it can be installed
+# alone (pip install "git+...#subdirectory=battery"). This package carries a copy of it, so
+# one install from a tag gets matching versions of both. Install one or the other, not both.
 [tool.setuptools]
-packages = ["power_hat"]
+packages = ["power_hat", "pingoblin_battery"]
+
+[tool.setuptools.package-dir]
+pingoblin_battery = "battery/pingoblin_battery"
 
 [tool.setuptools.package-data]
 power_hat = ["py.typed", "*.pyi"]
+pingoblin_battery = ["py.typed", "*.pyi"]
 
 [project.optional-dependencies]
 test = ["pytest>=7", "coverage[toml]>=7.2", "hypothesis>=6"]
 
 # ---- tests: python -m pytest  (or, with no extra packages: python -m unittest discover -s tests)
 [tool.pytest.ini_options]
-testpaths = ["tests"]
+testpaths = ["tests", "battery/tests"]
 addopts = "-ra --strict-markers"
 filterwarnings = ["error"]
 
 [tool.coverage.run]
 branch = true
-source = ["power_hat"]
+source = ["power_hat", "pingoblin_battery"]
 
 [tool.coverage.report]
 show_missing = true

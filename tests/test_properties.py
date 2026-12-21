@@ -12,13 +12,13 @@ import unittest
 import helpers
 from helpers import BoardTestCase
 from sim import FakeI2C
-from power_hat._compat import clamp, to_signed16
-from power_hat.battery import OCV_TABLE, BatteryMonitor, soc_from_ocv
+from pingoblin_battery._compat import clamp, to_signed16
+from pingoblin_battery.monitor import OCV_TABLE, BatteryMonitor, soc_from_ocv
 from power_hat.bq25798 import BQ25798
-from power_hat.bus import I2CDevice
+from pingoblin_battery.bus import I2CDevice
 from power_hat.faults import CATALOGUE, Fault
 from power_hat.stusb4500 import PDO, STUSB4500, Contract
-from test_bus import MemoryBus
+from bt_sim import MemoryBus
 
 SAMPLES = 300
 

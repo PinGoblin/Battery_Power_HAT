@@ -1,6 +1,6 @@
 from typing import Any, Dict, List, Sequence, Tuple
 
-from .bus import I2CBus, I2CDevice
+from pingoblin_battery.bus import I2CBus, I2CDevice
 
 ADDRESS: int
 REG_ALERT_STATUS: int

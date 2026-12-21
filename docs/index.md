@@ -34,4 +34,10 @@ The PinGoblin 2S Battery Power HAT+ powers a Raspberry Pi from a 2-cell (2S) lit
 
     The `power_hat` Python and MicroPython library.
 
+-   **[Battery Pack API](battery/index.md)**
+
+    ---
+
+    The `pingoblin_battery` library for the PinGoblin Battery Pack DUAL and QUAD I²C monitor (Ver 1.3 and later).
+
 </div>

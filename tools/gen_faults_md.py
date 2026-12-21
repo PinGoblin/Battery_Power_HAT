@@ -8,10 +8,11 @@ import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
+sys.path.insert(0, os.path.join(ROOT, "battery"))   # pingoblin_battery, in this repo
 
 from power_hat.faults import CATALOGUE, SEVERITY_NAMES  # noqa: E402
 
-ORDER = {"bus": 0, "charger": 1, "pd": 2, "inferred": 3, "pi": 4}
+ORDER = {"bus": 0, "charger": 1, "pd": 2, "inferred": 3, "pack": 4, "pi": 5}
 PATH = os.path.join(ROOT, "docs", "api", "faults.md")
 
 
@@ -36,6 +37,7 @@ def render():
         "| `inferred` | Worked out from measurements over time. Most must hold for 5 s to 2 minutes before they "
         "are reported. Confirm an inferred battery fault by measuring the cells before replacing anything. |",
         "| `pi` | Read from the Raspberry Pi 5 firmware. |",
+        "| `pack` | Read from the battery pack's I²C monitor (pack Ver 1.3 and later). |",
         "",
         "| Code | Severity | Source | Meaning | Action |",
         "|---|---|---|---|---|",

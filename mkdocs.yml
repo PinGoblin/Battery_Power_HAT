@@ -1,5 +1,5 @@
 site_name: PinGoblin 2S Battery Power HAT+
-site_description: User manual and Python / MicroPython library for the PinGoblin 2S Battery Power HAT+ for Raspberry Pi
+site_description: User manuals and Python / MicroPython libraries for the PinGoblin 2S Battery Power HAT+ and the PinGoblin Battery Pack DUAL and QUAD for Raspberry Pi
 repo_url: https://github.com/PinGoblin/Battery_Power_HAT
 repo_name: PinGoblin/Battery_Power_HAT
 edit_uri: edit/main/docs/
@@ -95,6 +95,16 @@ nav:
           - Pi 5 supply monitor: api/reference/pimon.md
           - Command-line tool: api/reference/cli.md
       - Glossary: api/glossary.md
+  - Battery Pack API:
+      - battery/index.md
+      - Installation: battery/install.md
+      - API reference:
+          - Pack: battery/reference/pack.md
+          - INA226 driver: battery/reference/ina226.md
+          - Pack ratings: battery/reference/packs.md
+          - Battery model: battery/reference/monitor.md
+          - I²C bus and errors: battery/reference/bus.md
+          - Command-line tool: battery/reference/cli.md
 
 markdown_extensions:
   - admonition
@@ -120,7 +130,7 @@ plugins:
       default_handler: python
       handlers:
         python:
-          paths: [.]
+          paths: [., battery]
           options:
             docstring_style: google
             docstring_section_style: table
