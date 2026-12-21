@@ -1,11 +1,11 @@
-"""PinGoblin Battery Pack DUAL / QUAD renders straight from the KiCad PCB (no Gerbers needed).
+"""PinGoblin UPS Pack renders straight from the KiCad PCB (no Gerbers needed).
 
 python3 render_pack.py board.kicad_pcb out_prefix
   -> <prefix>-top.png      populated top view, labelled (what the customer sees)
      <prefix>-bottom.png   bottom view (board flipped), labelled test points
      <prefix>-3d.png       angled view, empty holders (packs ship without cells)
 
-Style matches gen/hat_render (2S Power HAT+ manual images).
+Style matches gen/hat_render (UPS HAT+ manual images).
 """
 import math, sys, os, re
 import numpy as np
@@ -596,7 +596,7 @@ def draw_xt30_flat(d, cv, bd, ref, s):
     for poly in (b1, b2): d.polygon([cv.p(*q) for q in poly], outline=(250, 214, 96), width=max(1, int(s * 0.08)))
     for x, y in cs:
         q = cv.p(x, y)
-        for rr_, c_ in ((XF_BORE, (120, 86, 14)), (1.0, GOLD), (0.82, (246, 214, 130)), (0.55, (70, 52, 14))):
+        for rr_, c_ in ((0.85, (246, 214, 130)), (0.6, (70, 52, 14))):
             k = rr_ * s; d.ellipse([q[0] - k, q[1] - k, q[0] + k, q[1] + k], fill=c_)
 
 def draw_xt30_iso(canvas, d, S, proj, a, e, bd, ref, U, k):
@@ -623,8 +623,8 @@ def draw_xt30_iso(canvas, d, S, proj, a, e, bd, ref, U, k):
         if poly is not web:
             x, y = c[0], U(c[1])
             circ = lambda r: [S(x + r * math.cos(q), y + r * math.sin(q), XF_TOP) for q in np.linspace(0, 2 * math.pi, 40)]
-            d.polygon(circ(XF_BORE), fill=(120, 86, 14)); d.polygon(circ(1.0), fill=GOLD)
-            d.polygon(circ(0.82), fill=(246, 214, 130)); d.polygon(circ(0.55), fill=(70, 52, 14))
+            # gold socket tube flush with the housing face: no gap between them
+            d.polygon(circ(0.85), fill=(246, 214, 130)); d.polygon(circ(0.6), fill=(70, 52, 14))
 
 def iso(bd, s=14, az=-28.0, el=38.0, out_w=2000, sw_pos='OFF', cells=False):
     tex, cv = texture(bd, s, 'F')
