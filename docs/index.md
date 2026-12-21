@@ -1,6 +1,15 @@
 # PinGoblin 2S Power HAT+
 
-The PinGoblin 2S Power HAT+ can supply power to any Raspberry Pi from either a USB-C cable or a 2-cell (2S) lithium-ion battery pack and switch seamlessly between the two supplies. It can be used as either a UPS or as a convenient and safe way to run a Raspberry Pi from a battery supply. The Power HAT+ will also recharge the battery pack when connected to a USB-C supply. This site contains the documentation for the board, the battery packs, the series adapter and the software.
+The PinGoblin 2S Power HAT+ can supply power to any Raspberry Pi from either a USB-C cable or a 2-cell (2S) lithium-ion battery pack and switch seamlessly between the two supplies. It can be used as either a UPS or as a convenient and safe way to run a Raspberry Pi from a battery supply. 
+
+The Power HAT+ will also recharge the battery pack when connected to a USB-C supply. 
+
+This site contains the documentation for the PinGoblin power ecosystem:
+
+- The PinGoblin 2S Power HAT+
+- The PinGoblin Dual and Quad Protected Battery Packs
+- The 2S to 6S Series Adapter
+- The `power_hat` and `battery` API's
 
 <div class="grid cards" markdown>
 
