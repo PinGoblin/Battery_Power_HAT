@@ -1,6 +1,6 @@
 # Troubleshooting
 
-| Symptom | Possible cause | Action |
+| Symptom | Likely cause | Fix |
 | --- | --- | --- |
 | Nothing happens when the pack is plugged in | The pack is switched off, or its protection switched it off after a deep discharge | Switch the pack on and plug in the USB-C adapter: It wakes the board and the pack, and charges the pack. After a shutdown on battery, press SW1 briefly. |
 | The board runs from the adapter but never from the battery | The pack is switched off, over-discharged or too hot, or has a fault | Check the pack against its own documentation. Let a hot pack cool, then reconnect it and charge for at least 30 minutes. |
